@@ -12384,6 +12384,76 @@
       "source": "NVIDIA Technical Blog",
       "url": "https://developer.nvidia.com/blog/get-started-with-gpu-accelerated-duckdb-analytics-using-the-sirius-core-extension/",
       "conf": ""
+    },
+    {
+      "date": "2026-11-30",
+      "vendor": "AWS",
+      "module": "专题",
+      "title": "AWS Glue 6.1 正式可用：成本最高降 40%，血缘与系统表内置进托管 ETL",
+      "summary": "来源： AWS What's New摘要： AWS 宣布 Glue 6.1 正式可用：默认切换 Graviton 工作节点并优化自动伸缩，运行时升级到 Spark 4.1.3 与 Python 3.14，官方口径下存量管道最高提速 35%、成本降低 40%。每个作业自动向数据目录发送 OpenLineage 血缘事件，血缘与作业运行元数据可发布为 Iceberg 格式只读系统表；Iceberg 物化视图增量刷新扩展到投影、过滤、内连接与聚合。服务覆盖商用区、GovCloud 与中国区。为什么对数据平台重要： 托管 ETL 的一次版本升级同时动了性能、成本与治理三层，且中国区同步可用——对国内跨云和多区域团队，升级收益评估可以直接进入基准测试环节，而不是等待区域铺开。",
+      "source": "AWS What's New",
+      "url": "https://aws.amazon.com/about-aws/whats-new/2026/11/aws-glue-61-lower-costs-lineage-iceberg",
+      "conf": ""
+    },
+    {
+      "date": "2026-11-30",
+      "vendor": "Databricks",
+      "module": "专题",
+      "title": "AWS Glue 数据目录内置数据与 AI 资产血缘：模型可回溯训练数据",
+      "summary": "来源： AWS What's New摘要： AWS 宣布 Glue 数据目录新增内置血缘：对 SageMaker AI、emr-spark-8.2.0 及以上版本的 EMR、Glue 6.1 及以上版本默认开启，作业读写自动记录 OpenLineage 事件，目录合并为账号级依赖图，支持列级溯源，模型可以回溯到训练数据。血缘图可在控制台查看、经 API 获取，或通过只读 Iceberg 系统表用 Athena、DuckDB 等 SQL 查询。为什么对数据平台重要： 血缘从需要单独搭建的工程变成目录自带能力，且覆盖范围首次延伸到模型与训练数据的关系；对治理团队，变更影响评估、根因排查与合规审计的成本结构被改变，与 Snowflake、Databricks 的目录治理能力进一步对齐。",
+      "source": "AWS What's New",
+      "url": "https://aws.amazon.com/about-aws/whats-new/2026/11/aws-glue-data-catalog-lineage",
+      "conf": ""
+    },
+    {
+      "date": "2026-11-30",
+      "vendor": "AWS",
+      "module": "技术",
+      "title": "Amazon Neptune Graph Sessions 正式可用：每会话一图、闲置缩零",
+      "summary": "来源： AWS What's New摘要： AWS 为 Neptune 引入 Graph Sessions 计算模式，面向 AI 智能体、GraphRAG 助手与按用户分析：每张图 4 或 8 s-NCU 起步，内存余量最高两倍，闲置 15 分钟自动缩到零，下次查询数秒恢复且数据保留；引擎运行在隔离的 Lambda MicroVM 中。相比预置图数据库 16 m-NCU 的最低规格，起步成本大幅下移。对数据平台的影响： 多租户智能体场景『每会话一张图』的成本结构被重新定价，图检索从常驻集群转向按秒计费的会话模式；做 agent 记忆与 GraphRAG 选型时，Neptune 与专用图数据库、向量库的对比维度要加入会话级计费。",
+      "source": "AWS What's New",
+      "url": "https://aws.amazon.com/about-aws/whats-new/2026/11/amazon-neptune-graph-sessions-generally-available",
+      "conf": ""
+    },
+    {
+      "date": "2026-11-30",
+      "vendor": "AWS",
+      "module": "技术",
+      "title": "Amazon S3 Tables 新增 PutRows：单 API 行级直写 Iceberg，成本最高降 80%",
+      "summary": "来源： AWS What's New摘要： S3 Tables 支持直接流式写入：应用通过 PutRows API 单次调用即可把 JSON 或 Avro OCF 行直接写入 Iceberg 表，多个生产者可并发写同一张表，服务端完成 schema 校验、Parquet 写入与文件 compaction，写入约一分钟后即可被 Athena、Redshift、Spark、DuckDB 查询；官方口径较自建流式摄取成本最高降 80%。对数据平台的影响： Iceberg 表第一次有了对象存储原生的行级写入入口，自建 micro-batch 流式管道与小文件 compaction 的基建被平台收编；流式落湖的架构与成本评估需要重算，湖上近实时场景的门槛继续下移。",
+      "source": "AWS What's New",
+      "url": "https://aws.amazon.com/about-aws/whats-new/2026/11/amazon-s3-tables-direct-streaming-ingestion",
+      "conf": ""
+    },
+    {
+      "date": "2026-11-30",
+      "vendor": "AWS",
+      "module": "技术",
+      "title": "【跟踪】AWS re:Invent 2026 开幕，数据库与数据分析专场在 12 月 2 日",
+      "summary": "来源： AWS re:Invent 官网为什么值得继续看： 上期已预告的大会今日在拉斯维加斯开幕（11 月 30 日至 12 月 4 日）。ClickHouse 抢在会前发布与 AWS 的扩大合作，预示数据平台厂商将借大会窗口密集官宣；数据库与数据分析专场安排在 12 月 2 日，通常承载 Redshift、Athena、S3 Tables 等核心数据服务的年度更新。需要等待什么信号确认： 12 月 2 日数据库专场的发布清单与定价动作，以及各数据服务的新区域、新计费口径；下期起逐日覆盖。",
+      "source": "AWS re:Invent 官网",
+      "url": "https://aws.amazon.com/events/reinvent/",
+      "conf": ""
+    },
+    {
+      "date": "2026-11-30",
+      "vendor": "AWS",
+      "module": "投融资",
+      "title": "【降级】ClickHouse 与 AWS 扩大五年战略合作，投资框架超 15 亿美元",
+      "summary": "来源： ClickHouse 官方博客为什么值得继续看： ClickHouse 官方博客 11 月 23 日宣布与 AWS 签署扩大的五年战略合作协议，投资框架超 15 亿美元，AWS 市场推广资金最高提升至原协议四倍，并深化与 Bedrock、AgentCore、Quick 的集成，让 AWS 上的智能体经 MCP 直查 ClickHouse 数据；自 2024 年 12 月首份协议以来，其在 AWS 上的客户数已增至四倍。因超出本期 72 小时窗口，降级收录。需要等待什么信号确认： re:Invent 期间披露的迁移计划、集成落地与新区域部署节奏。",
+      "source": "ClickHouse 官方博客",
+      "url": "https://clickhouse.com/blog/clickhouse-expands-aws-strategic-collaboration-scale-unified-enterprise-ai-data-stack",
+      "conf": ""
+    },
+    {
+      "date": "2026-11-30",
+      "vendor": "MongoDB",
+      "module": "投融资",
+      "title": "【降级】MongoDB 完成收购 Firebolt，实时分析并入智能数据平台",
+      "summary": "来源： MongoDB 官方博客为什么值得继续看： MongoDB 于 11 月 17 日提交 8-K 并发布官方博客，宣布完成对实时分析数据库 Firebolt 的收购：Firebolt 引擎将并入其智能数据平台，未来数月客户可直接在 MongoDB 数据上开启实时分析、无需拷贝出仓，现有 Firebolt 客户支持不变。运营库与面向应用的实时分析在同一平台收敛，直接对标湖仓与 HTAP 路线。因超出本期窗口，降级收录。需要等待什么信号确认： waitlist 开放节奏、实时分析功能 GA 时间与独立 Firebolt 产品的存续口径。",
+      "source": "MongoDB 官方博客",
+      "url": "https://www.mongodb.com/company/blog/news/mongodb-acquires-firebolt",
+      "conf": ""
     }
   ],
   "archive": [
@@ -12565,7 +12635,8 @@
     "2026-11-24",
     "2026-11-25",
     "2026-11-26",
-    "2026-11-27"
+    "2026-11-27",
+    "2026-11-30"
   ],
   "monthly": [
     {
