@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Data+AI 全球日报 | 2026-12-01</title>
+<style>
+  :root {
+    --primary: #1a73e8;
+    --primary-light: #e8f0fe;
+    --accent: #ea4335;
+    --bg: #f8f9fa;
+    --card-bg: #ffffff;
+    --text: #202124;
+    --text-secondary: #5f6368;
+    --border: #dadce0;
+    --green: #34a853;
+    --orange: #fbbc04;
+    --purple: #9334e6;
+    --teal: #00897b;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.7;
+    padding: 20px;
+  }
+  .container { max-width: 900px; margin: 0 auto; }
+
+  /* Header */
+  .header {
+    background: linear-gradient(135deg, #1a73e8 0%, #0d47a1 100%);
+    color: white;
+    padding: 32px 40px;
+    border-radius: 16px;
+    margin-bottom: 24px;
+    box-shadow: 0 4px 20px rgba(26, 115, 232, 0.3);
+  }
+  .header h1 { font-size: 26px; font-weight: 700; margin-bottom: 4px; }
+  .header .date { font-size: 14px; opacity: 0.85; }
+
+  /* Summary Box */
+  .summary-box {
+    background: var(--card-bg);
+    border-left: 4px solid var(--accent);
+    border-radius: 12px;
+    padding: 28px;
+    margin-bottom: 24px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+  }
+  .summary-box h2 { font-size: 18px; color: var(--accent); margin-bottom: 16px; }
+  .summary-box ol { padding-left: 20px; }
+  .summary-box li { margin-bottom: 8px; font-size: 15px; }
+  .summary-box .verdict {
+    background: var(--primary-light);
+    padding: 12px 16px;
+    border-radius: 8px;
+    margin-top: 16px;
+    font-size: 14px;
+    color: var(--primary);
+    font-weight: 500;
+  }
+
+  /* Section */
+  .section {
+    background: var(--card-bg);
+    border-radius: 12px;
+    padding: 28px;
+    margin-bottom: 20px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+  }
+  .section-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 20px;
+    padding-bottom: 12px;
+    border-bottom: 2px solid var(--border);
+  }
+  .section-header .badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    border-radius: 8px;
+    font-weight: 700;
+    font-size: 14px;
+    color: white;
+  }
+  .badge-a { background: var(--accent); }
+  .badge-b { background: var(--primary); }
+  .badge-c { background: var(--green); }
+  .badge-d { background: var(--teal); }
+  .badge-e { background: var(--orange); }
+  .section-header h2 { font-size: 18px; font-weight: 600; }
+
+  /* Item */
+  .item {
+    padding: 16px 0;
+    border-bottom: 1px solid #f0f0f0;
+  }
+  .item:last-child { border-bottom: none; }
+  .item h3 {
+    font-size: 16px;
+    font-weight: 600;
+    margin-bottom: 8px;
+    color: var(--text);
+  }
+  .item .source {
+    font-size: 13px;
+    color: var(--text-secondary);
+    margin-bottom: 8px;
+  }
+  .item .source a { color: var(--primary); text-decoration: none; }
+  .item .source a:hover { text-decoration: underline; }
+  .item .body { font-size: 14px; line-height: 1.7; color: #3c4043; }
+  .item .impact {
+    background: #f0f7ff;
+    padding: 10px 14px;
+    border-radius: 8px;
+    margin-top: 10px;
+    font-size: 13px;
+    color: #1a56db;
+  }
+
+  /* 投融资特殊样式 */
+  .funding-tag {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 4px;
+    font-size: 12px;
+    font-weight: 600;
+    margin-right: 6px;
+  }
+  .tag-funding { background: #fce4ec; color: #c62828; }
+  .tag-earnings { background: #e3f2fd; color: #1565c0; }
+  .tag-ipo { background: #f3e5f5; color: #7b1fa2; }
+  .tag-ma { background: #e8f5e9; color: #2e7d32; }
+
+  /* Footer */
+  .footer {
+    text-align: center;
+    padding: 20px;
+    font-size: 12px;
+    color: var(--text-secondary);
+  }
+
+  /* Responsive */
+  @media (max-width: 640px) {
+    body { padding: 12px; }
+    .header { padding: 24px; }
+    .header h1 { font-size: 22px; }
+    .section, .summary-box { padding: 20px; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <div class="header">
+    <h1>📊 Data+AI 全球日报</h1>
+    <div class="date">2026-12-01 · 严格只包含过去24小时信息</div>
+  </div>
+
+  <!-- 根据实际日报内容填充以下模板 -->
+
+  <div class="summary-box">
+    <h2>🔥 今日最重要的3个变化</h2>
+    <ol>
+      <li>智能体竞争焦点从模型能力转向治理数据接入</li>
+      <li>数据不动智能体到场，本地与主权环境成为新战线</li>
+      <li>开放湖仓目录成为实时分析引擎的标配接口</li>
+    </ol>
+    <div class="verdict">
+      <strong>总判断：</strong>re:Invent 首日给出智能体时代数据平台的竞争主线：云上把治理数据嵌进智能体工作流，本地与主权环境把智能体派到数据所在处，开放湖仓目录成为实时引擎的通用底座。价值锚点正从存储计算转向智能体可信赖的数据接入层。
+    </div>
+  </div>
+
+  <!-- Section A: Top Signals -->
+  <div class="section">
+    <div class="section-header">
+      <span class="badge badge-a">A</span>
+      <h2>Top Signals</h2>
+    </div>
+    <div class="item">
+    <h3>Informatica（Salesforce 旗下）在 re:Invent 首日把治理数据接入 AWS 智能体工作流</h3>
+    
+    <div class="body"><b>来源：</b> <a href="https://www.salesforce.com/news/stories/informatica-aws-enterprise-ai-workflows/">Salesforce 官方新闻室</a><br><b>摘要：</b> Informatica from Salesforce 11 月 30 日在 re:Invent 宣布四项 AWS 智能体面集成：作为 AWS Quick 插件能力首发伙伴，把自动化数据管理、元数据智能与语义数据层带入 Quick 工作流；无头 MCP 服务器扩展正式可用，智能体经 Amazon Bedrock AgentCore、AWS Agent Registry 与 AWS Quick 直连其云数据治理与目录、主数据管理服务；Kiro 集成进入预览，开发者可在 AI 辅助开发生命周期内生成数据集成管道；云数据集成支持向共享 Redshift 集群实时写入（预览），并在印度新增交付节点。<br><b>为什么对数据平台重要：</b> 智能体从试点走向生产的瓶颈被官方点名为数据层：跨系统实体歧义、权威源不确定、授权边界无法自证。治理与元数据能力从独立平台变成智能体运行时的原生依赖，数据治理厂商获得 Agent 时代的新入口，采购评估里「治理数据可否被智能体消费」成为新维度。</div>
+</div>
+<div class="item">
+    <h3>Cloudera Maui 正式可用：多智能体接口把 AI 带到本地、主权与气隙环境的数据旁</h3>
+    
+    <div class="body"><b>来源：</b> <a href="https://www.globenewswire.com/news-release/2026/11/30/3411975/31982/en/cloudera-introduces-maui-bringing-agentic-ai-to-enterprise-data-wherever-it-runs.html">Cloudera 官方新闻稿（GlobeNewswire）</a><br><b>摘要：</b> Cloudera 11 月 30 日宣布多智能体接口 Maui 与 Anywhere Cloud 正式可用：用户以自然语言交互，平台编排数据工程等专项智能体跨 Cloudera 与伙伴服务执行任务，先出计划、用户审批后才落地变更；所有服务共享统一目录、元数据与治理模型，智能体只看到该用户有权访问的数据。覆盖公有云、本地部署与气隙环境。<br><b>为什么对数据平台重要：</b> 云上方案默认把数据拉进云端智能体栈，Maui 反向把智能体派到数据所在处，让本地化、主权与气隙场景不迁移数据即可获得 Agent 能力。数据平台竞争出现「数据不动、智能体到场」的第二条路线，私有化部署客户的选型清单需要加入智能体接口一项。</div>
+</div>
+  </div>
+
+  <!-- Section B: Product & Tech -->
+  <div class="section">
+    <div class="section-header">
+      <span class="badge badge-b">B</span>
+      <h2>Product & Tech</h2>
+    </div>
+    <div class="item">
+    <h3>ClickHouse re:Invent 批次：S3 Tables 支持正式可用，Glue 目录支持进开源版</h3>
+    
+    <div class="body"><b>来源：</b> <a href="https://clickhouse.com/blog/aws-reinvent-2026">ClickHouse 官方博客</a><br><b>摘要：</b> ClickHouse 11 月 30 日发布 re:Invent 周公告：Amazon S3 Tables 支持在 ClickHouse Cloud 正式可用，AWS Glue Data Catalog 支持进入开源版，经 DataLakeCatalog 引擎用标准 SQL 查询与写入 Iceberg 表；一方支持进 dbt Platform 公测；AI 辅助的 Schema Advisor（建议、沙箱回放真实查询、零停机部署）与跨区复制、PrivateLink 出向连接进入私测；同时加入 AWS 语义层伙伴计划首批名单。<br><b>对数据平台的影响：</b> 实时分析引擎与开放湖仓目录的边界继续消融：Glue 作目录、S3 作真源、ClickHouse 作加速层成为可复制的参考架构；语义层首批伙伴说明竞争焦点延伸到「智能体可查询的业务语义」，与 dbt 的语义层路线正面对撞，分析型引擎的采购评估将叠加语义层能力一项。</div>
+</div>
+<div class="item">
+    <h3>Amazon OpenSearch Service 单域可存检万亿级向量，成本优化向量存储同步可用</h3>
+    
+    <div class="body"><b>来源：</b> <a href="https://aws.amazon.com/about-aws/whats-new/2026/11/opensearch-trillion-scale-vectors/">AWS What's New</a><br><b>摘要：</b> AWS 11 月 29 日宣布 OpenSearch Service 支持在单域内存储并检索万亿级向量：OpenSearch 3.9 及以上版本热数据 p90 延迟低于 25 毫秒、召回率高于 90%；新增成本优化向量存储，half_float 将存储空间减半、1-bit 量化加 rescoring 保召回、GPU 加速建索引，每向量成本较默认设置低 40 倍以上，已覆盖 12 个区域，需 OI2 实例。<br><b>对数据平台的影响：</b> 智能体负载把向量规模从数十亿推向万亿级，官方用热冷分层加量化把「全语料可检索」与成本解耦，向量检索从查询引擎的附带能力变成独立的成本工程；评估向量方案时，单位向量成本与召回率需与延迟指标分开核对。[补录 11-29]</div>
+</div>
+  </div>
+
+  <!-- Section C: Views & Research (People & Views + Analyst Insights 合并) -->
+  <div class="section">
+    <div class="section-header">
+      <span class="badge badge-c">C</span>
+      <h2>Views & Research</h2>
+    </div>
+    <div class="item">
+    <h3></h3>
+    
+    <div class="body">今日无合格信息。</div>
+</div>
+  </div>
+
+  <!-- Section D: Capital & Corporate -->
+  <div class="section">
+    <div class="section-header">
+      <span class="badge badge-d">D</span>
+      <h2>Capital & Corporate</h2>
+    </div>
+    <!-- 使用 funding-tag 类标注类型 -->
+    <!-- <span class="funding-tag tag-funding">投融资</span> -->
+    <!-- <span class="funding-tag tag-earnings">财报发布</span> -->
+    <!-- <span class="funding-tag tag-ipo">IPO</span> -->
+    <!-- <span class="funding-tag tag-ma">收购兼并</span> -->
+    <div class="item">
+    <h3></h3>
+    
+    <div class="body">今日无合格信息。</div>
+</div>
+  </div>
+
+  <!-- Section E: Watchlist -->
+  <div class="section">
+    <div class="section-header">
+      <span class="badge badge-e">E</span>
+      <h2>Watchlist</h2>
+    </div>
+    <div class="item">
+    <h3>【预告】re:Invent 数据库与数据分析专场明日举行，年度重磅发布窗口开启</h3>
+    
+    <div class="body"><b>来源：</b> <a href="https://reinvent.awsevents.com/livestream/">AWS re:Invent 直播页</a><br><b>为什么值得继续看：</b> 大会 11 月 30 日开幕后的首日以生态合作为主（治理数据接入、湖仓目录、语义层伙伴），核心产品发布集中在 12 月 2 日的 Data & AI 专场：官方议程预告「重新思考的数据库与分析，以及名为 context 的新构建块」。该专场通常承载核心数据服务的年度更新与定价动作。<br><b>需要等待什么信号确认：</b> 专场发布清单中数据库与分析新品、计费口径变化，以及 context 构件对数据平台架构叙事的实际含义；下期起逐日覆盖。</div>
+</div>
+<div class="item">
+    <h3>【跟踪】PolarDB PostgreSQL Agentic Database 商业化今日到期，落地公告待确认</h3>
+    
+    <div class="body"><b>来源：</b> <a href="https://help.aliyun.com/document_detail/3064560.html">阿里云公告</a><br><b>为什么值得继续看：</b> 公告（11 月 20 日发布）定档 12 月 1 日结束公测并商业化，按 PCU 计费，产品内置原生 MCP Server、秒级建集群与分支、Scale to Zero。截至本期窗口结束（08:00），商业化落地的正式公告与定价页尚未检索到，「Agent 原生数据库」是否如期从预览进入计费正式版待确认。<br><b>需要等待什么信号确认：</b> 商业化正式公告与计费页上线、首周调用量与客户结构、PolarDB MySQL 版是否跟进同一形态。</div>
+</div>
+<div class="item">
+    <h3>【跟踪】Databricks Ventures 投资 Empirical Security，安全湖仓接入漏洞利用预测</h3>
+    
+    <div class="body"><b>来源：</b> <a href="https://databricks.com/blog/databricks-ventures-invests-empirical-security-bring-exploitation-prediction-security">Databricks 官方博客</a><br><b>为什么值得继续看：</b> Databricks Ventures 11 月 30 日宣布参与 Empirical Security 的 A 轮（Brightmind Partners 领投，金额未披露），同时其漏洞利用预测模型上线 Databricks Marketplace：EPSS 评分经 Delta Sharing 每小时更新为 Unity Catalog 表，治理型 MCP 服务让智能体在 Unity Catalog 与 AI Gateway 管控下调用其模型。投资金额未披露且属安全领域，故不进 D 板块。<br><b>需要等待什么信号确认：</b> 安全湖仓方向后续投资与产品化节奏、EPSS 类外部数据产品在 Marketplace 的采用情况。</div>
+</div>
+  </div>
+
+  <div class="footer">
+    <p>Powered by Data+AI Daily Brief</p>
+    <p>信息截至北京时间 2026-12-01 08:00</p>
+  </div>
+
+</div>
+</body>
+</html>
