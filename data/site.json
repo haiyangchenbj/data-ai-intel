@@ -12524,6 +12524,86 @@
       "source": "Databricks 官方博客",
       "url": "https://databricks.com/blog/databricks-ventures-invests-empirical-security-bring-exploitation-prediction-security",
       "conf": ""
+    },
+    {
+      "date": "2026-12-02",
+      "vendor": "AWS",
+      "module": "专题",
+      "title": "AWS 把 DuckDB 立为分析引擎底座，Athena 成为首个换芯的分析服务",
+      "summary": "来源： 亚马逊官方新闻室摘要： AWS 12 月 1 日在 re:Invent 宣布 Amazon Athena 由 DuckDB 驱动（预览），成为首个换用该引擎的 AWS 分析服务：相较 Athena engine v3 查询最高快 2 倍，100GB 以上查询成本最高降 50%，数据仍留在 S3、无需预置基础设施。同步推出 DuckDB Scales 插件，把单条查询自动摊到多台服务器并在秒级处理数十 TB，小负载仍走单机、无需改写 SQL，该插件随 2027 年 Athena GA 一并开源。DuckDB SQL 被定为 AWS 分析的通用方言，2027 年进入 EMR 与 Redshift；同期 AWS Glue 改跑 Graviton（性能最高提升 30%、成本最高降低 34%），Redshift Serverless 实现秒级资源预置。为什么对数据平台重要： 分析引擎的设计假设被改写：过去为容纳大数据量默认把每条查询拆到多机，如今单台服务器算力足以承接多数负载，分布式只在超大作业时才启用。智能体高频、小批量、突发的查询模式把单次延迟与单次成本放大成架构约束，统一 SQL 方言则把跨服务语法差异从智能体出错来源中移除。选型评估需新增每查询成本与突发并发一项，并重新核对既有引擎的定价口径。",
+      "source": "亚马逊官方新闻室",
+      "url": "https://aboutamazon.com/news/aws/amazon-athena-duckdb-faster-analytics-queries",
+      "conf": ""
+    },
+    {
+      "date": "2026-12-02",
+      "vendor": "Databricks",
+      "module": "专题",
+      "title": "AWS Context 正式可用，业务上下文图谱免费创建",
+      "summary": "来源： AWS What's New摘要： AWS 12 月 1 日宣布 AWS Context 正式可用：连接 Glue Data Catalog、S3、Redshift、Aurora、RDS、DynamoDB 以及 SharePoint、Google Drive、Confluence、Salesforce，把业务术语、指标算法与适用规则编成 context graph，任意 MCP 智能体（Bedrock AgentCore、AWS Quick、Strands、Claude Code、Kiro 等）可检索、跨源取数并直接查数据。团队以数据字典、查询示例与检索指令补充图谱，人工审核的 curation 策略决定哪些修订可被智能体使用，评估测试校验质量；智能体继承 IAM 权限，每个答案标明来源数据以支撑审计。GA 覆盖美东、美西与爱尔兰三个区域，一方 AWS 数据与分析服务的图谱创建与存储免费；本体、从智能体反馈学习、SageMaker AI 与流服务、Databricks 与 Snowflake 目录连接仍在预览。为什么对数据平台重要： 业务语义从各团队手写提示词、自建检索管道，变成云厂商托管、可审计、可复用的独立服务层，免费创建把试用门槛压到最低。权限继承与答案溯源把智能体答案可信落成可验证机制，语义层的控制权也随之向平台集中；跨厂商目录互通仍停在预览，采购时应把上下文层能否导出、能否跨云沿用列为锁定边界的核对项。",
+      "source": "AWS What's New",
+      "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/aws-context-is-now-generally-available/",
+      "conf": ""
+    },
+    {
+      "date": "2026-12-02",
+      "vendor": "ClickHouse",
+      "module": "技术",
+      "title": "ClickHouse 26.11 发布，默认 JOIN 优化器与湖仓格式读取一并调整",
+      "summary": "来源： ClickHouse 官方博客摘要： ClickHouse 12 月 1 日发布 26.11 版本，含 95 项新特性、364 项性能优化与 932 个 bug 修复：默认启用新的 JOIN 优化器、改进自适应聚合器加速 GROUP BY，提供全静态二进制与 Vortex 文件读写；实验性列缓存扩展到 Parquet，削减读取 Iceberg 表时的多余请求，新增 INSERT ... RETURNING 与基于 profile events 的查询配额。对数据平台的影响： 默认 JOIN 优化器与聚合器改动直接落到查询计划层，现有负载不改 SQL 也可能改变执行路径，升级前需要计划回归；Iceberg 读取请求削减与 Parquet 列缓存延续湖仓格式一等公民的路线；按 profile events 设配额把资源治理下沉到单查询维度，对多智能体并发场景更实用。",
+      "source": "ClickHouse 官方博客",
+      "url": "https://clickhouse.com/blog/clickhouse-release-26-11",
+      "conf": ""
+    },
+    {
+      "date": "2026-12-02",
+      "vendor": "Snowflake",
+      "module": "技术",
+      "title": "Snowflake CoCo Bots 进入私测，常驻智能体接管数据运维闭环",
+      "summary": "来源： Snowflake 官方博客摘要： Snowflake 12 月 1 日宣布 CoCo Bots 进入私测：面向数据团队的常驻自治智能体，后台监视动态表与 dbt 项目的刷新失败、陈旧数据与 schema 漂移，经血缘定位受影响的下游仪表盘与责任人，在隔离环境验证 dbt 或 SQL 修复并开出 PR，经人工审批后才进入生产；也可用血缘与语义视图解释指标波动，并经 MCP 连接企业系统。Bot 以 Snowflake 既有身份与角色运行，掩码与行访问策略对其每条查询生效，管理员经 Cortex AI Gateway 管控可用工具与连接器。对数据平台的影响： 智能体在数据运维里从辅助问答推进到闭环执行，且以平台既有治理模型作为执行边界，审批点明确落在 PR 与生产变更。与把上下文做成托管服务的路线相对，另一条路径是把执行本身做成平台内常驻智能体；私测阶段的 SLA、误操作责任与审计归属仍是采购前要问清的部分。",
+      "source": "Snowflake 官方博客",
+      "url": "https://www.snowflake.com/en/blog/introducing-snowflake-coco-bots/",
+      "conf": ""
+    },
+    {
+      "date": "2026-12-02",
+      "vendor": "MongoDB",
+      "module": "投融资",
+      "title": "【财报发布】MongoDB FY2027 Q3 营收同比增 24%，上调全年指引",
+      "summary": "来源： MongoDB 8-K 附件（SEC EDGAR）核心数据： FY2027 Q3 总营收 7.817 亿美元、同比增 24%；Atlas 营收增 29%；订阅营收 7.577 亿美元增 24%；GAAP 营业利润 3410 万美元（上年同期亏损 1840 万美元）；Non-GAAP 营业利润 1.61 亿美元；自由现金流 1.69 亿美元；上调 FY2027 全年指引。摘要： MongoDB 12 月 1 日发布截至 10 月 31 日的 FY2027 第三季度财报，因 Atlas 与 Enterprise Advanced 表现强势上调全年指引，连续第四个季度实现 GAAP 每股收益盈利。财报同时回顾近期动作：MongoDB 9.0 正式可用、Atlas Infinite 进入公测（存算分离、按实际消费计费），以及 11 月完成 Firebolt 收购（净现金对价约 1.64 亿美元），计划明年初让实时分析直接运行在运营数据之上；这些属于财报回顾的既有动作，并非当日新发布。对数据平台的影响： Atlas 增速高于整体营收，托管文档数据库仍是最强增长引擎。Firebolt 对价与运营数据旁跑实时分析的整合方向，把实时分析从外置管道收进数据库内部；若明年初如期落地，选型时是否还需单独建设分析链路将被重新计算。",
+      "source": "MongoDB 8-K 附件（SEC EDGAR）",
+      "url": "https://www.sec.gov/Archives/edgar/data/1441816/000162828026076462/mdb-103126xex991xrelease.htm",
+      "conf": ""
+    },
+    {
+      "date": "2026-12-02",
+      "vendor": "OceanBase",
+      "module": "投融资",
+      "title": "【投融资】OceanBase 首轮融资有望超 40 亿元，恒生电子出资约 3 亿元",
+      "summary": "来源： 恒生电子关于与关联人共同投资暨关联交易的公告（巨潮资讯网）核心数据： 恒生电子现金出资约 3 亿元（29999.9995 万元）认购新增注册资本 370.5886 万元，预计持股 1.57%；首轮 A1 与 A2 融资总额有望超 40 亿元，全部完成后投后估值有望超 240 亿元。摘要： 12 月 1 日恒生电子公告参与蚂蚁集团旗下 OceanBase（奥星贝斯）A1 轮融资，首轮融资接近尾声、认购超额。本轮由君联资本、鼎晖投资、深创投领投，逾 20 家机构参与，蚂蚁集团继续参投。公司近期发布湖库一体 AI 数据平台 OceanLake 并开源核心引擎，CEO 杨冰在内部信把定位改写为全球化的 AI Data Infra 公司。对数据平台的影响： 数据层继模型与算力之后成为资本新落点，国内数据库厂商以湖库一体与 Agent 友好重述产品边界。融资将主要投向 AI 数据平台与全球化，选型时需把产品叙事与已交付、可计费的能力分开核对。",
+      "source": "恒生电子关于与关联人共同投资暨关联交易的公告（巨潮资讯网）",
+      "url": "https://static.cninfo.com.cn/finalpage/2026-12-02/1225700252.PDF",
+      "conf": ""
+    },
+    {
+      "date": "2026-12-02",
+      "vendor": "DuckDB",
+      "module": "技术",
+      "title": "【跟踪】DuckDB 统一方言与 Athena GA 的 2027 时间表待验证",
+      "summary": "来源： SiliconANGLE为什么值得继续看： Athena 换芯目前仅为预览，官方给出的 2 倍速度与 50% 降本来自厂商口径、尚未经独立验证；DuckDB Scales 承诺 2027 年随 Athena GA 开源，统一 SQL 方言同年进入 EMR 与 Redshift。这轮单机优先加按需分布式的架构叙事能否成立，取决于 GA 与开源是否如期兑现，而非发布会上的性能数字。需要等待什么信号确认： Athena DuckDB 引擎的 GA 时间与计费页（预览口径按 DPU 小时计价是否延续）、第三方 TPC-DS 复现、DuckDB Scales 开源仓库上线，以及 EMR 与 Redshift 接入后的 SQL 兼容边界。",
+      "source": "SiliconANGLE",
+      "url": "https://siliconangle.com/2026/12/01/aws-doubles-down-on-duckdb-for-data-analytics/",
+      "conf": ""
+    },
+    {
+      "date": "2026-12-02",
+      "vendor": "Databricks",
+      "module": "技术",
+      "title": "【跟踪】AWS Context 免费图谱的边界：自我改进与跨厂商目录仍在预览",
+      "summary": "来源： 亚马逊官方新闻室为什么值得继续看： 免费图谱把上下文层做成平台默认能力，官方披露内部图谱已超 900 万节点、覆盖逾百万仪表盘与数据集，BBVA 早期测试把智能体答案准确率从 54% 提到 89%（纠错后 97%），3M 高频问题准确率翻倍；这些数字均来自厂商早期测试。更关键的是从智能体反馈学习、本体与跨 Snowflake 和 Databricks 目录连接仍处预览，代码仓库上下文要到明年初，免费范围也只覆盖一方 AWS 数据服务。需要等待什么信号确认： 跨厂商目录连接与本体转正式可用、免费范围是否扩展到第三方数据源、完整定价模型，以及客户侧可复现的准确率与答案溯源审计证据。",
+      "source": "亚马逊官方新闻室",
+      "url": "https://www.aboutamazon.com/news/aws/aws-context-launches-free-context-graph-creation",
+      "conf": ""
     }
   ],
   "archive": [
@@ -12707,7 +12787,8 @@
     "2026-11-26",
     "2026-11-27",
     "2026-11-30",
-    "2026-12-01"
+    "2026-12-01",
+    "2026-12-02"
   ],
   "monthly": [
     {
