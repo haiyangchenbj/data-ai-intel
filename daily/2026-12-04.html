@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Data+AI 全球日报 | 2026-12-04</title>
+<style>
+  :root {
+    --primary: #1a73e8;
+    --primary-light: #e8f0fe;
+    --accent: #ea4335;
+    --bg: #f8f9fa;
+    --card-bg: #ffffff;
+    --text: #202124;
+    --text-secondary: #5f6368;
+    --border: #dadce0;
+    --green: #34a853;
+    --orange: #fbbc04;
+    --purple: #9334e6;
+    --teal: #00897b;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.7;
+    padding: 20px;
+  }
+  .container { max-width: 900px; margin: 0 auto; }
+
+  /* Header */
+  .header {
+    background: linear-gradient(135deg, #1a73e8 0%, #0d47a1 100%);
+    color: white;
+    padding: 32px 40px;
+    border-radius: 16px;
+    margin-bottom: 24px;
+    box-shadow: 0 4px 20px rgba(26, 115, 232, 0.3);
+  }
+  .header h1 { font-size: 26px; font-weight: 700; margin-bottom: 4px; }
+  .header .date { font-size: 14px; opacity: 0.85; }
+
+  /* Summary Box */
+  .summary-box {
+    background: var(--card-bg);
+    border-left: 4px solid var(--accent);
+    border-radius: 12px;
+    padding: 28px;
+    margin-bottom: 24px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+  }
+  .summary-box h2 { font-size: 18px; color: var(--accent); margin-bottom: 16px; }
+  .summary-box ol { padding-left: 20px; }
+  .summary-box li { margin-bottom: 8px; font-size: 15px; }
+  .summary-box .verdict {
+    background: var(--primary-light);
+    padding: 12px 16px;
+    border-radius: 8px;
+    margin-top: 16px;
+    font-size: 14px;
+    color: var(--primary);
+    font-weight: 500;
+  }
+
+  /* Section */
+  .section {
+    background: var(--card-bg);
+    border-radius: 12px;
+    padding: 28px;
+    margin-bottom: 20px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+  }
+  .section-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 20px;
+    padding-bottom: 12px;
+    border-bottom: 2px solid var(--border);
+  }
+  .section-header .badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    border-radius: 8px;
+    font-weight: 700;
+    font-size: 14px;
+    color: white;
+  }
+  .badge-a { background: var(--accent); }
+  .badge-b { background: var(--primary); }
+  .badge-c { background: var(--green); }
+  .badge-d { background: var(--teal); }
+  .badge-e { background: var(--orange); }
+  .section-header h2 { font-size: 18px; font-weight: 600; }
+
+  /* Item */
+  .item {
+    padding: 16px 0;
+    border-bottom: 1px solid #f0f0f0;
+  }
+  .item:last-child { border-bottom: none; }
+  .item h3 {
+    font-size: 16px;
+    font-weight: 600;
+    margin-bottom: 8px;
+    color: var(--text);
+  }
+  .item .source {
+    font-size: 13px;
+    color: var(--text-secondary);
+    margin-bottom: 8px;
+  }
+  .item .source a { color: var(--primary); text-decoration: none; }
+  .item .source a:hover { text-decoration: underline; }
+  .item .body { font-size: 14px; line-height: 1.7; color: #3c4043; }
+  .item .impact {
+    background: #f0f7ff;
+    padding: 10px 14px;
+    border-radius: 8px;
+    margin-top: 10px;
+    font-size: 13px;
+    color: #1a56db;
+  }
+
+  /* 投融资特殊样式 */
+  .funding-tag {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 4px;
+    font-size: 12px;
+    font-weight: 600;
+    margin-right: 6px;
+  }
+  .tag-funding { background: #fce4ec; color: #c62828; }
+  .tag-earnings { background: #e3f2fd; color: #1565c0; }
+  .tag-ipo { background: #f3e5f5; color: #7b1fa2; }
+  .tag-ma { background: #e8f5e9; color: #2e7d32; }
+
+  /* Footer */
+  .footer {
+    text-align: center;
+    padding: 20px;
+    font-size: 12px;
+    color: var(--text-secondary);
+  }
+
+  /* Responsive */
+  @media (max-width: 640px) {
+    body { padding: 12px; }
+    .header { padding: 24px; }
+    .header h1 { font-size: 22px; }
+    .section, .summary-box { padding: 20px; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <div class="header">
+    <h1>📊 Data+AI 全球日报</h1>
+    <div class="date">2026-12-04 · 严格只包含过去24小时信息</div>
+  </div>
+
+  <!-- 根据实际日报内容填充以下模板 -->
+
+  <div class="summary-box">
+    <h2>🔥 今日最重要的3个变化</h2>
+    <ol>
+      <li>语义层开始按查询时组合而非预先建模型</li>
+      <li>数据库把运维经验固化成可回滚的平台能力</li>
+      <li>数据治理的边界正从产品能力变成制度约束</li>
+    </ol>
+    <div class="verdict">
+      <strong>总判断：</strong>智能体把改表、改语义、改计划都变成高频动作，平台因此把治理收进内核：指标在查询时组合，执行计划可回滚，元数据和指标定义由目录统一托管。该核对的不是功能清单，而是预览与正式可用的范围、跨引擎导出的能力，以及厂商自测数字能否在自有负载复现。
+    </div>
+  </div>
+
+  <!-- Section A: Top Signals -->
+  <div class="section">
+    <div class="section-header">
+      <span class="badge badge-a">A</span>
+      <h2>Top Signals</h2>
+    </div>
+    <div class="item">
+    <h3>Databricks 把指标定义改成查询时可组合，语义层不再预先建大模型</h3>
+    
+    <div class="body"><b>来源：</b> <a href="https://www.databricks.com/blog/beyond-semantic-model-composable-metrics-ai-agents">Databricks 官方博客</a><br><b>摘要：</b> Databricks 12 月 3 日在 Unity Catalog Semantics 发布两项 Beta 能力：query-time joins 允许 metric view 在普通 SQL 中与其他指标视图、表和视图连接，由 SQL 引擎在 MEASURE() 求值时防止连接造成的度量重复，多对多连接同样适用；relationship constraints 允许用 SQL 信息约束在 Unity Catalog 中声明指标视图之间的关系，供智能体与 BI 工具发现并据此生成连接。两项能力在 Databricks Runtime 19 及以上与 SQL warehouses 可用，官方称 Genie 等智能体可直接在查询时组合受治理的指标。<br><b>为什么对数据平台重要：</b> 传统语义模型要在建模时穷举指标、维度与过滤的组合，智能体的分析范围却在提问时才确定；把防重复聚合放进 SQL 引擎、把关系声明交给目录，等于把指标治理与分析范围解耦，语义层从一次性大模型变成可组合的定义集。对选型而言，新的核对项是跨团队指标能否在同一目录被独立治理后再组合、Beta 阶段的查询代价与权限边界，以及现有 BI 工具是否需要改造才能发现这些关系。</div>
+</div>
+<div class="item">
+    <h3>腾讯云把执行计划基线做进 PostgreSQL 内核，计划漂移可一键回滚</h3>
+    
+    <div class="body"><b>来源：</b> <a href="https://news.qq.com/rain/a/20261203A0BF9200">腾讯云数据库官方公众号</a><br><b>摘要：</b> 腾讯云 12 月 3 日发布云数据库 PostgreSQL 的内核级 SQL 计划管理插件 tencentdb_spm：按执行次数阈值自动把已验证计划捕获为基线，命中基线的 SQL 依据结构化计划大纲转成的 hint 执行，并在生成后二次校验 plan_id，不一致就回退标准优化器；候选计划不自动生效，replay_compare 用捕获时的参数快照做多轮真实回放对比，evolve_plan_baselines 只输出转正建议。另有 rollback_plan、activate_plan、SQL Patch、diagnose_param_sensitivity 与 plan_evolve_log 全链路审计，官方称整体 TPS 开销控制在 3% 以内。该数字为厂商自测口径，未见第三方复现。<br><b>为什么对数据平台重要：</b> 执行计划漂移长期靠 DBA 人工定位、改写 SQL 或加 hint 处理；把捕获、固定、演进对比与回滚收进内核，等于把这类稳定性治理从个人经验变成可审计的平台能力，并以「最坏回到原始计划」为兜底。对采购方的意义在于评估托管数据库时，可以把计划可回滚性列为运维项；但 3% 开销、参数敏感度诊断的三档结论都还需要在自有负载上复现，且插件需预加载、对版本与实例范围有限制。</div>
+</div>
+  </div>
+
+  <!-- Section B: Product & Tech -->
+  <div class="section">
+    <div class="section-header">
+      <span class="badge badge-b">B</span>
+      <h2>Product & Tech</h2>
+    </div>
+    <div class="item">
+    <h3>Snowflake 把 AI 函数纳入声明式管理，CREATE OR ALTER 与 DCM 定义同时 GA</h3>
+    
+    <div class="body"><b>来源：</b> <a href="https://docs.snowflake.com/release-notes/2026/other/2026-12-03-dcm-define-ai-function-ga">Snowflake 官方发布说明</a><br><b>摘要：</b> Snowflake 12 月 3 日的发布说明宣布两项能力正式可用：CREATE OR ALTER AI FUNCTION 在 AI 函数不存在时创建、已存在时按语句定义改写；DCM Projects 定义文件支持 DEFINE AI FUNCTION，可声明式管理用户自定义 AI 函数，并由 DCM 管理其整个部署生命周期。<br><b>对数据平台的影响：</b> AI 函数此前更像散落在仓库里的临时对象，声明式管理把它纳入与表、视图同类的可版本化、可重复部署资产，团队能把函数签名与模型相关定义的变更走同一条发布流水线。这是工程效率层面的补齐而非能力扩张，实际收益取决于 DCM Projects 在现有发布流程中的覆盖率，以及跨环境迁移时函数依赖的治理责任如何划分。</div>
+</div>
+<div class="item">
+    <h3>Rocket Software 与 HPE 把 Vertica 湖仓和全闪存对象存储组成本地部署方案</h3>
+    
+    <div class="body"><b>来源：</b> <a href="https://www.globenewswire.com/news-release/2026/12/03/3414807/0/en/rocket-software-advances-enterprise-analytics-and-ai-with-hpe.html">GlobeNewswire 官方新闻稿</a><br><b>摘要：</b> Rocket Software 12 月 3 日宣布扩大与 HPE 的合作：Vertica Eon Mode 的存算分离架构搭配 HPE Alletra Storage MP X10000 全闪存、S3 兼容共享存储，并在 HPE Morpheus HVM 虚拟化层完成验证；Vertica 侧支持 Apache Iceberg 开放表格式、库内机器学习与向量检索，HPE 侧从文档、图像、日志中抽取元数据与业务上下文并以开放格式供分析使用。官方稿称基准测试中该组合相较某公有云平台最高快 8.3 倍，未给出对手名称、测试配置、价格与正式可用时间。<br><b>对数据平台的影响：</b> 把湖仓能力放到客户自持的存算分离硬件上，回应的是数据主权与混合部署的采购诉求：分析与 AI 负载的落点可以按成本、治理与控制要求选择，而不再默认绑定公有云。但这是方案级组合与厂商自测基准，缺少可复现的测试细节与定价，选型时应把它当作一条待验证的部署路径，而不是性能结论。</div>
+</div>
+<div class="item">
+    <h3>Databricks 外部知识源转 GA，本体与血缘改为按连接单独开关</h3>
+    
+    <div class="body"><b>来源：</b> <a href="https://docs.databricks.com/aws/en/release-notes/product/2026/december">Databricks 官方 12 月发布说明</a><br><b>摘要：</b> Databricks 12 月 3 日的官方发布说明列出三项同日变化：External knowledge sources 转为正式可用，Power BI 连接支持血缘，且本体与血缘改为按每个连接单独开关，不再从 Previews 页统一控制；Unity Gateway 支持自带 GitHub Copilot 订阅，把 Copilot 应用接到受治理的模型、MCP 工具与技能；工作区管理员可通过托管编码智能体配置发布 Claude Code 与 Codex 的原生设置（Beta）。该页其余条目日期为 12 月 2 日及更早，不在本期窗口。<br><b>对数据平台的影响：</b> 外部知识源从预览转正式可用、并按连接粒度开关本体与血缘，说明语义层的治理边界正从「整个工作区开或关」细化到单个数据源连接；把外部编码智能体接入统一网关，则把治理对象从数据资产扩到访问数据的工具链。对平台方而言，需要同步核对的是连接级开关带来的血缘断点，以及外部订阅接入后的权限与审计口径。</div>
+</div>
+  </div>
+
+  <!-- Section C: Views & Research (People & Views + Analyst Insights 合并) -->
+  <div class="section">
+    <div class="section-header">
+      <span class="badge badge-c">C</span>
+      <h2>Views & Research</h2>
+    </div>
+    <div class="item">
+    <h3>深圳市公布公共数据开放管理办法，全量编目与可信数据空间写成法定流程</h3>
+    
+    <div class="body"><b>来源：</b> <a href="https://www.sz.gov.cn/zfgb/2026/gb1431/content/post_13092999.html">深圳市人民政府公报</a><br><b>核心观点：</b> 深圳市人民政府 12 月 3 日在政府公报公布市政府令第 372 号《深圳市公共数据开放管理办法》，共八章七十五条，自 2027 年 7 月 1 日起施行。办法把公共数据分为无条件开放、有条件开放、不予开放三类，要求对全市公共数据全量编目并编制统一开放目录，对汇聚后的开放目录做安全合规技术审查；有条件开放须在指定的可信数据空间内按原始数据不出域、可用不可见原则使用，配套统一的数据脱敏中心与脱敏规范；并明确鼓励人工智能企业利用公共数据开展大模型开发、训练和应用。办法同时写入容错条款：依规开放且尽到合理注意义务、因难以预见因素造成损失的，依法不作负面评价、免予承担责任。<br><b>映射到数据平台的判断：</b> 这份规章把目录、分类分级、脱敏、可信数据空间与全过程审计从平台的可选能力变成供给方的法定义务，数据平台在这类项目里的交付边界会随之从「提供一个门户」扩到可核验、可追溯、可审计的治理链路。对厂商而言，产品要对照的是分级与开放类型的对应关系、有条件开放的申请与方案审核流程，以及脱敏失效、超范围使用的监测预警；对采购方而言，2027 年 7 月施行前的配套标准与实施方案仍是最大变量。</div>
+</div>
+  </div>
+
+  <!-- Section D: Capital & Corporate -->
+  <div class="section">
+    <div class="section-header">
+      <span class="badge badge-d">D</span>
+      <h2>Capital & Corporate</h2>
+    </div>
+    <!-- 使用 funding-tag 类标注类型 -->
+    <!-- <span class="funding-tag tag-funding">投融资</span> -->
+    <!-- <span class="funding-tag tag-earnings">财报发布</span> -->
+    <!-- <span class="funding-tag tag-ipo">IPO</span> -->
+    <!-- <span class="funding-tag tag-ma">收购兼并</span> -->
+    <div class="item">
+    <h3></h3>
+    
+    <div class="body">今日无合格信息。</div>
+</div>
+  </div>
+
+  <!-- Section E: Watchlist -->
+  <div class="section">
+    <div class="section-header">
+      <span class="badge badge-e">E</span>
+      <h2>Watchlist</h2>
+    </div>
+    <div class="item">
+    <h3>【降级】Zeta Global 拟以最高 7.25 亿美元收购 Tealium，把同意与身份治理并入智能体数据层</h3>
+    
+    <div class="body"><b>来源：</b> <a href="https://www.sec.gov/Archives/edgar/data/1851003/000119312526485185/zeta-ex99_1.htm">Zeta Global 8-K 附件（SEC EDGAR）</a><br><b>为什么值得继续看：</b> Zeta 12 月 2 日签署最终并购协议并同步提交 8-K：前期对价 5.25 亿美元，其中 1.75 亿美元现金、3.5 亿美元 Zeta A 类股，另有最高 2 亿美元与 2027 至 2029 财年营收及调整后 EBITDA 挂钩的股票对赌，总对价上限 7.25 亿美元；Tealium 2025 年约 1.7 亿美元营收以经常性收入为主，营收成本率低于 30%，客户含全球前二十大银行中的八家。交易预计 2026 年第四季度完成，尚未交割。Tealium 做的是实时数据采集、身份与同意治理，Zeta 计划将其并入 AthenaOS 并组建新业务单元。原始公告日期为 12 月 2 日，早于本期窗口起点，按时效规则不进入资本板块。<br><b>需要等待什么信号确认：</b> 交割完成公告与最终对价、对赌条件是否触发；Tealium 的同意与身份治理能力并入后是否仍保持跨厂商中立，以及其接口与既有客户合同、数据驻留安排如何延续。这些都决定它是否会改变企业数据治理层的采购选项。</div>
+</div>
+<div class="item">
+    <h3>【降级】Databricks 列级更新进入 Beta，加列不再整表重写但发布日期不可证</h3>
+    
+    <div class="body"><b>来源：</b> <a href="https://www.databricks.com/blog/efficient-column-updates-add-and-update-columns-10x-faster">Databricks 官方博客</a><br><b>为什么值得继续看：</b> Databricks 公布 Efficient Column Updates（Beta）：填充新列时只把新值写入与数据文件并列的 sidecar 文件，读取时由引擎拼合，避开开放表格式 copy-on-write 导致的整表重写；沿用 ALTER TABLE 与 UPDATE，走不了快路径时退回标准更新。官方测试为 50 GB、600 万行、1000 列的表，加列并填充从 15 分钟降到 88 秒，约 10 倍；仅支持 Unity Catalog 托管 Delta 表、Databricks Runtime 19 及以上，并要求建表时开启 catalog commits、行追踪、删除向量与 id 模式列映射，Iceberg 支持仍在推进。该博客页面未标注发布日期，第三方聚合时间戳指向 12 月 3 日，窗口归属无法从一手页确认，故降级收录。<br><b>需要等待什么信号确认：</b> 官方博客或发布说明补上可核验的发布日期；Runtime 19 与表属性前置条件在现有湖仓上的改造范围；sidecar 文件对读取放大、Compaction 与跨引擎兼容的实际影响；以及该能力进入 Apache Iceberg 规范的提案与落地时间。</div>
+</div>
+  </div>
+
+  <div class="footer">
+    <p>Powered by Data+AI Daily Brief</p>
+    <p>信息截至北京时间 2026-12-04 08:00</p>
+  </div>
+
+</div>
+</body>
+</html>

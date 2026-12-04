@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Data+AI Monthly Report | 2026年11月</title>
+<style>
+  :root {
+    --primary: #7c3aed;
+    --primary-dark: #5b21b6;
+    --primary-light: #ede9fe;
+    --accent: #dc2626;
+    --bg: #f8f9fa;
+    --card-bg: #ffffff;
+    --text: #1e1b4b;
+    --text-secondary: #6b7280;
+    --border: #e5e7eb;
+    --green: #059669;
+    --orange: #d97706;
+    --teal: #0891b2;
+    --blue: #2563eb;
+    --rose: #e11d48;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.7;
+    padding: 20px;
+  }
+  .container { max-width: 960px; margin: 0 auto; }
+
+  /* Header */
+  .header {
+    background: linear-gradient(135deg, #7c3aed 0%, #4c1d95 100%);
+    color: white;
+    padding: 40px 48px;
+    border-radius: 16px;
+    margin-bottom: 28px;
+    box-shadow: 0 4px 24px rgba(124, 58, 237, 0.3);
+  }
+  .header h1 { font-size: 28px; font-weight: 700; margin-bottom: 6px; }
+  .header .period { font-size: 16px; opacity: 0.9; }
+  .header .subtitle { font-size: 13px; opacity: 0.7; margin-top: 4px; }
+
+  /* Verdict Box */
+  .verdict-box {
+    background: var(--card-bg);
+    border-left: 4px solid var(--primary);
+    border-radius: 12px;
+    padding: 28px;
+    margin-bottom: 24px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+  }
+  .verdict-box h2 { font-size: 18px; color: var(--primary); margin-bottom: 16px; }
+  .verdict-box .verdict-text { font-size: 15px; line-height: 1.8; }
+
+  /* Section */
+  .section {
+    background: var(--card-bg);
+    border-radius: 12px;
+    padding: 28px;
+    margin-bottom: 20px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+  }
+  .section-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 20px;
+    padding-bottom: 12px;
+    border-bottom: 2px solid var(--border);
+  }
+  .section-header .badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 28px;
+    height: 28px;
+    padding: 0 8px;
+    border-radius: 6px;
+    font-weight: 700;
+    font-size: 12px;
+    color: white;
+    white-space: nowrap;
+  }
+  .badge-verdict { background: var(--primary); }
+  .badge-timeline { background: var(--accent); }
+  .badge-trend { background: var(--blue); }
+  .badge-product { background: var(--teal); }
+  .badge-capital { background: var(--green); }
+  .badge-watchlist { background: var(--orange); }
+  .section-header h2 { font-size: 18px; font-weight: 600; }
+
+  /* Timeline */
+  .timeline-table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  .timeline-table th {
+    background: var(--primary-light);
+    color: var(--primary-dark);
+    padding: 10px 14px;
+    text-align: left;
+    font-weight: 600;
+    font-size: 13px;
+  }
+  .timeline-table td {
+    padding: 10px 14px;
+    border-bottom: 1px solid #f3f4f6;
+    vertical-align: top;
+  }
+  .timeline-table tr:last-child td { border-bottom: none; }
+  .timeline-date { color: var(--text-secondary); white-space: nowrap; font-size: 13px; }
+
+  /* Trend Block */
+  .trend-block {
+    padding: 16px 0;
+    border-bottom: 1px solid #f0f0f0;
+  }
+  .trend-block:last-child { border-bottom: none; }
+  .trend-block h3 {
+    font-size: 16px;
+    font-weight: 600;
+    margin-bottom: 10px;
+    color: var(--text);
+  }
+  .trend-block .body { font-size: 14px; line-height: 1.85; color: #374151; }
+  .trend-block .body p { margin: 0 0 12px 0; }
+  .trend-block .body p:last-child { margin-bottom: 0; }
+  .trend-block .evidence-box {
+    background: #faf5ff;
+    border-left: 3px solid var(--primary);
+    padding: 10px 14px;
+    border-radius: 6px;
+    margin-bottom: 14px;
+    font-size: 13px;
+    color: #4c1d95;
+    line-height: 1.75;
+  }
+  .trend-block .evidence-box strong { color: var(--primary-dark); }
+  .trend-block .so-what {
+    background: var(--primary-light);
+    padding: 12px 16px;
+    border-radius: 8px;
+    margin-top: 14px;
+    font-size: 13.5px;
+    color: var(--primary-dark);
+    font-weight: 500;
+    line-height: 1.75;
+  }
+
+  /* Verdict paragraphs */
+  .verdict-text p { margin: 0 0 12px 0; }
+  .verdict-text p:last-child { margin-bottom: 0; }
+
+  /* Product Table */
+  .product-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  .product-table th {
+    background: #ecfdf5;
+    color: #065f46;
+    padding: 8px 12px;
+    text-align: left;
+    font-weight: 600;
+  }
+  .product-table td {
+    padding: 8px 12px;
+    border-bottom: 1px solid #f3f4f6;
+    vertical-align: top;
+  }
+  .product-table tr:last-child td { border-bottom: none; }
+  .impact-tag {
+    display: inline-block;
+    padding: 2px 6px;
+    border-radius: 4px;
+    font-size: 11px;
+    font-weight: 600;
+  }
+  .impact-high { background: #fef2f2; color: #991b1b; }
+  .impact-mid { background: #fffbeb; color: #92400e; }
+  .impact-low { background: #f0fdf4; color: #166534; }
+
+  /* Item */
+  .item { padding: 12px 0; border-bottom: 1px solid #f0f0f0; }
+  .item:last-child { border-bottom: none; }
+  .item h3 { font-size: 15px; font-weight: 600; margin-bottom: 6px; }
+  .item .body { font-size: 14px; line-height: 1.7; color: #374151; }
+
+  /* Footer */
+  .footer {
+    text-align: center;
+    padding: 24px;
+    font-size: 12px;
+    color: var(--text-secondary);
+  }
+
+  /* Responsive */
+  @media (max-width: 640px) {
+    body { padding: 12px; }
+    .header { padding: 28px; }
+    .header h1 { font-size: 22px; }
+    .section, .verdict-box { padding: 20px; }
+    .timeline-table, .product-table { font-size: 12px; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+  <!-- HEADER -->
+  <div class="header">
+    <h1>📊 Data+AI Monthly Report</h1>
+    <div class="period">2026年11月</div>
+    <div class="subtitle">2026-11-01 至 2026-11-30</div>
+  </div>
+
+  <!-- Content will be generated dynamically -->
+  <div class="verdict-box"><h2>📌 月度总判断</h2><div class="verdict-text"><p>11 月，跨云目录联邦与凭证下发进入正式可用，业务本体、模型网关和用量计费被收进平台控制面；交易与分析底座经并购与产品重构合流，语义层成为收购标的。国内把 AI 用数的产权、付费与责任写进征求意见稿。下月观察落在 AWS re:Invent 与 Snowflake 财报的可用范围与收入口径。</p></div></div><div class="section"><div class="section-header"><span class="badge badge-timeline">时间线</span><h2>关键事件时间线</h2></div><table class="timeline-table"><thead><tr><th>日期</th><th>事件</th><th>一句话定位</th></tr></thead><tbody><tr><td>11-02</td><td>Palantir 发布 2026 年第三季度财报</td><td>单季营收首次突破 20 亿美元，美国商业收入同比增 148%。</td></tr><tr><td>11-03</td><td>国家数据局部署「十五五」数据要素工作</td><td>顶层文件在制定，AI 用数安全被单独列为新型治理议题。</td></tr><tr><td>11-03</td><td>Snowflake Expedition 2026 发布业务本体与智能体治理能力</td><td>业务本体为即将公测，网关部分能力转 GA，状态分层明显。</td></tr><tr><td>11-04</td><td>阿里云正式推出 AI 原生大数据服务 ADA</td><td>多智能体编排接管平台操作面，控制台仍标公测。</td></tr><tr><td>11-04</td><td>Google Cloud 更新智能体数据云</td><td>BigQuery Graph、Spanner Omni 与跨云缓存 GA，智能体专用 PostgreSQL 仍为预览。</td></tr><tr><td>11-05</td><td>EDB 收购 Altinity</td><td>Postgres 与 ClickHouse 两支开源引擎团队合并，交易已完成。</td></tr><tr><td>11-05</td><td>Dropbox 宣布 3.5 亿美元收购 Tigris Data</td><td>签署最终协议并同日推出 DBX Agent Cloud，预计四季度交割。</td></tr><tr><td>11-06</td><td>IDC 发布中国大数据平台市场份额报告</td><td>阿里云以 23.5% 首次跃居整体市场第一，评估类目转向智能体数据底座。</td></tr><tr><td>11-09</td><td>ClickHouse 宣布平台扩张并收购 Xata</td><td>Managed Postgres 转 GA，观测与安全负载并入，分支能力仍是规划项。</td></tr><tr><td>11-10</td><td>Databricks 四项 Genie 能力同日 GA</td><td>业务本体、组织搜索与 Teams/Slack 入口把语义治理推向对话层。</td></tr><tr><td>11-12</td><td>微软宣布 Purview 数据治理退役</td><td>OneLake Catalog 成为唯一治理底座，迁移窗口进入客户议程。</td></tr><tr><td>11-14</td><td>微软 M365 全球服务中断涉及 Fabric、Power BI 与 Purview</td><td>治理能力集中化的另一面是可用性风险集中。</td></tr><tr><td>11-16</td><td>MongoDB 完成收购 Firebolt</td><td>交易金额 1.64 亿美元，实时分析并入文档数据库，技术整合排到 2028 财年初。</td></tr><tr><td>11-16</td><td>腾讯云发布数据库 Agent 平台 TencentDB Agent</td><td>国内云厂把数据库运维与调用入口交给智能体。</td></tr><tr><td>11-17</td><td>NVIDIA 发布 FY2027 Q3 财报</td><td>营收 1158 亿美元增 103%，数据中心 1076 亿美元增 110%。</td></tr><tr><td>11-17</td><td>Microsoft Ignite 2026 开幕</td><td>OneLake 目录联邦、Iceberg 读写凭证下发、Database Hub 与 Azure HorizonDB 同日 GA。</td></tr><tr><td>11-17</td><td>Databricks 上线 AI Index</td><td>以一万家企业用量公开模型采用与成本数据，口径为平台自有观测。</td></tr><tr><td>11-18</td><td>微软 Cosmos DB in Fabric 与 Mirroring 同日 GA</td><td>事务数据整建制并入 OneLake，独立复制管道的中间层价值被压缩。</td></tr><tr><td>11-19</td><td>PostgreSQL 19 正式发布</td><td>REPACK CONCURRENTLY 与 pg_plan_advice 把在线重整和计划稳定性收进内核。</td></tr><tr><td>11-19</td><td>Workday 宣布收购语义层公司 Honeydew</td><td>业务上下文成为企业 AI 栈的独立争夺层级，金额未披露。</td></tr><tr><td>11-19</td><td>阿里巴巴发布 2027 财年第二季度业绩</td><td>阿里云外部客户收入增 64%，AI 相关产品收入连续 13 个季度三位数增长。</td></tr><tr><td>11-24</td><td>国家数据局组织实施数字经济发展「十五五」行动计划</td><td>到 2030 年数字经济核心产业增加值占 GDP 比重目标 12.5%。</td></tr><tr><td>11-25</td><td>OceanBase 发布湖库一体 AI 数据平台 OceanLake</td><td>核心引擎开源，数据库厂商反向切入湖仓。</td></tr><tr><td>11-26</td><td>国家数据局就 AI 用数规则公开征求意见</td><td>数据产权用于训练推理、支持为数据付费与责任认定写进条款，尚非生效政策。</td></tr><tr><td>11-30</td><td>AWS 在 re:Invent 前夕集中发布数据底座能力</td><td>Glue 6.1、数据目录内置血缘、S3 Tables 行级直写与 Neptune 会话图同期落地。</td></tr></tbody></table></div><div class="section"><div class="section-header"><span class="badge badge-trend">趋势</span><h2>月度趋势分析</h2></div><div class="trend-block"><h3>趋势一：跨云与跨目录联邦从可读走向默认写入与凭证下发（高可信）</h3><div class="evidence-box"><strong>核心判断：</strong>11 月开放湖仓的竞争点从「能不能查远端表」转到「能不能原生写入、把授权收敛到目录层、把血缘做成出厂默认」，微软、Google Cloud、AWS、Databricks 在同一个月给出相互独立的动作。</div><div class="body"><table class="product-table"><thead><tr><th>日期</th><th>厂商/项目</th><th>事件</th><th>状态与影响</th></tr></thead><tbody><tr><td>11-17</td><td><a href="https://community.fabric.microsoft.com/t5/Fabric-Updates-Blog/OneLake-The-unified-foundation-for-data-context-governance-and/ba-p/5423035" target="_blank" rel="noopener noreferrer">Microsoft</a></td><td>OneLake 目录联邦、Iceberg 读写凭证下发</td><td>GA；Dremio、AWS Glue、Google 湖仓运行时目录等外部表零搬移进入 OneLake。</td></tr><tr><td>11-04</td><td><a href="https://cloud.google.com/blog/products/data-analytics/whats-new-with-google-data-cloud/" target="_blank" rel="noopener noreferrer">Google Cloud</a></td><td>跨云缓存、BigQuery Graph、Spanner Omni</td><td>GA；私有链路查询 AWS/Azure 数据，官方称不收变量出网费，缓存块留在 Google Cloud。</td></tr><tr><td>11-06</td><td><a href="https://aws.amazon.com/about-aws/whats-new/2026/11/glue-catalog-vended-credentials-iceberg/" target="_blank" rel="noopener noreferrer">AWS</a></td><td>Glue 外部目录 vended credentials</td><td>发布；临时凭证限定 S3 前缀，跨目录访问的授权从宽 IAM 角色收敛到目录层。</td></tr><tr><td>11-27</td><td><a href="https://cloud.google.com/bigquery/docs/release-notes" target="_blank" rel="noopener noreferrer">Google Cloud</a></td><td>BigQuery cross-cloud connections</td><td>GA；全区域直查 AWS、Azure 与 Salesforce Data 360。</td></tr><tr><td>11-30</td><td><a href="https://aws.amazon.com/about-aws/whats-new/2026/11/amazon-s3-tables-direct-streaming-ingestion" target="_blank" rel="noopener noreferrer">AWS</a></td><td>S3 Tables PutRows 行级直写</td><td>发布；单 API 把行写入 Iceberg 表，官方称成本最高降 80%（vendor-reported）。</td></tr></tbody></table><p>微软把联邦范围扩到竞对目录：<a href="https://azure.microsoft.com/en-us/blog/microsoft-ignite-2026-whats-new-in-azure-the-platform-purpose-built-for-ai/" target="_blank" rel="noopener noreferrer">Ignite 2026 的 OneLake 公告</a>列出 Dremio、Azure Monitor、AWS Glue、Google 湖仓运行时目录与 AVEVA 的 CONNECT，基于 Iceberg REST 目录 API 自动创建 OneLake 快捷方式。</p><p>Salesforce Data 360 反向进 OneLake 仍是 Preview。同期 <a href="https://community.fabric.microsoft.com/blog/fbc_fabricupdatesblogs/fabric-november-2026-feature-summary/5414311" target="_blank" rel="noopener noreferrer">Azure Databricks 原生存储进 OneLake</a>转 GA，<a href="https://techcommunity.microsoft.com/blog/microsoft-security-blog/a-next-step-in-the-evolution-of-the-microsoft-data-governance-strategy/4572227" target="_blank" rel="noopener noreferrer">Purview 数据治理 11/12 宣布退役</a>，治理面收敛到 OneLake Catalog 一处。</p><p>AWS 侧把「写入」和「血缘」同时补上：<a href="https://aws.amazon.com/about-aws/whats-new/2026/11/aws-glue-61-lower-costs-lineage-iceberg" target="_blank" rel="noopener noreferrer">Glue 6.1 与数据目录内置血缘</a>让模型可回溯训练数据，官方称成本最高降 40%（vendor-reported）；<a href="https://docs.databricks.com/aws/pt/release-notes/product/2026/november" target="_blank" rel="noopener noreferrer">Databricks 11 月发布说明</a>给出元数据目录删除后五天内可恢复的 REST API（公共预览）与目录内 Wiki（Beta）。跨目录访问的审计、凭证有效期与故障恢复边界，仍是各厂商分别实现的部分。</p><p><strong>评估要点：</strong><br/>- 目录联邦的身份映射、行级权限与版本标签能否被其他引擎识别，需按各厂商文档分别实测。<br/>- 跨云缓存的一致性、失效策略与出网费口径，宜在合同里要求可复现说明。<br/>- Preview 与计划中的能力不进生产关键路径；厂商自测降本数字需以自有负载复现。</p></div></div><div class="trend-block"><h3>趋势二：业务语义与本体被收编为平台控制面（高可信）</h3><div class="evidence-box"><strong>核心判断：</strong>业务口径从外挂的指标字典变成平台托管对象，Snowflake、Databricks、微软、Google 同期把本体、语义视图与上下文图谱做成智能体回答前的强制层；Workday 收购 Honeydew 让语义层第一次以独立标的进入并购清单。</div><div class="body"><table class="product-table"><thead><tr><th>日期</th><th>厂商/项目</th><th>事件</th><th>状态</th></tr></thead><tbody><tr><td>11-03</td><td><a href="https://www.snowflake.com/en/blog/ai-agents-governance-ai-security-cost-control/" target="_blank" rel="noopener noreferrer">Snowflake</a></td><td>Business Ontology、Cortex Sense、Semantic Views 三层上下文</td><td>业务本体与 Cortex Sense 为「即将公开预览」，无上线日期；语义视图已可用。</td></tr><tr><td>11-10</td><td><a href="https://docs.databricks.com/aws/en/release-notes/product/2026/november" target="_blank" rel="noopener noreferrer">Databricks</a></td><td>Genie 业务本体、组织搜索、Teams/Slack 入口</td><td>GA；同期 <a href="https://www.databricks.com/blog/new-genie-autonomous-ai-complex-enterprise-work" target="_blank" rel="noopener noreferrer">新版 Genie</a> 从问答升级为可自主执行任务。</td></tr><tr><td>11-17</td><td><a href="https://techcommunity.microsoft.com/blog/azuresqlblog/whats-new-in-databases-at-microsoft-ignite-2026-ai-ready-data-for-apps-and-agent/4570764" target="_blank" rel="noopener noreferrer">Microsoft</a></td><td>Microsoft IQ、Fabric IQ 本体、语义视图</td><td>语义视图为 Preview；Database agents 为 Preview，本体上下文进入 Operations Agents。</td></tr><tr><td>11-04</td><td><a href="https://cloud.google.com/blog/products/data-analytics/whats-new-with-google-data-cloud/" target="_blank" rel="noopener noreferrer">Google Cloud</a></td><td>Knowledge Catalog 自学习富化、Data Cloud connectors</td><td>Preview；以用户身份 IAM 治理，跨 BigQuery、Looker、Spanner、AlloyDB 与 Cloud SQL。</td></tr><tr><td>11-19</td><td><a href="https://investor.workday.com/news-and-events/press-releases/news-details/2026/Workday-Announces-Intent-to-Acquire-Honeydew-a-Semantic-Layer-for-AI-and-Business-Intelligence/default.aspx" target="_blank" rel="noopener noreferrer">Workday</a></td><td>宣布收购语义层公司 Honeydew</td><td>交易意向，金额未披露，拟并入 Workday Data Cloud。</td></tr></tbody></table><p>三家的分工开始分化：Snowflake 让业务概念经数据管家审批后才对 CoCo、CoWork 生效，自动推断的上下文与已批准定义冲突时以后者为准。</p><p>Databricks 把本体挂在 Genie 的对话入口，并让 <a href="https://www.databricks.com/blog/genie-zeroops-now-public-beta-autonomous-agent-fixes-data-pipelines-lessons-80000-customer" target="_blank" rel="noopener noreferrer">Genie ZeroOps</a> 承接管道运维（公共 Beta）；微软把本体放进 Fabric IQ，并让 Foundry IQ 以 Power BI 语义模型为知识源（Preview）。</p><p><a href="https://cloud.google.com/blog/products/data-analytics/whats-new-with-google-data-cloud/" target="_blank" rel="noopener noreferrer">Google 的 Knowledge Catalog</a>宣称可显著提高智能体准确率并降低时延与词元消耗，均为厂商自测（vendor-reported）。</p><p>国内厂商走的是同一层的不同路径。<a href="https://mp.weixin.qq.com/s?__biz=Mzk3NTEwNTIyOA==&amp;mid=2247507261&amp;idx=2&amp;sn=d2b2586e42a07256374915a2703100eb" target="_blank" rel="noopener noreferrer">阿里云 ADA</a>把语义图谱、业务语义库与记忆库做成统一知识中枢，要求结论带引用溯源；公众号标题写「正式发布」，控制台仍标「公测」并提供 credits 试用包，本期按公测口径记录。多数本体能力仍是 Preview 或发布初期，尚缺跨厂商本体互认的可核验口径。</p><p><strong>评估要点：</strong><br/>- 本体定义的审批、版本与地域差异能否在查询生成前被强制执行。<br/>- 自动推断上下文与已批准定义冲突时的回退行为，需要可查询的审计记录。<br/>- 公测、Preview 与收购意向不押生产，先做自有口径的 POC 并确认 GA 地域与 SLA。</p></div></div><div class="trend-block"><h3>趋势三：模型调用与智能体用量进入平台的治理与计费控制面（高可信）</h3><div class="evidence-box"><strong>核心判断：</strong>网关、追踪、配额与用量报表从外挂工具变成平台内建能力，厂商开始公开企业级 AI 用量数据；同期默认行为变更成为影响成本基线的常规手段，用量与账单开始分开管。</div><div class="body"><table class="product-table"><thead><tr><th>日期</th><th>厂商/项目</th><th>事件</th><th>已公开口径</th></tr></thead><tbody><tr><td>11-03</td><td><a href="https://www.snowflake.com/en/blog/ai-agents-governance-ai-security-cost-control/" target="_blank" rel="noopener noreferrer">Snowflake</a></td><td>Cortex AI Gateway 推理、可观测、成本管理</td><td>GA；MCP 工具治理仍为 Public Preview，Sandboxes 为 Private Preview。</td></tr><tr><td>11-03</td><td><a href="https://cloud.google.com/blog/products/data-analytics/whats-new-with-google-data-cloud/" target="_blank" rel="noopener noreferrer">Google Cloud</a></td><td>BigQuery 数据智能体可观测性</td><td>GA；性能、采用率、延迟与成本进入统一监控。</td></tr><tr><td>11-17</td><td><a href="https://www.databricks.com/blog/introducing-databricks-ai-index-state-enterprise-ai-tokenomics" target="_blank" rel="noopener noreferrer">Databricks</a></td><td>AI Index</td><td>发布；以一万家企业用量公开模型采用与成本，属平台自有观测口径。</td></tr><tr><td>11-17</td><td><a href="https://docs.snowflake.com/en/release-notes/2026/other/2026-11-16-cortex-ai-function-studio-ga" target="_blank" rel="noopener noreferrer">Snowflake</a></td><td>Cortex AI Function Studio 与 Optimization</td><td>GA；按数据集与指标比较提示词、模型候选的质量与估算成本。</td></tr><tr><td>11-18</td><td><a href="https://docs.databricks.com/aws/en/release-notes/product/2026/november" target="_blank" rel="noopener noreferrer">Databricks</a></td><td>Unity Gateway Insights</td><td>Beta；智能体用量与词元浪费变成可查报表。</td></tr></tbody></table><p><a href="https://www.databricks.com/blog/openai-and-databricks-enterprise-ai-your-governed-data" target="_blank" rel="noopener noreferrer">Databricks 把 OpenAI 工具调用统一走 Unity Gateway</a>，<a href="https://cloud.google.com/bigquery/docs/bigquery-agent-analytics" target="_blank" rel="noopener noreferrer">Google Cloud 把 Agent 可观测性压进 BigQuery 与 Looker</a>，<a href="https://community.fabric.microsoft.com/blog/fbc_fabricupdatesblogs/fabric-november-2026-feature-summary/5414311" target="_blank" rel="noopener noreferrer">微软在 Ignite 推出 Data Warehouse 按消费计费预览</a>。方向一致：谁托管凭据，谁记录调用，谁定义计费单位。</p><p>Gartner 同期发布的<a href="https://www.ataccama.com/blog/ataccama-named-a-visionary-in-the-2026-gartner-magic-quadrant-for-data-and-analytics-governance-platforms-governing-data-for-ai-agents-and-what-comes-next" target="_blank" rel="noopener noreferrer">数据与分析治理平台魔力象限</a>把「为 AI Agent 治理数据」列为主线，属机构判断而非已发生的统计结果。</p><p>默认行为变更开始直接动成本基线：<a href="https://docs.snowflake.com/en/release-notes/2026/other/2026-11-20-dynamic-tables-auto-resolves-to-adaptive" target="_blank" rel="noopener noreferrer">Snowflake 把动态表 AUTO 刷新改判为 ADAPTIVE</a>，<a href="https://cloud.google.com/bigquery/docs/release-notes" target="_blank" rel="noopener noreferrer">BigQuery GQL 图查询计费从「必须预留」回摆到按需可用</a>且旧终止公告未明确撤销。厂商披露的降本比例与用量指数均为自测或自有实践（vendor-reported），不在可比基准上。</p><p><strong>评估要点：</strong><br/>- 配额与预算的生效粒度（项目、用户、工作负载）及超限后的业务降级行为。<br/>- 调用日志、成本归因与业务价值指标能否放在同一口径核算。<br/>- 平台默认行为变更需纳入变更管理，合同要求可复现基准与提前告知。</p></div></div><div class="trend-block"><h3>趋势四：交易与分析底座通过并购与产品重构合流（高可信）</h3><div class="evidence-box"><strong>核心判断：</strong>数据库厂商与分析引擎厂商从两侧向对方移动：并购把 Postgres、ClickHouse、实时分析与对象存储装进同一底座，产品侧则把事务数据原生镜像进湖仓，中间复制层被压缩。</div><div class="body"><table class="product-table"><thead><tr><th>日期</th><th>厂商/项目</th><th>事件</th><th>状态</th></tr></thead><tbody><tr><td>11-05</td><td><a href="https://www.enterprisedb.com/press-releases/edb-acquires-altinity-bring-together-two-leading-open-source-databases-advancing-its" target="_blank" rel="noopener noreferrer">EDB</a></td><td>收购 Altinity</td><td>已完成，金额未披露；Postgres 与 ClickHouse 团队合并，ClickHouse 保持 Apache 2.0。</td></tr><tr><td>11-09</td><td><a href="https://clickhouse.com/blog/announcing-clickhouse-platform-largest-expansion" target="_blank" rel="noopener noreferrer">ClickHouse</a></td><td>平台扩张并收购 Xata</td><td>Managed Postgres GA；Observability 与 AI Gateway 公测、Security 私预；分支能力为规划项。</td></tr><tr><td>11-16</td><td><a href="https://www.mongodb.com/company/blog/news/mongodb-acquires-firebolt" target="_blank" rel="noopener noreferrer">MongoDB</a></td><td>完成收购 Firebolt</td><td>1.64 亿美元；官方称相关技术预计 2028 财年初整合进平台。</td></tr><tr><td>11-18</td><td><a href="https://community.fabric.microsoft.com/t5/Fabric-Updates-Blogs/Advancing-Databases-for-the-Next-Generation-of-Applications/ba-p/5172237" target="_blank" rel="noopener noreferrer">Microsoft</a></td><td>Cosmos DB in Fabric 与 Mirroring</td><td>GA；事务数据整建制并入 OneLake，无需自建 CDC 管道。</td></tr><tr><td>11-25</td><td><a href="https://www.oceanbase.com/blog/oceanbase-ai-lakebase-architecture" target="_blank" rel="noopener noreferrer">OceanBase</a></td><td>OceanLake 湖库一体 AI 数据平台</td><td>发布并开源核心引擎；数据库厂商反向切入湖仓。</td></tr></tbody></table><p><a href="https://dropbox.gcs-web.com/news-releases/news-release-details/dropbox-announces-plans-acquire-tigris-data-inc-and-unveils-dbx" target="_blank" rel="noopener noreferrer">Dropbox 3.5 亿美元收购 Tigris Data 并推出 DBX Agent Cloud</a>把对象存储拉进同一叙事；<a href="https://www.postgresql.org/about/press/presskit19/zh" target="_blank" rel="noopener noreferrer">PostgreSQL 19</a>则用 REPACK CONCURRENTLY 与 pg_plan_advice 把在线表重整和查询计划稳定性收进内核，<a href="https://www.postgresql.org/about/news/" target="_blank" rel="noopener noreferrer">EDB 同日宣布平台支持</a>。</p><p><a href="https://tech.china.com/articles/20261111/202611111976763.html" target="_blank" rel="noopener noreferrer">华为云 GaussDB</a>获国内数据库领域首张 EAL5+ 认证，<a href="https://www.cnstock.com/commonDetail/828042" target="_blank" rel="noopener noreferrer">华为磁电存储启动客户联合试商用</a>，温冷数据出现第三条介质路线。</p><p>合流的代价同样明确：单一平台承载事务与分析负载，资源争抢、故障域扩大与扩容粒度受限都是真实约束；MongoDB 把 Firebolt 技术整合排到 2028 财年初，说明「收购完成」与「能力可用」之间仍有长距离。</p><p><a href="https://big5.cctv.com/gate/big5/news.cctv.cn/2026/11/14/ARTIcp9G5NhU2UCxXvTWKF98261114.shtml" target="_blank" rel="noopener noreferrer">11 月 14 日微软 M365 全球服务中断</a>波及 Fabric、Power BI 与 Purview，恢复目标与供应商分散度重新进入采购评估。厂商披露的性能与成本数字均为自测口径（vendor-reported）。</p><p><strong>评估要点：</strong><br/>- 库湖一体写回的一致性语义、故障恢复与资源隔离，需以自有事务负载验证。<br/>- 并购后的产品整合时间表、许可与开源治理安排，宜在采购前取得书面口径。<br/>- 治理与数据面集中后，恢复时间与区域隔离失效的处置方案需单列验收项。</p></div></div><div class="trend-block"><h3>趋势五：国内把 AI 用数写进制度条款，智能体数据底座成为竞争记分牌（高可信）</h3><div class="evidence-box"><strong>核心判断：</strong>11 月国内主线从「发文件、发凭证」推进到可执行的规则条款：数据产权用于训练推理、支持为数据付费、流通责任认定被写进征求意见稿；同期市场评估类目与厂商产品同时转向智能体数据底座。</div><div class="body"><table class="product-table"><thead><tr><th>日期</th><th>机构/厂商</th><th>事件</th><th>已公开信息</th></tr></thead><tbody><tr><td>11-03</td><td><a href="https://www.nda.gov.cn/sjj/swdt/xwfb/1103/20261103204643794126975_pc.html" target="_blank" rel="noopener noreferrer">国家数据局</a></td><td>「十五五」数据要素部署</td><td>顶层文件在制定，AI 用数安全探索新型治理。</td></tr><tr><td>11-06</td><td><a href="https://finance.sina.cn/2026-11-06/detail-inixuqhu4985968.d.html" target="_blank" rel="noopener noreferrer">IDC 市场份额报告</a></td><td>中国大数据平台市场份额，2025</td><td>阿里云 23.5% 首次整体第一；报告数据经厂商公关渠道传播，引用需注意自述成分。</td></tr><tr><td>11-19</td><td><a href="https://www.alibabagroup.com/zh-HK/document-2060147792046718976" target="_blank" rel="noopener noreferrer">阿里巴巴集团公告</a></td><td>2027 财年第二季度业绩</td><td>外部客户收入增速 64%，AI 相关产品收入连续 13 个季度三位数增长。</td></tr><tr><td>11-24</td><td><a href="https://www.nda.gov.cn/sjj/swdt/xwfb/1124/20261124203714873213896_pc.html" target="_blank" rel="noopener noreferrer">国家数据局</a></td><td>组织实施数字经济发展「十五五」行动计划</td><td>到 2030 年核心产业增加值占 GDP 比重目标 12.5%；含行业高质量数据集与全国一体化算力网任务。</td></tr><tr><td>11-26</td><td><a href="https://www.nda.gov.cn/sjj/hdjl/yjzq/yjzqform/list/index_pc.html?code=ff808081-a1d5596e-01a2-17aa8b5d-096b" target="_blank" rel="noopener noreferrer">国家数据局综合司</a></td><td>《关于完善数据规则 赋能人工智能创新发展的若干意见》征求意见稿</td><td>征求意见 11/26–12/6；含数据产权用于训练推理、支持为数据付费、凭登记凭证认定注意义务等条款，将通过试点推动落实。</td></tr></tbody></table><p>产品侧同向：<a href="https://news.qq.com/rain/a/20261116A06M1B00" target="_blank" rel="noopener noreferrer">腾讯云 11/16 发布 TencentDB Agent</a>，<a href="https://www.oceanbase.com/blog/oceanbase-ai-lakebase-architecture" target="_blank" rel="noopener noreferrer">OceanBase 11/25 开源 OceanLake</a>，<a href="https://www.163.com/dy/article/LB4KQ0F80511BBQE.html" target="_blank" rel="noopener noreferrer">中国移动磐维数据库 V4.0</a>提出五个一体化的 AI 原生架构（11/5 发布，厂商称相关场景词元开销降低 50%，为自述口径）。</p><p><a href="https://cloud.tencent.com/developer/article/2779862" target="_blank" rel="noopener noreferrer">腾讯云大数据 11/13 官方稿</a>补全了格物（XPhysis）平台的能力构成与客户实践数字，但文中明确该平台于 10/30 大会推出，属上月事件，本期不重复计入。</p><p>征求意见稿不是生效政策，条款中的「可以」「支持」「鼓励」与试点落地之间仍有距离；数据产权登记凭证能否跨区域互认、行业高质量数据集能否转化为采购预算，也缺可核验口径。IDC 份额与各家披露的性能、成本数字分别属机构统计与厂商自述，不等同于独立基准验证。</p><p><strong>评估要点：</strong><br/>- 征求意见稿的正式发布时间、试点范围与数据产权登记凭证的跨区域互认规则。<br/>- 行业高质量数据集从规划到采购需求、预算落地的转化速度。<br/>- 市场评估类目变化是否带来可复现的能力基准，避免以厂商自述替代实测。</p></div></div></div><div class="section"><div class="section-header"><span class="badge badge-product">产品</span><h2>Product &amp; Tech 月度盘点</h2></div><table class="product-table"><thead><tr><th>日期</th><th>厂商/项目</th><th>事件</th><th>状态</th></tr></thead><tbody><tr><td>11-03</td><td>Google Cloud</td><td>BigQuery 数据智能体可观测性</td><td>GA</td></tr><tr><td>11-03</td><td>Google Cloud</td><td>Iceberg 托管表变更历史与连续查询</td><td>GA</td></tr><tr><td>11-03</td><td>Snowflake</td><td>Open Data Sharing</td><td>GA</td></tr><tr><td>11-03</td><td>阿里云</td><td>OSS Tables 新增 Lance 湖表托管</td><td>发布</td></tr><tr><td>11-03</td><td>Google Cloud</td><td>Knowledge Catalog 的 Knowledge Studio</td><td>Preview</td></tr><tr><td>11-04</td><td>阿里云</td><td>AI 原生大数据服务 ADA（多智能体编排）</td><td>正式发布；控制台标公测</td></tr><tr><td>11-04</td><td>Snowflake</td><td>Cortex AI Gateway 推理、可观测与成本管理</td><td>GA；MCP 工具治理仍 Preview</td></tr><tr><td>11-04</td><td>Snowflake</td><td>Business Ontology 与 Cortex Sense</td><td>即将公开预览，无上线日期</td></tr><tr><td>11-04</td><td>Google Cloud</td><td>BigQuery Graph、Spanner Omni、跨云缓存</td><td>GA</td></tr><tr><td>11-04</td><td>Google Cloud</td><td>AlloyDB Express、面向智能体的 PostgreSQL</td><td>Preview</td></tr><tr><td>11-04</td><td>Azure</td><td>容器应用网关托管 MCP 网关</td><td>公测</td></tr><tr><td>11-04</td><td>阿里云</td><td>Dataphin V6.4（自然语言消费渠道）</td><td>发布</td></tr><tr><td>11-05</td><td>Databricks</td><td>Runtime 19 引入 Spark 4.3.0（10/30 发布）</td><td>发布；季度发版节奏</td></tr><tr><td>11-05</td><td>Snowflake</td><td>Iceberg 表存储备份、托管 MCP 后台运行</td><td>GA / 发布</td></tr><tr><td>11-06</td><td>AWS</td><td>Glue 外部目录 vended credentials</td><td>发布</td></tr><tr><td>11-06</td><td>AWS</td><td>S3 Tables 提供 Hive→Iceberg 托管迁移</td><td>发布</td></tr><tr><td>11-06</td><td>AWS</td><td>Redshift SUPER 单字符串上限提至 1600 万字节</td><td>发布</td></tr><tr><td>11-06</td><td>Databricks</td><td>Power BI 语义模型接入 Genie</td><td>发布</td></tr><tr><td>11-09</td><td>ClickHouse</td><td>Managed Postgres；Observability、AI Gateway、Security</td><td>GA / 公测 / 私预</td></tr><tr><td>11-09</td><td>Databricks</td><td>Unity Catalog 目录恢复 API、目录内 Wiki</td><td>公共预览 / Beta</td></tr><tr><td>11-10</td><td>Databricks</td><td>Genie 业务本体、组织搜索、Teams/Slack 入口</td><td>GA</td></tr><tr><td>11-10</td><td>Snowflake</td><td>CoCoEvolve 进化式优化器开源</td><td>公共预览</td></tr><tr><td>11-12</td><td>微软</td><td>Purview 数据治理退役，OneLake Catalog 成唯一治理底座</td><td>退役公告，一年过渡</td></tr><tr><td>11-12</td><td>Databricks</td><td>新版 Genie：从问答升级为自主执行任务</td><td>发布</td></tr><tr><td>11-13</td><td>华为</td><td>磁电存储启动客户联合试商用</td><td>试商用</td></tr><tr><td>11-16</td><td>腾讯云</td><td>数据库 Agent 平台 TencentDB Agent</td><td>发布</td></tr><tr><td>11-17</td><td>微软</td><td>OneLake 目录联邦、Iceberg 读写凭证下发</td><td>GA</td></tr><tr><td>11-17</td><td>微软</td><td>Database Hub、Fabric Apps、Fabric IQ MCP、Azure HorizonDB</td><td>GA</td></tr><tr><td>11-17</td><td>微软</td><td>Fabric HorizonDB、Database agents、语义视图、按消费计费</td><td>Preview</td></tr><tr><td>11-17</td><td>Databricks</td><td>AI Index（一万家企业用量）</td><td>发布；平台自有观测口径</td></tr><tr><td>11-17</td><td>Snowflake</td><td>Cortex AI Function Studio 与 Optimization</td><td>GA</td></tr><tr><td>11-18</td><td>微软</td><td>Cosmos DB in Fabric 与 Cosmos DB Mirroring</td><td>GA</td></tr><tr><td>11-18</td><td>Google Cloud</td><td>BigQuery AI 函数优化、跨区域容灾、语义检索重排</td><td>GA</td></tr><tr><td>11-18</td><td>Databricks</td><td>Unity Gateway Insights</td><td>Beta</td></tr><tr><td>11-19</td><td>PostgreSQL</td><td>19 正式版（REPACK CONCURRENTLY、pg_plan_advice）</td><td>发布</td></tr><tr><td>11-19</td><td>Google Cloud</td><td>Database Center 代理式变更评估</td><td>Preview</td></tr><tr><td>11-20</td><td>Databricks</td><td>Genie ZeroOps 自治管道运维</td><td>公共 Beta</td></tr><tr><td>11-20</td><td>Snowflake</td><td>Cortex Agent SDK 1.0</td><td>GA</td></tr><tr><td>11-23</td><td>Snowflake</td><td>Decision 专用决策模型、动态表 AUTO 改判 ADAPTIVE</td><td>公共预览 / 默认行为变更</td></tr><tr><td>11-24</td><td>Elastic</td><td>ES QL Data Federation 直查 S3 开放格式</td><td>发布</td></tr><tr><td>11-24</td><td>AWS</td><td>Aurora Serverless MySQL 上限提至 384 ACU</td><td>发布</td></tr><tr><td>11-25</td><td>OceanBase</td><td>OceanLake 湖库一体 AI 数据平台</td><td>发布并开源核心引擎</td></tr><tr><td>11-26</td><td>Snowflake</td><td>Native Apps 容器应用 FedRAMP（Azure）</td><td>GA</td></tr><tr><td>11-27</td><td>Google Cloud</td><td>BigQuery cross-cloud connections 全区域</td><td>GA</td></tr><tr><td>11-27</td><td>Google Cloud</td><td>Managed Airflow Agentic upgrade check</td><td>发布</td></tr><tr><td>11-30</td><td>AWS</td><td>Glue 6.1、数据目录内置数据与 AI 资产血缘</td><td>GA；成本数字为 vendor-reported</td></tr><tr><td>11-30</td><td>AWS</td><td>S3 Tables PutRows 行级直写、Neptune Graph Sessions</td><td>GA；成本数字为 vendor-reported</td></tr></tbody></table></div><div class="section"><div class="section-header"><span class="badge badge-capital">资本</span><h2>Capital &amp; Corporate 月度盘点</h2></div><table class="product-table"><thead><tr><th>日期</th><th>类型</th><th>事件</th><th>核心数据与状态</th></tr></thead><tbody><tr><td>11-02</td><td>财报</td><td>Palantir 发布 2026 年第三季度业绩</td><td>单季营收 23.13 亿美元增 96%、首次突破 20 亿美元，美国商业收入同比增 148%，上调全年指引。</td></tr><tr><td>11-03</td><td>募资</td><td>Oracle 宣布约 200 亿美元融资</td><td>股本折让发行叠加五批固定利率债券，依据 SEC 备案文件。</td></tr><tr><td>11-04</td><td>融资</td><td>观测云完成 A 轮与 A+ 轮合计近亿元</td><td>与驻云信息拆分独立运营，单一来源。</td></tr><tr><td>11-05</td><td>收购</td><td>EDB 收购 Altinity</td><td>金额未披露，交易已完成；合并后客户逾 1860 家为厂商口径。</td></tr><tr><td>11-05</td><td>融资</td><td>Sentra 完成 1.5 亿美元 C 轮</td><td>Capital One Ventures 领投，智能体数据安全方向。</td></tr><tr><td>11-05</td><td>收购</td><td>Dropbox 宣布收购 Tigris Data</td><td>约 3.5 亿美元现金；11/3 签署最终协议、11/5 对外宣布，预计 2026 年四季度交割，尚未完成。</td></tr><tr><td>11-06</td><td>融资</td><td>Ocient 完成 1 亿美元 C 轮</td><td>PB 级智能体分析方向。</td></tr><tr><td>11-09</td><td>收购</td><td>ClickHouse 收购 Xata</td><td>金额未披露；分支、复制与缩零环境为 Managed Postgres 规划新增能力。</td></tr><tr><td>11-16</td><td>收购</td><td>MongoDB 完成收购 Firebolt</td><td>1.64 亿美元；官方称技术整合预计 2028 财年初，8-K 于 11/17 提交。</td></tr><tr><td>11-17</td><td>财报</td><td>NVIDIA 发布 FY2027 Q3 业绩</td><td>营收 1158 亿美元增 103%，数据中心 1076 亿美元增 110%；Q4 指引 1300 亿美元且不含中国数据中心计算收入。</td></tr><tr><td>11-17</td><td>融资</td><td>LanceDB 完成 5750 万美元 B 轮</td><td>多模态训练数据层成为独立赛道。</td></tr><tr><td>11-19</td><td>收购</td><td>Workday 宣布收购语义层公司 Honeydew</td><td>金额未披露，拟并入 Workday Data Cloud；为交易意向。</td></tr><tr><td>11-19</td><td>财报</td><td>阿里巴巴发布 2027 财年第二季度业绩</td><td>阿里云外部客户收入同比增 64%、AI 云与算力服务收入 609.73 亿元增 53%；AI 相关产品收入连续 13 个季度三位数增长，据集团公告。</td></tr><tr><td>11-24</td><td>财报</td><td>Workday 发布 FY2027 Q3 业绩</td><td>AI 产品合同价值三倍增长为媒体转述，语义层收购条款未披露。</td></tr></tbody></table><div class="body" style="margin-top:16px"><p><strong>月度资本流向：</strong></p><ul><li>并购主线是「交易与分析装进同一底座」：EDB×Altinity、ClickHouse×Xata、MongoDB×Firebolt、Dropbox×Tigris 四笔在一个月内落地或宣布，其中仅 MongoDB 与 Dropbox 披露金额，且 MongoDB 明确把技术整合排到 2028 财年初。</li><li>语义层第一次以独立标的出现：Workday 宣布收购 Honeydew，与 Snowflake、Databricks、微软同月把本体做成平台能力形成呼应，业务上下文的定价开始脱离数据库品类。</li><li>算力供给侧的现金体量继续放大：NVIDIA FY2027 Q3 营收 1158 亿美元、数据中心 1076 亿美元；Oracle 约 200 亿美元股债组合募资，AI 基建融资从股权延伸到债券与长期协议。</li><li>一级市场围绕智能体数据层与用量治理定价：Sentra 1.5 亿美元、Ocient 1 亿美元、LanceDB 5750 万美元与国内观测云近亿元，叙事集中在数据安全、PB 级分析、多模态训练数据与可观测性。</li><li>平台自有观测数据开始成为公开资产：Databricks AI Index 以一万家企业用量披露模型采用与成本，属平台口径，不等同于行业统计；Palantir、阿里巴巴与 NVIDIA 的财报数字分别来自各自财报或集团公告，需按来源属性区分。</li></ul></div></div><div class="section"><div class="section-header"><span class="badge badge-watchlist">跟踪</span><h2>Watchlist 月度复盘</h2></div><h3 style="font-size:15px;margin:16px 0 8px;color:var(--green)">✅ 已发布或状态已确认</h3><div class="item"><span style="color:var(--green);margin-right:6px">✅</span><strong>PostgreSQL 19</strong>：<a href="https://www.postgresql.org/about/press/presskit19/zh" target="_blank" rel="noopener noreferrer">官方新闻资料包</a>确认 11/19 正式发布，10 月「推迟至 11/19」的悬念闭环；REPACK CONCURRENTLY 与 pg_plan_advice 进内核，注意与既有 VACUUM FULL 流程的兼容安排。</div><div class="item"><span style="color:var(--green);margin-right:6px">✅</span><strong>阿里云 ADA</strong>：11/4 公众号宣布正式推出，控制台标注「公测」并提供 4000 credits 试用，9/10 月「云栖大会 ADA 的 GA 节奏」按「发布、但仍公测」结案，商业化计费口径待官方页。</div><div class="item"><span style="color:var(--green);margin-right:6px">✅</span><strong>Snowflake on OCI</strong>：Expedition 2026 与 12/2 财报口径均确认 Oracle 将成为首家以第一方服务形式提供 Snowflake 的超大规模云厂商，仍无具体上线日期，跨云共享与故障转移方案未公开。</div><div class="item"><span style="color:var(--green);margin-right:6px">✅</span><strong>NVIDIA 收购 Hugging Face</strong>：NVIDIA FY2027 Q3 财报的前瞻性陈述仍使用 &quot;pending acquisition of Hugging Face&quot;，11 月未见交割完成公告，状态从「待披露」收敛为「财报确认仍待完成」。</div><div class="item"><span style="color:var(--green);margin-right:6px">✅</span><strong>腾讯云 TDSQL Nexa / Boundless 与格物（XPhysis）</strong>：11/13 官方稿补全 XPhysis 平台能力构成、五段流水线与客户实践数字，并明确 10/30 大会推出；两款 TDSQL 产品仍未见会后官方 GA 页与计费口径。10 月月报把 XPhysis 记作「将推出」，以本次官方稿的 10/30 口径为准，该事件归上月。</div><div class="item"><span style="color:var(--green);margin-right:6px">✅</span><strong>Purview 数据治理退役</strong>：11/12 官方公告确认一年后退役、OneLake Catalog 为唯一治理底座，10 月的治理面重组传闻转为一手确认。</div><div class="item"><span style="color:var(--green);margin-right:6px">✅</span><strong>Apache Doris 5.0</strong>：11 月仍处路线图窗口，未见官方一手发布页；Capy Agent 亦未见官方发布页，继续按待核处理。</div><h3 style="font-size:15px;margin:16px 0 8px;color:var(--orange)">🔄 仍在跟踪</h3><div class="item"><span style="color:var(--orange);margin-right:6px">🔄</span><strong>Nscale IPO</strong>：11/12 提交 S-1/A，发行价区间、股数与上市日期仍为空白；11/11 有媒体报道考虑推迟至 2027 年，管理层未作最终决定。定价与登记声明生效继续待核。</div><div class="item"><span style="color:var(--orange);margin-right:6px">🔄</span><strong>Crusoe Series F 后续交割、Snowflake 可转债资金用途</strong>：11 月未见官方披露具体收购落地。</div><div class="item"><span style="color:var(--orange);margin-right:6px">🔄</span><strong>Snowflake Business Ontology / Cortex Sense</strong>：官方口径为「即将公开预览」，无上线日期；Cortex Sandboxes、Agent Abuse Detection、动态模型路由仍为 Private Preview。</div><div class="item"><span style="color:var(--orange);margin-right:6px">🔄</span><strong>Salesforce Data 360 → OneLake 快捷方式</strong>：11/17 为 Public Preview；反向的 OneLake → Data 360 联邦已 GA，跨租户权限映射与计费口径待观察。</div><div class="item"><span style="color:var(--orange);margin-right:6px">🔄</span><strong>Databricks 新一轮融资</strong>：11/23 媒体报道早期洽谈、目标估值约 2250 亿美元，无公司公告，按传闻处理，未纳入资本表。</div><div class="item"><span style="color:var(--orange);margin-right:6px">🔄</span><strong>SLS DataAgent 10/8 商业化与 OSS Agent 10 月底计费</strong>：仍未见事后官方生效确认；阿里云 PolarDB PostgreSQL Agentic Database 定档 12/1 商业化，属跨月事项。</div><div class="item"><span style="color:var(--orange);margin-right:6px">🔄</span><strong>微软 M365 全球服务中断</strong>：11/17 初步事后报告称三重因素叠加引发级联失效，11/20 前后最终报告的区域隔离失效原因与 Fabric 治理面恢复质量仍需核对一手文件。</div><div class="item"><span style="color:var(--orange);margin-right:6px">🔄</span><strong>厂商自报性能数字</strong>：AWS Glue 6.1 成本降 40%、S3 Tables PutRows 降 80%、Google Knowledge Catalog 准确率提升、腾讯云 XPhysis 客户案例、中国移动词元开销降 50% 等均为 vendor-reported，未经独立基准验证。</div><div class="item"><span style="color:var(--orange);margin-right:6px">🔄</span><strong>数据产权凭证跨区域互认与词元交易结算</strong>：11/26 征求意见稿写入凭登记凭证认定注意义务，但试点名单、互认规则与结算标准未公布。</div><h3 style="font-size:15px;margin:16px 0 8px;color:var(--blue)">📅 12 月重点关注</h3><div class="item"><span style="color:var(--blue);margin-right:6px">📅</span>AWS re:Invent 2026（12/1 起）数据与分析专场的 GA / Preview 状态、可用地域与计费口径。</div><div class="item"><span style="color:var(--blue);margin-right:6px">📅</span>Snowflake FY2027 Q3 财报（12/2）中 CoCo、CoWork 采用口径与 AI 负载毛利率变化。</div><div class="item"><span style="color:var(--blue);margin-right:6px">📅</span>Snowflake Business Ontology、Cortex Sense 与 Gateway Tools 的公测落地时间。</div><div class="item"><span style="color:var(--blue);margin-right:6px">📅</span>Oracle 语义层、Snowflake on OCI 与 Google × Oracle 双向湖仓的可用时间与跨云复制方案。</div><div class="item"><span style="color:var(--blue);margin-right:6px">📅</span>腾讯云 TDSQL Nexa / Boundless、COS Express 的官方 GA 页、地域与计费；TCHouse-C 两款表引擎「公测 / 白名单试用」口径何时统一。</div><div class="item"><span style="color:var(--blue);margin-right:6px">📅</span>国家数据局 AI 用数征求意见稿的正式发布时间、试点范围与数据产权凭证跨区域互认规则。</div><div class="item"><span style="color:var(--blue);margin-right:6px">📅</span>Microsoft Purview 数据治理迁移窗口、高监管行业过渡安排与 OneLake Catalog 权限模型。</div><div class="item"><span style="color:var(--blue);margin-right:6px">📅</span>MongoDB 整合 Firebolt、EDB 整合 Altinity、ClickHouse 整合 Xata 的产品化时间表与开源治理安排。</div><div class="item"><span style="color:var(--blue);margin-right:6px">📅</span>Nscale IPO 定价与登记声明生效；Crusoe 后续交割；Databricks 融资传闻是否有正式公告。</div><div class="item"><span style="color:var(--blue);margin-right:6px">📅</span>Iceberg REST 目录联邦的凭证、审计与版本标签能否形成跨引擎可核验的互认口径。</div></div><div class="section"><div class="section-header"><span class="badge badge-verdict">延伸</span><h2>延伸阅读</h2></div><p><strong><a href="https://community.fabric.microsoft.com/t5/Fabric-Updates-Blog/OneLake-The-unified-foundation-for-data-context-governance-and/ba-p/5423035" target="_blank" rel="noopener noreferrer">Microsoft：Ignite 2026 OneLake 统一基础公告</a></strong>  <br/>目录联邦、Iceberg 读写凭证下发与 IQ Sharing 的原始状态表述。</p><p><strong><a href="https://www.snowflake.com/en/blog/ai-agents-governance-ai-security-cost-control/" target="_blank" rel="noopener noreferrer">Snowflake：Expedition 2026 智能体治理与业务上下文</a></strong>  <br/>Business Ontology、Cortex AI Gateway 与各类 Preview 能力的官宣边界。</p><p><strong><a href="https://investor.nvidia.com/news/press-release-details/2026/NVIDIA-Announces-Financial-Results-for-Third-Quarter-Fiscal-2027/default.aspx" target="_blank" rel="noopener noreferrer">NVIDIA：FY2027 第三季度业绩公告</a></strong>  <br/>营收、数据中心收入、Q4 指引与 Hugging Face 收购仍待完成的原始文件。</p><p><strong><a href="https://www.postgresql.org/about/press/presskit19/zh" target="_blank" rel="noopener noreferrer">PostgreSQL 19 官方新闻资料包</a></strong>  <br/>11/19 发布日期、REPACK CONCURRENTLY 与 pg_plan_advice 的官方说明。</p><p><strong><a href="https://www.nda.gov.cn/sjj/hdjl/yjzq/yjzqform/list/index_pc.html?code=ff808081-a1d5596e-01a2-17aa8b5d-096b" target="_blank" rel="noopener noreferrer">国家数据局综合司：AI 用数规则征求意见公告</a></strong>  <br/>征求意见窗口、试点推进方式与「支持为数据付费」等条款的原文。</p><p><strong><a href="https://cloud.google.com/blog/products/data-analytics/whats-new-with-google-data-cloud/" target="_blank" rel="noopener noreferrer">Google Cloud：What&#x27;s new with Google Data Cloud</a></strong>  <br/>按周归档的 11 月发布清单，区分 GA 与 Preview 的权威索引。</p><p><strong><a href="https://mp.weixin.qq.com/s?__biz=Mzk3NTEwNTIyOA==&amp;mid=2247507261&amp;idx=2&amp;sn=d2b2586e42a07256374915a2703100eb" target="_blank" rel="noopener noreferrer">阿里云：AI 原生大数据服务 ADA 正式发布</a></strong>  <br/>多智能体编排、统一知识中枢与试用开通方式的官方说明。</p></div>
+
+  <div class="footer">
+    <p>Data+AI Monthly Report</p>
+  </div>
+</div>
+</body>
+</html>
