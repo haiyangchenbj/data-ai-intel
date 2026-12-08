@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Data+AI 全球日报 | 2026-12-08</title>
+<style>
+  :root {
+    --primary: #1a73e8;
+    --primary-light: #e8f0fe;
+    --accent: #ea4335;
+    --bg: #f8f9fa;
+    --card-bg: #ffffff;
+    --text: #202124;
+    --text-secondary: #5f6368;
+    --border: #dadce0;
+    --green: #34a853;
+    --orange: #fbbc04;
+    --purple: #9334e6;
+    --teal: #00897b;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.7;
+    padding: 20px;
+  }
+  .container { max-width: 900px; margin: 0 auto; }
+
+  /* Header */
+  .header {
+    background: linear-gradient(135deg, #1a73e8 0%, #0d47a1 100%);
+    color: white;
+    padding: 32px 40px;
+    border-radius: 16px;
+    margin-bottom: 24px;
+    box-shadow: 0 4px 20px rgba(26, 115, 232, 0.3);
+  }
+  .header h1 { font-size: 26px; font-weight: 700; margin-bottom: 4px; }
+  .header .date { font-size: 14px; opacity: 0.85; }
+
+  /* Summary Box */
+  .summary-box {
+    background: var(--card-bg);
+    border-left: 4px solid var(--accent);
+    border-radius: 12px;
+    padding: 28px;
+    margin-bottom: 24px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+  }
+  .summary-box h2 { font-size: 18px; color: var(--accent); margin-bottom: 16px; }
+  .summary-box ol { padding-left: 20px; }
+  .summary-box li { margin-bottom: 8px; font-size: 15px; }
+  .summary-box .verdict {
+    background: var(--primary-light);
+    padding: 12px 16px;
+    border-radius: 8px;
+    margin-top: 16px;
+    font-size: 14px;
+    color: var(--primary);
+    font-weight: 500;
+  }
+
+  /* Section */
+  .section {
+    background: var(--card-bg);
+    border-radius: 12px;
+    padding: 28px;
+    margin-bottom: 20px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+  }
+  .section-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 20px;
+    padding-bottom: 12px;
+    border-bottom: 2px solid var(--border);
+  }
+  .section-header .badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    border-radius: 8px;
+    font-weight: 700;
+    font-size: 14px;
+    color: white;
+  }
+  .badge-a { background: var(--accent); }
+  .badge-b { background: var(--primary); }
+  .badge-c { background: var(--green); }
+  .badge-d { background: var(--teal); }
+  .badge-e { background: var(--orange); }
+  .section-header h2 { font-size: 18px; font-weight: 600; }
+
+  /* Item */
+  .item {
+    padding: 16px 0;
+    border-bottom: 1px solid #f0f0f0;
+  }
+  .item:last-child { border-bottom: none; }
+  .item h3 {
+    font-size: 16px;
+    font-weight: 600;
+    margin-bottom: 8px;
+    color: var(--text);
+  }
+  .item .source {
+    font-size: 13px;
+    color: var(--text-secondary);
+    margin-bottom: 8px;
+  }
+  .item .source a { color: var(--primary); text-decoration: none; }
+  .item .source a:hover { text-decoration: underline; }
+  .item .body { font-size: 14px; line-height: 1.7; color: #3c4043; }
+  .item .impact {
+    background: #f0f7ff;
+    padding: 10px 14px;
+    border-radius: 8px;
+    margin-top: 10px;
+    font-size: 13px;
+    color: #1a56db;
+  }
+
+  /* 投融资特殊样式 */
+  .funding-tag {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 4px;
+    font-size: 12px;
+    font-weight: 600;
+    margin-right: 6px;
+  }
+  .tag-funding { background: #fce4ec; color: #c62828; }
+  .tag-earnings { background: #e3f2fd; color: #1565c0; }
+  .tag-ipo { background: #f3e5f5; color: #7b1fa2; }
+  .tag-ma { background: #e8f5e9; color: #2e7d32; }
+
+  /* Footer */
+  .footer {
+    text-align: center;
+    padding: 20px;
+    font-size: 12px;
+    color: var(--text-secondary);
+  }
+
+  /* Responsive */
+  @media (max-width: 640px) {
+    body { padding: 12px; }
+    .header { padding: 24px; }
+    .header h1 { font-size: 22px; }
+    .section, .summary-box { padding: 20px; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <div class="header">
+    <h1>📊 Data+AI 全球日报</h1>
+    <div class="date">2026-12-08 · 严格只包含过去24小时信息</div>
+  </div>
+
+  <!-- 根据实际日报内容填充以下模板 -->
+
+  <div class="summary-box">
+    <h2>🔥 今日最重要的3个变化</h2>
+    <ol>
+      <li>执行层与作业形态都在向可复用的公共底座收拢</li>
+      <li>共享数据的成本边界开始由副本位置而不是接口决定</li>
+      <li>计量与权限的默认口径正成为平台选型的前置条件</li>
+    </ol>
+    <div class="verdict">
+      <strong>总判断：</strong>当天的变化集中在两处：底层执行与作业调度被抽象成可共用、可治理的对象，跨组织共享则把成本与权限边界前移到部署位置。评估重点应从能力清单转向默认行为生效之后，谁承担出口流量、谁握有权限变更权、口径缺失时如何验收。
+    </div>
+  </div>
+
+  <!-- Section A: Top Signals -->
+  <div class="section">
+    <div class="section-header">
+      <span class="badge badge-a">A</span>
+      <h2>Top Signals</h2>
+    </div>
+    <div class="item">
+    <h3>Linux 基金会拟设 Velox 基金会，Meta 把数据执行层交给中立治理</h3>
+    
+    <div class="body"><b>来源：</b> <a href="https://www.prnewswire.com/news-releases/linux-foundation-announces-intent-to-launch-velox-foundation-302959293.html">Linux 基金会官方新闻稿（12 月 7 日）</a><br><b>摘要：</b> 12 月 7 日，Linux 基金会宣布 Meta 已把 Velox 捐给基金会，并拟成立 Velox Foundation。Velox 提供可组合、可复用的数据处理组件，作为构建数据系统的共享执行层；支持者包括蚂蚁集团、DataPelago、IBM、Google、Meta、Microsoft、NVIDIA 与 Uber 等。公告称 IBM watsonx.data 用它支撑 Presto C++ 与 GPU 原生执行，Google Cloud 共同开发它来驱动 Lightning Engine，Microsoft 用于 Fabric 原生执行引擎，NVIDIA 提到 Velox-cuDF 模块可把负载迁到 GPU。<br><b>为什么对数据平台重要：</b> 三家路径不同的商业产品已共用同一执行层，中立治理改变的是优化成果的归属与投入方式：函数语义、数据类型和运行时优化做一次，多引擎都能复用。对选型的意义是引擎差异更多留在接口与产品层，底层执行能力趋同；但公告表述是「拟成立」，未给治理章程、成员分级与时间表，各厂商继续共建仍是目标而非已发生的治理结果。</div>
+</div>
+<div class="item">
+    <h3>Snowflake 把多文件作业变成受治理的对象，Code Bundles 正式可用</h3>
+    
+    <div class="body"><b>来源：</b> <a href="https://www.snowflake.com/en/blog/code-bundles-generally-available-python-java-scala-spark-jobs/">Snowflake 官方博客（12 月 7 日）</a><br><b>摘要：</b> 12 月 7 日官方博客宣布 Code Bundles 正式可用。它是 Snowflake 一等对象，由项目文件加一份描述语言、计算、运行时版本、依赖与密钥的配置文件组成，可从 stage、Workspace 或本地文件夹创建，运行时由平台注入 Snowpark session，不存连接凭据；角色决定谁能创建与执行，task 负责排程，CLI、Python API、REST API 与 Airflow 可触发，更新为不可变版本。GA 新增 Java（JDK 11 或 17）与 Scala 2.12 跑在仓库计算上，以及运行结果可回传给任务、脚本块或 API 调用方。ETL 脚本走虚拟仓库，Python 重负载走计算池，Spark 作业经 Snowpark Connect 批处理，Snowsight 统一展示运行历史。官方注明 Spark 类 Code Bundle 在中国区不可用。<br><b>为什么对数据平台重要：</b> 过去多文件项目要包进存储过程、逐个对齐函数签名与依赖，或另起调度与容器服务；把它们变成受角色、任务与运行历史管辖的对象，等于给数据工程补上一条与表和视图同级的投产路径，结果回传还让作业能驱动后续分支。真正要核对的是仓库与计算池两种计费口径、不可变版本对回滚的意义，以及中国区不支持 Spark 类 bundle 造成的迁移差异。</div>
+</div>
+<div class="item">
+    <h3>Databricks 让共享数据复制到接收方区域，跨云读取不再由提供方付出口费</h3>
+    
+    <div class="body"><b>来源：</b> <a href="https://docs.databricks.com/aws/en/release-notes/product/2026/december">Databricks 官方 12 月平台发布说明</a><br><b>摘要：</b> 12 月 7 日发布说明：OpenSharing Global Distribution 进入 Beta，提供方可用 Global Distribution 把 share 内数据复制到每个接收方所在区域，接收方读本地副本，提供方由此避免接收方读取产生的跨区域与跨云 egress。发布说明只有这一段，未附定价、复制延迟、支持区域与一致性口径；页面开头注明发布分阶段推出，账户可能晚于初始发布日期一周或更久才更新。<br><b>为什么对数据平台重要：</b> 跨组织数据共享的成本模型从「谁读谁拉、出口费记在提供方」改为「按接收方位置预先复制」，共享定价、容量规划与跨云架构都要跟着改：提供方用存储与复制换取可预测的读取费用，接收方拿到本地读取时延。但副本落地同时把数据驻留、删除同步与权限一致性变成新的治理对象，Beta 阶段又缺定价与延迟数字，实际是否更省取决于共享更新频率与副本数量。</div>
+</div>
+  </div>
+
+  <!-- Section B: Product & Tech -->
+  <div class="section">
+    <div class="section-header">
+      <span class="badge badge-b">B</span>
+      <h2>Product & Tech</h2>
+    </div>
+    <div class="item">
+    <h3>Snowflake 把调用方授权扩到共享数据库角色与应用角色</h3>
+    
+    <div class="body"><b>来源：</b> <a href="https://docs.snowflake.com/release-notes/2026/other/2026-12-07-caller-grants-shared-database-roles">Snowflake 官方发布说明（12 月 7 日）</a><br><b>摘要：</b> 12 月 7 日发布说明：可对共享数据库角色、SNOWFLAKE 数据库中的应用角色授予 caller grant，以受限调用方权限运行的可执行体随后可代表调用方使用该角色或其层级中的角色。提供方在导入数据库中共享对象时无法逐个授予 caller grant，改为在导入库上继承并覆盖该类型的全部对象，SNOWFLAKE 数据库同理。调用方仍需通过 GRANT DATABASE ROLE、GRANT APPLICATION ROLE 或角色继承取得角色；GRANT CALLER DATABASE ROLE 只支持共享数据库角色，GRANT CALLER APPLICATION ROLE 只支持 SNOWFLAKE 数据库中的应用角色。<br><b>对数据平台的影响：</b> 共享数据与应用内执行体的权限边界被拆得更细：不必把对象逐项授权，也不必给可执行体常驻高权限，而是让它在调用者身份下临时借用角色。代价是授权链分两层，审计要同时看 caller grant 与调用方自身的角色继承，跨组织共享场景下尤其需要确认角色层级是否把不该放开的权限一并带入。</div>
+</div>
+<div class="item">
+    <h3>Zilliz Cloud 给应用身份、审计日志与向量检索用量各补一条可核验链路</h3>
+    
+    <div class="body"><b>来源：</b> <a href="https://docs.zilliz.com/docs/release-notes-2106">Zilliz Cloud 官方变更日志（12 月 7 日）</a><br><b>摘要：</b> 12 月 7 日变更日志新增：Service Accounts 让应用与自动化拥有独立身份与角色，API 密钥与用户解绑，既有自定义密钥的原值、有效期与权限保留；平台审计日志可单次导出最多 10 万条、每次查询覆盖 90 天，或持续转发到 S3、Google Cloud Storage、Azure Blob Storage 与 HTTPS 端点；Lake-Search 可查看集群活动与请求阶段、导出 Query CU 或 Indexing CU 用量用于账单核对。另有创建 Dedicated 集群时可选 Milvus 2.6 GA 或 3.0 公测版（默认 GA）、专用集合作为 External Collection 来源（公测）、BYOC 加密与迁移、StructArray 嵌套数组与字段变更（公测）等。<br><b>对数据平台的影响：</b> 把「谁能访问、做过什么、按什么计量」从用户维度拆到应用与用量维度，向量检索服务由此进入与其他数据服务一致的审计和账单核对口径，密钥轮换也不再绑在个人账号上。多项仍标 Public Preview 或 On Request，配额、转发延迟与跨云计量是否一致都未给，不能按已 GA 的能力写进选型或合规承诺。</div>
+</div>
+<div class="item">
+    <h3>AWS 官方实测：补上业务口径后，同一模型答对率的差距来自上下文而非 SQL</h3>
+    
+    <div class="body"><b>来源：</b> <a href="https://aws.amazon.com/cn/blogs/china/agent-understand-aws-context-practice/">亚马逊云科技官方博客（12 月 7 日）</a><br><b>摘要：</b> 12 月 7 日官方技术博客用虚构连锁咖啡品牌做对照：同一模型、同一份数据，两个智能体都不带业务规则、都能执行 SQL，差别只在能否检索上下文图谱与文档。14 道经营问题中，能查口径的一组答对 13 道，对照组 1 道；没有对应已验证查询的 7 道题答对 6 道；工具调用平均每题 3.0 次对 7.4 次。博客还说明建图路径：结构化元数据直接导入、文档按本体抽取，变更须过策展策略；权限沿用 Lake Formation 与文档 ACL，服务当前在美东、美西与爱尔兰可用。官方明确注明每题只运行 1 次、样本较小，数字用于说明差别方向。<br><b>对数据平台的影响：</b> 口径被做成可版本化、可策展、可审计的数据资产，而不是写进每个智能体的提示词；元数据、权限与用量归集要更早进入架构。但示例的题目、评分口径与数据集都由作者设定，且官方已标注单次运行、样本较小，不能当作跨厂商准确率基准，落地仍应用自有经营问题集复现，并把口径手册的维护责任落到具体团队。</div>
+</div>
+  </div>
+
+  <!-- Section C: Views & Research (People & Views + Analyst Insights 合并) -->
+  <div class="section">
+    <div class="section-header">
+      <span class="badge badge-c">C</span>
+      <h2>Views & Research</h2>
+    </div>
+    <div class="item">
+    <h3>张向宏：词元工厂仍停在换招牌阶段，先过计量关再谈规模</h3>
+    
+    <div class="body"><b>来源：</b> <a href="https://news.qq.com/rain/a/20261207A0A0Z000">《通信产业报》全媒体采访（12 月 7 日）</a><br><b>核心观点：</b> 国家数据专家咨询委员会委员、全国数标委数据基础设施工作组组长张向宏在 12 月 7 日刊出的采访中判断，词元工厂「方向确定，但今天仍处在非常早期的探索阶段」，不少平台尚停留在更换招牌：算力型约占一半、模型型三分之一还多，数据型最有前景也最薄弱。他把词元定义为数据、算力、模型三种能力的统一封装与计量单位，并指出三层不统一：不同公司、同一公司不同模型、同一模型在不同提示词与智能体路径下的消耗都不可比；五年之内谁能跑通谁就是领头羊，今天一个都还没跑通。对重复建设，他不赞成探索初期提前定框，主张市场跑出事实标准再规范。<br><b>映射到数据平台的判断：</b> 与数据平台直接相关的是数据型这一环：私域数据供不出来、原始数据变不成高质量数据，词元工厂就没有上游。高质量数据集的来源、标注规范、质量评测与更新机制要先于计量计费标准落地，平台的元数据、权限与用量归集也要能支撑可追溯的结算。国家数据局已把健全词元计量计费、质量测评等标准规范列为下一步重点，但采访明确指出规范时机仍有争议，现阶段不宜把词元单价当作跨平台可比指标。</div>
+</div>
+<div class="item">
+    <h3>IDC：数据库分支正在成为 AI 开发的标配，供应商整合同步加速</h3>
+    
+    <div class="body"><b>来源：</b> <a href="https://news.qq.com/rain/a/20261207A0BG7E00">IDC 研究总监采访实录（12 月 7 日）</a><br><b>核心观点：</b> IDC 人工智能、自动化、数据与分析研究总监 Devin Pratt 在 12 月 7 日刊出的采访中说，「在 IDC 的研究中，近八成组织正在对智能体 AI 进行重大投入或已在实际运行，而安全与合规是扩展这一应用的最大障碍」，并称智能体以机器速度构建和测试，Aurora 分支为它们提供了一份具备相同安全控制的生产副本。他进一步指出竞争正在升温，Databricks、Snowflake 与谷歌都在把 PostgreSQL 与分析及 AI 连接，分支能力在 AI 开发中「正日益成为标配」；据 IDC 研究，约三分之二的组织正试图把数据库供应商整合到更少的几家。<br><b>映射到数据平台的判断：</b> 分支从便利功能变成选型项，验收重点应落在权限、加密与脱敏策略是否随分支继承，以及分支计算与变更数据的计费能否归到具体任务；供应商整合比例则指向采购侧的另一条约束，把分支、目录、语义层与智能体接入拆给多家，会放大策略继承与审计的接缝。文中数字均为 IDC 研究口径与受访者表述，未见原始报告全文与样本说明。</div>
+</div>
+  </div>
+
+  <!-- Section D: Capital & Corporate -->
+  <div class="section">
+    <div class="section-header">
+      <span class="badge badge-d">D</span>
+      <h2>Capital & Corporate</h2>
+    </div>
+    <!-- 使用 funding-tag 类标注类型 -->
+    <!-- <span class="funding-tag tag-funding">投融资</span> -->
+    <!-- <span class="funding-tag tag-earnings">财报发布</span> -->
+    <!-- <span class="funding-tag tag-ipo">IPO</span> -->
+    <!-- <span class="funding-tag tag-ma">收购兼并</span> -->
+    <div class="item">
+    <h3>【投融资】DatologyAI 融资一亿美元，把训练数据整编做成独立品类</h3>
+    
+    <div class="body"><b>来源：</b> <a href="https://www.prnewswire.com/news-releases/datologyai-raises-100m-series-b-at-a-1b-valuation-to-help-every-business-build-and-own-intelligence-powered-by-its-own-data-302958381.html">DatologyAI 官方新闻稿（12 月 7 日）</a><br><b>核心数据：</b> 12 月 7 日宣布 1 亿美元 B 轮，估值 10 亿美元，Bain Capital Ventures 与 NEA 共同领投，Battery Ventures、HRT Ventures 新加入，Amplify Partners、Felicis、Radical Ventures 跟投；官方称过去一年营收增长十倍至中等八位数、团队翻倍，此前累计融资约 5770 万美元为媒体口径。<br><b>摘要：</b> 公司把公共、授权与自有数据整编成训练数据集，产品 Curation Studio 完全运行在客户私有云或本地，负责剔除重复与低质材料、按任务挑数据、依高质量文档生成合成样本并调优各训练阶段的混合比例。官方称最高可省 100 倍训练算力；汤森路透用其整编法律与新闻资源训练 Thomson-1，官方称推理成本降低 100 倍、最终训练算力花费 45 万美元，法律任务盲测中专家以二比一偏好该模型胜过 GPT-5.6 Sol，均为厂商口径。<br><b>对数据平台的影响：</b> 数据整编被单独定价，说明「用什么数据训练」正从模型团队的内部工序变成可采购、可审计的数据工程环节；在客户环境内运行也回应了数据不出域的要求。采购方要核对的是数据血缘、去重与合成样本的留痕能否接入现有治理体系，以及算力节省与模型偏好这类厂商数字能否在自有负载复现；以 10 亿美元估值对应尚处早期的营收，估值本身不构成效果证据。</div>
+</div>
+  </div>
+
+  <!-- Section E: Watchlist -->
+  <div class="section">
+    <div class="section-header">
+      <span class="badge badge-e">E</span>
+      <h2>Watchlist</h2>
+    </div>
+    <div class="item">
+    <h3>【预告】智能体默认拿到沙箱后，工作区挂载口径要先审一遍</h3>
+    
+    <div class="body"><b>来源：</b> <a href="https://docs.snowflake.com/en/release-notes/bcr-bundles/un-bundled/bcr-agent-sandbox-default-on">Snowflake 官方行为变更说明（Pending）</a><br><b>为什么值得继续看：</b> 官方变更页标注 Pending，时间表写明 12 月 9 日对未退出的账户生效：此后每个 Cortex Agents 请求都拿到沙箱，无论智能体规格里是否写了 code_execution，沙箱带 bash、文件读写、搜索与 Python。CoWork（含 Agent Studio、Slack）下未声明代码执行的智能体还会同时获得用户默认工作区读写；API 侧默认只给沙箱，要挂工作区需设 mount_user_default_workspace 且请求带 thread ID。新增顶层 sandbox_config，字段优先于 code_execution；可用账户参数暂时退出，2027 年 2 月 20 日取消退出。<br><b>需要等待什么信号确认：</b> 生效后未声明代码执行的存量智能体是否出现越界文件写入或工具选择变化；沙箱内 SQL 仍受限于 RESULT_SCAN、无法直接查表与语义视图，是否影响现有任务；官方「需要做什么」清单只要求复核智能体指令与工具选择，未给延迟、吞吐、费用或故障降级数据，这些要等生效后的实测与配额说明。</div>
+</div>
+<div class="item">
+    <h3>【预告】官方 MCP 连接器迁址与默认授权一起生效，权限边界需提前标记</h3>
+    
+    <div class="body"><b>来源：</b> <a href="https://docs.databricks.com/aws/en/release-notes/whats-coming">Databricks 官方 What's coming 页面</a><br><b>为什么值得继续看：</b> 官方预告页写明「自 2026 年 12 月 7 日所在周起」，新建的 Databricks 提供的外部应用 MCP 连接器会在 system.connectors schema 创建，现有连接器暂留 system.ai；平台同时会创建一条托管 ABAC 策略，把 system catalog 中官方 MCP（含 Genie One MCP）的 EXECUTE 授给 account users，既有直接授权与客户自定义策略继续有效。不希望接受默认授权的，要在 rollout 前给 MCP 服务、其 schema 或 system catalog 打上名为 block_default_mcp_access 的 governed tag；未来迁移现有连接器时官方承诺保留凭据与已排程工作流。<br><b>需要等待什么信号确认：</b> rollout 的实际开始时间、托管 ABAC 策略与现有自定义策略的优先级、tag 是否在目录、schema 与服务三级都生效，以及迁移 system.ai 时凭据与调度任务是否如官方所述无中断；预告页未给具体日期、区域范围与审计字段，这些要等正式发布说明与系统表记录。</div>
+</div>
+  </div>
+
+  <div class="footer">
+    <p>Powered by Data+AI Daily Brief</p>
+    <p>信息截至北京时间 2026-12-08 08:00</p>
+  </div>
+
+</div>
+</body>
+</html>
