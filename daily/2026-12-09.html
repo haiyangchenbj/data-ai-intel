@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Data+AI 全球日报 | 2026-12-09</title>
+<style>
+  :root {
+    --primary: #1a73e8;
+    --primary-light: #e8f0fe;
+    --accent: #ea4335;
+    --bg: #f8f9fa;
+    --card-bg: #ffffff;
+    --text: #202124;
+    --text-secondary: #5f6368;
+    --border: #dadce0;
+    --green: #34a853;
+    --orange: #fbbc04;
+    --purple: #9334e6;
+    --teal: #00897b;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.7;
+    padding: 20px;
+  }
+  .container { max-width: 900px; margin: 0 auto; }
+
+  /* Header */
+  .header {
+    background: linear-gradient(135deg, #1a73e8 0%, #0d47a1 100%);
+    color: white;
+    padding: 32px 40px;
+    border-radius: 16px;
+    margin-bottom: 24px;
+    box-shadow: 0 4px 20px rgba(26, 115, 232, 0.3);
+  }
+  .header h1 { font-size: 26px; font-weight: 700; margin-bottom: 4px; }
+  .header .date { font-size: 14px; opacity: 0.85; }
+
+  /* Summary Box */
+  .summary-box {
+    background: var(--card-bg);
+    border-left: 4px solid var(--accent);
+    border-radius: 12px;
+    padding: 28px;
+    margin-bottom: 24px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+  }
+  .summary-box h2 { font-size: 18px; color: var(--accent); margin-bottom: 16px; }
+  .summary-box ol { padding-left: 20px; }
+  .summary-box li { margin-bottom: 8px; font-size: 15px; }
+  .summary-box .verdict {
+    background: var(--primary-light);
+    padding: 12px 16px;
+    border-radius: 8px;
+    margin-top: 16px;
+    font-size: 14px;
+    color: var(--primary);
+    font-weight: 500;
+  }
+
+  /* Section */
+  .section {
+    background: var(--card-bg);
+    border-radius: 12px;
+    padding: 28px;
+    margin-bottom: 20px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+  }
+  .section-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 20px;
+    padding-bottom: 12px;
+    border-bottom: 2px solid var(--border);
+  }
+  .section-header .badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    border-radius: 8px;
+    font-weight: 700;
+    font-size: 14px;
+    color: white;
+  }
+  .badge-a { background: var(--accent); }
+  .badge-b { background: var(--primary); }
+  .badge-c { background: var(--green); }
+  .badge-d { background: var(--teal); }
+  .badge-e { background: var(--orange); }
+  .section-header h2 { font-size: 18px; font-weight: 600; }
+
+  /* Item */
+  .item {
+    padding: 16px 0;
+    border-bottom: 1px solid #f0f0f0;
+  }
+  .item:last-child { border-bottom: none; }
+  .item h3 {
+    font-size: 16px;
+    font-weight: 600;
+    margin-bottom: 8px;
+    color: var(--text);
+  }
+  .item .source {
+    font-size: 13px;
+    color: var(--text-secondary);
+    margin-bottom: 8px;
+  }
+  .item .source a { color: var(--primary); text-decoration: none; }
+  .item .source a:hover { text-decoration: underline; }
+  .item .body { font-size: 14px; line-height: 1.7; color: #3c4043; }
+  .item .impact {
+    background: #f0f7ff;
+    padding: 10px 14px;
+    border-radius: 8px;
+    margin-top: 10px;
+    font-size: 13px;
+    color: #1a56db;
+  }
+
+  /* 投融资特殊样式 */
+  .funding-tag {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 4px;
+    font-size: 12px;
+    font-weight: 600;
+    margin-right: 6px;
+  }
+  .tag-funding { background: #fce4ec; color: #c62828; }
+  .tag-earnings { background: #e3f2fd; color: #1565c0; }
+  .tag-ipo { background: #f3e5f5; color: #7b1fa2; }
+  .tag-ma { background: #e8f5e9; color: #2e7d32; }
+
+  /* Footer */
+  .footer {
+    text-align: center;
+    padding: 20px;
+    font-size: 12px;
+    color: var(--text-secondary);
+  }
+
+  /* Responsive */
+  @media (max-width: 640px) {
+    body { padding: 12px; }
+    .header { padding: 24px; }
+    .header h1 { font-size: 22px; }
+    .section, .summary-box { padding: 20px; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <div class="header">
+    <h1>📊 Data+AI 全球日报</h1>
+    <div class="date">2026-12-09 · 严格只包含过去24小时信息</div>
+  </div>
+
+  <!-- 根据实际日报内容填充以下模板 -->
+
+  <div class="summary-box">
+    <h2>🔥 今日最重要的3个变化</h2>
+    <ol>
+      <li>事务库与湖仓的冷热边界开始由开放表格式承接</li>
+      <li>智能体出站权限正从域名级收窄到方法与路径级</li>
+      <li>数据集质量与运行时控制一起进入平台验收口径</li>
+    </ol>
+    <div class="verdict">
+      <strong>总判断：</strong>当天的变化指向同一处：平台竞争从能力清单转向默认行为由谁定义。存储分层、出站规则与智能体运行时都被写成可审计的策略对象，采购与验收的重点随之落到计费口径、权限继承和质量标尺能否给出可核对的边界；厂商自测数字仍只是起点。
+    </div>
+  </div>
+
+  <!-- Section A: Top Signals -->
+  <div class="section">
+    <div class="section-header">
+      <span class="badge badge-a">A</span>
+      <h2>Top Signals</h2>
+    </div>
+    <div class="item">
+    <h3>pgEdge 把冷数据搬进 Iceberg，Postgres 老表仍可读写</h3>
+    
+    <div class="body"><b>来源：</b> <a href="https://www.pgedge.com/blog/pgedge-coldfront-a-cold-tier-you-can-write-to-in-postgres">pgEdge 官方技术博客（12 月 8 日）</a><br><b>摘要：</b> 12 月 8 日官方博客宣布 ColdFront 1.0.0 发布，做 PostgreSQL 的透明冷热分层。它不改社区版 Postgres（16、17、18），以扩展形式把近期行留在原生分区、超过阈值的旧行迁成对象存储上的 Apache Iceberg 表；应用仍用同一关系名和同一条 SQL，视图把两层 UNION 起来，扩展按谓词把读写路由到对应层。跨层查询由进程内 pg_duckdb 承担，Iceberg 元数据交给 Lakekeeper 的 REST catalog，冷层可放 S3 兼容存储、GCS、Azure 或本地路径。分层与解耦两种模式可逐表共存，后者从第一行起就写 Iceberg，Postgres 只留薄视图；向量列随 pgvector 一起分层，用 Parquet 统计做 IVF 检索，官方给出千万级千维向量约 94% 召回、约 38 倍于全文件扫描的数字。项目以 PostgreSQL License 开源。<br><b>为什么对数据平台重要：</b> 事务库的历史数据不再需要在「留在主库付高价」和「迁到外部系统另建 ETL 与权限」之间二选一；冷层是标准 Iceberg，意味着 Spark、Trino、DuckDB 等引擎可直接读，元数据、权限与血缘的接缝从应用代码挪到 catalog 与存储层。真正要核的是对象存储的读写时延与按次请求费用、MERGE 与 COPY 等写路径在并发下的冲突处理，以及厂商自测数字能否在自有负载复现。</div>
+</div>
+<div class="item">
+    <h3>Snowflake 把 Blackwell 显卡放进容器服务，推理与嵌入生成留在平台内</h3>
+    
+    <div class="body"><b>来源：</b> <a href="https://docs.snowflake.com/release-notes/2026/other/2026-12-08-spcs-gpu-r4k-instance-family-ga">Snowflake 官方发布说明（12 月 8 日）</a><br><b>摘要：</b> 12 月 8 日发布说明：GPU_R4K 实例族在 AWS 上的 Snowpark Container Services 正式可用。该实例使用 NVIDIA RTX PRO 4500（Blackwell）GPU，单卡 32 GB 显存，最多扩到 8 卡共 256 GB；官方定位是模型服务与批量推理、中小规模 LLM 推理与微调，以及面向搜索和 RAG 的嵌入生成。定价见服务消耗表，完整规格见 AWS 实例族清单。发布说明只给了实例规格与适用场景，未附性能基准、可用区域与配额。<br><b>为什么对数据平台重要：</b> 嵌入生成、重排与轻量微调原本常要绕到平台外的 GPU 服务，数据移动、权限重授与出口流量都随之产生；把这一步放进容器服务，等于让数据不出平台就能完成推理链路，成本结构从「数据搬出去」变成「按实例时长计费」。但发布说明没有基准、区域与配额，单卡显存也划定了模型规模上限，实际是否比外部推理更省，要用自有负载核对消耗表与冷启动时延。</div>
+</div>
+  </div>
+
+  <!-- Section B: Product & Tech -->
+  <div class="section">
+    <div class="section-header">
+      <span class="badge badge-b">B</span>
+      <h2>Product & Tech</h2>
+    </div>
+    <div class="item">
+    <h3>Snowflake 把出站规则细到方法与路径，智能体沙箱不再按域名全放行</h3>
+    
+    <div class="body"><b>来源：</b> <a href="https://docs.snowflake.com/en/release-notes/2026/other/2026-12-08-http-rules-preview">Snowflake 官方发布说明（12 月 8 日）</a><br><b>摘要：</b> 12 月 8 日发布说明：外部访问集成新增 HTTP 规则（公测），可加进 external access integration，按目的地、方法与路径限定出站请求，例如只放行某个 API 路径下的 GET，其余方法与路径一律不允许；网络规则则放行其列出主机的全部请求。HTTP 规则目前只作用于 Cortex Code 云沙箱，UDF、存储过程等使用外部访问集成的能力仍只看网络规则。公测对所有账户开放。<br><b>对数据平台的影响：</b> 出站治理从「能连哪些主机」细到「能对该主机做什么」，沙箱内由模型生成的代码在调用外部 API 时，破坏面可收窄到具体方法；这让审计与最小权限终于能对齐到请求级。但覆盖面只到 Cortex Code 云沙箱，UDF 与存储过程仍是主机级粒度，同一平台内出现两套出站口径，策略继承与例外清单要一起核对。</div>
+</div>
+<div class="item">
+    <h3>托管 MCP 的长调用自动转后台，工具超时不再截断智能体任务</h3>
+    
+    <div class="body"><b>来源：</b> <a href="https://docs.snowflake.com/release-notes/2026/other/2026-12-08-mcp-agent-tool-wait">Snowflake 官方发布说明（12 月 8 日）</a><br><b>摘要：</b> 12 月 8 日发布说明：Snowflake 托管 MCP 服务器中，未设置 background 的 CORTEX_AGENT_RUN 或 CODING_AGENT 工具调用若耗时过长（约 45 秒），会自动转为后台执行，先返回句柄，运行继续在后台进行，与显式设置 background 为 true 的行为一致。客户端可用 ASYNC_AGENT_RUN_STATUS 轮询句柄、用 AGENT_RUN_RESULT 取回答案；也可以自行设置 background 让调用立即返回句柄。官方称此举让调用落在多数 MCP 客户端设置的工具超时之内。<br><b>对数据平台的影响：</b> 面向数据的智能体常要跑查询、建索引或生成嵌入，耗时天然超过客户端的同步等待窗口；平台层把长调用改成句柄与轮询，客户端不必再自建重试与状态持久化，任务链也不被超时截断。代价是调用语义从一次请求变成异步句柄，编排方要处理轮询退避、句柄失效与结果落库的责任边界，发布说明未给轮询频率、句柄有效期与失败降级口径。</div>
+</div>
+<div class="item">
+    <h3>腾讯云 PostgreSQL 上线三节点架构，强同步复制对准金融核心场景</h3>
+    
+    <div class="body"><b>来源：</b> <a href="https://cloud.tencent.com/document/product/239/48651">腾讯云云数据库 PostgreSQL 产品动态（12 月 8 日）</a><br><b>摘要：</b> 腾讯云产品动态页 12 月 8 日新增：云数据库 PostgreSQL 已支持三节点架构，并深度适配强同步复制，面向对数据一致性与业务连续性要求严苛的金融及核心业务场景。当前仅按量计费、本地 SSD 盘的实例可选三节点，需要创建时提交工单。页面未给出切换时延、故障转移时间、可用地域与计费差异。<br><b>对数据平台的影响：</b> 一致性与连续性从可选配置项变成实例形态，采购时不必再自行用只读实例和代理拼装高可用拓扑；对把事务库当作上游数据源的管道，强同步复制也决定了变更捕获的边界与故障时的重放成本。但目前限定计费方式与盘型、还需工单开通，且缺时延与故障转移指标，不能直接写进核心系统的容灾承诺。</div>
+</div>
+  </div>
+
+  <!-- Section C: Views & Research (People & Views + Analyst Insights 合并) -->
+  <div class="section">
+    <div class="section-header">
+      <span class="badge badge-c">C</span>
+      <h2>Views & Research</h2>
+    </div>
+    <div class="item">
+    <h3>信通院：高质量数据集从静态交付转向持续运营，就绪度要可分级</h3>
+    
+    <div class="body"><b>来源：</b> <a href="https://mp.weixin.qq.com/s?__biz=MjM5MzU0NjMwNQ==&mid=2650873191&idx=1&sn=5b18d9ed1a52a9780d1481330603cb01&chksm=bc1c742f8afee39c83eee026ebf89dc41cd3d7d5e454650b27d676e91b4b5f0fa5adab498d86#rd">中国信通院官方公众号（12 月 8 日）</a><br><b>核心观点：</b> 中国信通院人工智能研究所联合清华大学计算社会科学与国家治理实验室、中国人工智能产业发展联盟数据委员会，12 月 8 日发布《人工智能高质量数据集建设指南（2026 年）》。报告判断数据集建设进入「质量优先、场景适配、安全可信」的新阶段：数据集不再是一次性交付的静态资产，而是围绕应用需求持续供给、持续优化的数据服务，质量标尺从规模扩张转向知识密度与本体完备性。它提出面向具体任务的 AI-Ready 框架，含体系规划、平台建设、数据集开发、长效运营、质量控制与就绪度评估五个环节，并研提就绪度评估指标与分级规则。报告还指出，智能体、具身智能和世界模型把数据需求从静态知识扩展到任务闭环、时序因果与知识结构化；智能体应用数据集需完整留存感知、规划、工具调用、交互与反馈的过程信息。<br><b>映射到数据平台的判断：</b> 与数据平台直接相接的是「长效运营」和「就绪度评估」两环：数据集要有版本、更新机制、质量监测与权限配置，平台的元数据、血缘与用量归集就要能支撑按任务追溯，而不是只存一份文件。智能体过程信息被列为数据需求，也把工具调用与反馈轨迹变成需要治理和留存的新数据类型。指南给的是框架与分级思路，未给可直接执行的评测基准或行业阈值，落地仍需自有任务集与质量标尺。</div>
+</div>
+<div class="item">
+    <h3>Gartner：卡在试点阶段的不是模型，而是运行时治理与决策权</h3>
+    
+    <div class="body"><b>来源：</b> <a href="https://www.gartner.com/en/newsroom/2026-12-08-gartner-it-infrastructure-operations-and-cloud-strategies-conference-2026-las-vegas-day-1-highlights">Gartner 大会首日官方要点（12 月 8 日）</a><br><b>核心观点：</b> Gartner 在 12 月 8 日拉斯维加斯 IT 基础设施、运维与云战略大会首日发布要点：对 298 位负责基础设施与运维及 AI 战略的资深技术负责人（2026 年 6 至 8 月调研）的调查显示，35% 的组织仍把 AI 限制在少数生产领域，31% 的负责人把无法证明清晰的业务价值或 ROI 列为规模化首要障碍，54% 把增强基础设施韧性、降低风险列为最紧迫优先项。开幕主题演讲给出「仅 22% 的 I&O 负责人设有明确的智能体专属控制」，并称到 2028 年全球财富 500 强平均将同时运行超过 15 万个 AI 智能体；分析师 Mark Margevicius 说「大多数组织已经证明 AI 能在业务某处产生价值，下一个挑战是让这种价值可复制、可扩展、可持续」。Gartner 建议建立自治系统治理、把重心从 ROI 指标转向价值指标、重构运维模型，并预测到 2029 年 70% 企业会把智能体 AI 用于 IT 基础设施运维，2025 年不足 5%。<br><b>映射到数据平台的判断：</b> 「决策权、程序化资源标签、运行时风险映射」这三项近期动作，把治理对象从人与静态策略文档换成机器速度下的执行体；对数据平台意味着权限继承、资源归属与调用轨迹要能在运行时被判定和归集，否则智能体读写数据、调用工具的行为无法进入审计与成本归因。调查样本是 I&O 负责人，数字与预测均为 Gartner 口径，不能当作数据平台采纳率，落地要按自有智能体清单核对专属控制覆盖率。</div>
+</div>
+  </div>
+
+  <!-- Section D: Capital & Corporate -->
+  <div class="section">
+    <div class="section-header">
+      <span class="badge badge-d">D</span>
+      <h2>Capital & Corporate</h2>
+    </div>
+    <!-- 使用 funding-tag 类标注类型 -->
+    <!-- <span class="funding-tag tag-funding">投融资</span> -->
+    <!-- <span class="funding-tag tag-earnings">财报发布</span> -->
+    <!-- <span class="funding-tag tag-ipo">IPO</span> -->
+    <!-- <span class="funding-tag tag-ma">收购兼并</span> -->
+    <div class="item">
+    <h3>【收购兼并】Zeta Global 完成收购 Tealium，把客户数据基础设施并进平台</h3>
+    
+    <div class="body"><b>来源：</b> <a href="https://www.sec.gov/Archives/edgar/data/1851003/000119312526491004/zeta-ex99_1.htm">Zeta Global SEC 8-K 附件新闻稿（12 月 8 日）</a><br><b>核心数据：</b> 12 月 8 日宣布交割完成；Tealium 带来约 1.7 亿美元以经常性收入为主的营收，收入成本率低于 30%；公司将向最多 150 名 Tealium 员工授予合计 4000 万美元绩效股票单位，60 天内授予、按 2027 至 2029 财年调整后 EBITDA 目标分三批归属；CEO 称预计十二个月内完成平台整合。交易细节见 12 月 2 日新闻稿与 8-K。<br><b>摘要：</b> 公告称 Tealium 帮助企业实时采集与连接客户数据、管理身份与同意，并控制数据如何被使用；收购强化 Zeta 的 AI 基础设施与数据主权策略，并预计加快 AthenaOS 的采用。CEO David A. Steinberg 把「首日即可增厚业绩、交叉销售、差异化技术与数据、十二个月内整合进平台、带来人才」列为满足全部五条并购标准。公告同时按惯例给出前瞻性声明风险提示，包括整合难度、客户与员工留存、数据收集与隐私监管。<br><b>对数据平台的影响：</b> 实时客户数据采集、身份与同意管理被并入营销智能平台，说明 consent 与身份这类治理能力正在成为可收购、可定价的基础设施，而不只是平台内的一个开关。买方拿到的是以经常性收入为主、成本率较低的存量业务；采购方该核对的是交割后同意策略与身份图谱如何与现有目录、权限和审计对接，以及十二个月整合期内接口与数据驻留是否变化。</div>
+</div>
+  </div>
+
+  <!-- Section E: Watchlist -->
+  <div class="section">
+    <div class="section-header">
+      <span class="badge badge-e">E</span>
+      <h2>Watchlist</h2>
+    </div>
+    <div class="item">
+    <h3>【跟踪】冷层性能与跨引擎互操作，仍需第三方与自有负载复核</h3>
+    
+    <div class="body"><b>来源：</b> <a href="https://siliconangle.com/2026/12/08/database-firm-pgedge-taps-iceberg-to-bring-writable-historical-data-to-postgresql/">SiliconANGLE 对 pgEdge 与 IDC 的采访报道（12 月 8 日）</a><br><b>为什么值得继续看：</b> 报道给出官方基准之外的另一组数字与边界：厂商在千万条 1024 维向量的近似检索中称 93% 召回、中位 592 毫秒，精确扫描为 32 秒；TPC-DS 衍生负载下单机处理超 60 亿行、存储不到原生 Postgres 的五分之一。IDC 研究总监 Devin Pratt 的判断是「值得注意的不是分层，而是冷数据仍可写且开放」，并提到其调查中超过三分之一的组织把数据准备、存储与服务的成本列为扩展生成式与智能体 AI 的最大障碍之一、约一半使用开放表格式的组织采用 Iceberg、超过八成认为运维与分析负载融合重要或极重要。<br><b>需要等待什么信号确认：</b> Pratt 明确提醒买方「确认负载下的冲突如何处理、支持哪些 catalog」，并指出各家引擎实现 Iceberg 特性的方式存在差异，应以自有生产表验证互操作；他也说独立复现性能基准会更有说服力，且商业平台仍提供更广的托管服务。要等的正是第三方基准、并发写冲突与 catalog 兼容清单，以及跨引擎读写时的删除同步与权限一致性记录。</div>
+</div>
+<div class="item">
+    <h3>【跟踪】ClickHouse 新一轮融资洽谈，估值较年初再抬一档</h3>
+    
+    <div class="body"><b>来源：</b> <a href="https://news.bloomberglaw.com/capital-markets/clickhouse-in-talks-for-25-billion-value-with-goldman-led-round">Bloomberg Law 报道（12 月 8 日）</a><br><b>为什么值得继续看：</b> 12 月 8 日报道援引知情人士称，ClickHouse 正洽谈约 5 亿美元新融资、估值约 250 亿美元，高盛成长股权部门拟领投，同时可能达成商业合作；洽谈仍在进行、条款可能变化、公司未公开确认。转载该消息的报道补充：年初公司以 150 亿美元估值融资 4 亿美元，截至 9 月年化收入约 4 亿美元，5 月时超过 2.5 亿美元，客户约 4000 家。若按洽谈条件落地，估值一年内抬升约三分之二。<br><b>需要等待什么信号确认：</b> 一手确认只有公司公告或监管文件；要等最终轮次规模、领投方与商业协议条款，以及年化收入、客户数与开源版和云版的收入拆分。在正式确认前，估值倍数不构成对开源分析引擎商业化的定价依据，也不改变既有选型的成本口径。</div>
+</div>
+<div class="item">
+    <h3>【降级】国内云数据库调价信号：内存与存储上行、CPU 下行</h3>
+    
+    <div class="body"><b>来源：</b> <a href="https://news.qq.com/rain/a/20261208A0DHFA00">腾讯云公告经腾讯新闻转述（12 月 8 日）</a><br><b>为什么值得继续看：</b> 12 月 8 日多家媒体转述腾讯云公告：2027 年 1 月 1 日起调整 TDSQL Boundless 部分计费子项刊例价，仅涉及中国内地地域，覆盖对等节点、物理机形态下的内存、CPU 与增强型云盘存储容量；生效前已购服务的当前订单或计费周期不受影响。转述所附公告截图给出内存与存储类规格上调 70% 至 160%、CPU 类规格下调 10% 至 35%，并说明包年包月按结算周期整体归属、按量计费按用量发生时间切分，计费项与产品功能不变。<br><b>需要等待什么信号确认：</b> 公告截图的落款日期为 12 月 10 日，与媒体 12 月 8 日的报道日不一致，官方公告详情页与完整价格表未在窗口内检索到，故按降级收录、不进入正式板块。要等官方详情页与价格明细、各规格的具体调整幅度，以及生效后自有负载的账单复现，才能判断内存密集型负载的总拥有成本变化。</div>
+</div>
+  </div>
+
+  <div class="footer">
+    <p>Powered by Data+AI Daily Brief</p>
+    <p>信息截至北京时间 2026-12-09 08:00</p>
+  </div>
+
+</div>
+</body>
+</html>

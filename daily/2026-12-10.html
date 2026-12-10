@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Data+AI 全球日报 | 2026-12-10</title>
+<style>
+  :root {
+    --primary: #1a73e8;
+    --primary-light: #e8f0fe;
+    --accent: #ea4335;
+    --bg: #f8f9fa;
+    --card-bg: #ffffff;
+    --text: #202124;
+    --text-secondary: #5f6368;
+    --border: #dadce0;
+    --green: #34a853;
+    --orange: #fbbc04;
+    --purple: #9334e6;
+    --teal: #00897b;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.7;
+    padding: 20px;
+  }
+  .container { max-width: 900px; margin: 0 auto; }
+
+  /* Header */
+  .header {
+    background: linear-gradient(135deg, #1a73e8 0%, #0d47a1 100%);
+    color: white;
+    padding: 32px 40px;
+    border-radius: 16px;
+    margin-bottom: 24px;
+    box-shadow: 0 4px 20px rgba(26, 115, 232, 0.3);
+  }
+  .header h1 { font-size: 26px; font-weight: 700; margin-bottom: 4px; }
+  .header .date { font-size: 14px; opacity: 0.85; }
+
+  /* Summary Box */
+  .summary-box {
+    background: var(--card-bg);
+    border-left: 4px solid var(--accent);
+    border-radius: 12px;
+    padding: 28px;
+    margin-bottom: 24px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+  }
+  .summary-box h2 { font-size: 18px; color: var(--accent); margin-bottom: 16px; }
+  .summary-box ol { padding-left: 20px; }
+  .summary-box li { margin-bottom: 8px; font-size: 15px; }
+  .summary-box .verdict {
+    background: var(--primary-light);
+    padding: 12px 16px;
+    border-radius: 8px;
+    margin-top: 16px;
+    font-size: 14px;
+    color: var(--primary);
+    font-weight: 500;
+  }
+
+  /* Section */
+  .section {
+    background: var(--card-bg);
+    border-radius: 12px;
+    padding: 28px;
+    margin-bottom: 20px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+  }
+  .section-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 20px;
+    padding-bottom: 12px;
+    border-bottom: 2px solid var(--border);
+  }
+  .section-header .badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    border-radius: 8px;
+    font-weight: 700;
+    font-size: 14px;
+    color: white;
+  }
+  .badge-a { background: var(--accent); }
+  .badge-b { background: var(--primary); }
+  .badge-c { background: var(--green); }
+  .badge-d { background: var(--teal); }
+  .badge-e { background: var(--orange); }
+  .section-header h2 { font-size: 18px; font-weight: 600; }
+
+  /* Item */
+  .item {
+    padding: 16px 0;
+    border-bottom: 1px solid #f0f0f0;
+  }
+  .item:last-child { border-bottom: none; }
+  .item h3 {
+    font-size: 16px;
+    font-weight: 600;
+    margin-bottom: 8px;
+    color: var(--text);
+  }
+  .item .source {
+    font-size: 13px;
+    color: var(--text-secondary);
+    margin-bottom: 8px;
+  }
+  .item .source a { color: var(--primary); text-decoration: none; }
+  .item .source a:hover { text-decoration: underline; }
+  .item .body { font-size: 14px; line-height: 1.7; color: #3c4043; }
+  .item .impact {
+    background: #f0f7ff;
+    padding: 10px 14px;
+    border-radius: 8px;
+    margin-top: 10px;
+    font-size: 13px;
+    color: #1a56db;
+  }
+
+  /* 投融资特殊样式 */
+  .funding-tag {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 4px;
+    font-size: 12px;
+    font-weight: 600;
+    margin-right: 6px;
+  }
+  .tag-funding { background: #fce4ec; color: #c62828; }
+  .tag-earnings { background: #e3f2fd; color: #1565c0; }
+  .tag-ipo { background: #f3e5f5; color: #7b1fa2; }
+  .tag-ma { background: #e8f5e9; color: #2e7d32; }
+
+  /* Footer */
+  .footer {
+    text-align: center;
+    padding: 20px;
+    font-size: 12px;
+    color: var(--text-secondary);
+  }
+
+  /* Responsive */
+  @media (max-width: 640px) {
+    body { padding: 12px; }
+    .header { padding: 24px; }
+    .header h1 { font-size: 22px; }
+    .section, .summary-box { padding: 20px; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <div class="header">
+    <h1>📊 Data+AI 全球日报</h1>
+    <div class="date">2026-12-10 · 严格只包含过去24小时信息</div>
+  </div>
+
+  <!-- 根据实际日报内容填充以下模板 -->
+
+  <div class="summary-box">
+    <h2>🔥 今日最重要的3个变化</h2>
+    <ol>
+      <li>低时延流处理开始收敛到同一套批流引擎</li>
+      <li>共享边界与持久性承诺都被写成可核对的策略</li>
+      <li>成本结构正从堆算力转向拆开职责与计费口径</li>
+    </ol>
+    <div class="verdict">
+      <strong>总判断：</strong>当天几处变化指向同一件事：平台的差异化不再靠新增能力，而靠把延迟、权限与持久性拆成可单独定义、可单独付费的对象。引擎边界、共享约束与故障域职责同时被重写，评估重点因此转向计费口径、公测边界，以及厂商自测数字能否在自有负载复现。
+    </div>
+  </div>
+
+  <!-- Section A: Top Signals -->
+  <div class="section">
+    <div class="section-header">
+      <span class="badge badge-a">A</span>
+      <h2>Top Signals</h2>
+    </div>
+    <div class="item">
+    <h3>Spark 实时模式把与 Flink 的时延差抹平，状态化查询也留在同一引擎</h3>
+    
+    <div class="body"><b>来源：</b> <a href="https://www.databricks.com/blog/spark-now-best-engine-batch-and-real-time-processing">Databricks 工程博客（12 月 9 日）</a><br><b>摘要：</b> 12 月 9 日官方工程博客给出实时模式的重跑基准与引擎改动：在每秒 10 万事件、相同资源与 60 秒检查点的无状态 Kafka 管线上，Scala API 的 P99 管线时延 27.7 毫秒，Flink 2.3 的 DataStream API 为 27.4 毫秒，中位数都约 6 毫秒；PySpark 中位数 6.3 毫秒对 PyFlink 8.6 毫秒。异步进度追踪把进度保存放到后台，官方 Kafka 到 Kafka 管线的 P99 端到端时延从 849 毫秒降到 61.3 毫秒。Spark 4.3 还把流式聚合、dropDuplicates 与 transformWithState 纳入实时模式，用并发阶段调度与 Streaming Shuffle 让生产与消费阶段同时运行；状态化查询仍同步保存进度，实时模式只支持限定的源、汇与算子，且需常驻算力。<br><b>为什么对数据平台重要：</b> 过去要毫秒级时延就得再部署一套流引擎，意味着两套安全模型、两套技能栈与跨系统一致性；现在延迟目标可以按查询用同一个触发器和同一套 DataFrame、Spark SQL 语义选择，目录、治理与运维工具不必复制。但要核的是常驻算力带来的成本、状态化查询的尾时延，以及厂商重跑第三方基准的数字能否在自有状态规模与检查点配置下复现；博客本身发布于 12 月 9 日，Spark 4.3 的发布说明早于本期窗口，这里记录的是新的基准与架构说明。</div>
+</div>
+<div class="item">
+    <h3>Snowflake 把「必须连表查」做成 schema 级策略，共享数据不能单表捞取</h3>
+    
+    <div class="body"><b>来源：</b> <a href="https://docs.snowflake.com/release-notes/2026/other/2026-12-09-join-policies-ga">Snowflake 官方发布说明（12 月 9 日）</a><br><b>摘要：</b> 12 月 9 日发布说明：join policies 对企业版及以上账户正式可用。它是 schema 级对象，控制查询是否必须把某张表或视图与另一张表或视图连接，并可限制哪些列能作为连接列；官方定位是让数据提供方防止消费方从单张表里直接选出记录，从而保护共享数据。发布说明只给了对象定义与适用版本，未附性能基准与例外清单。<br><b>为什么对数据平台重要：</b> 数据共享的最小粒度从「哪些行可见」扩展到「以什么方式可见」，策略对象上提到 schema 层，提供方可以把连接结构写成可继承的约束，而不必在每张表上单独配掩码或行访问策略。对消费方来说，宽表抽取与单表探查会被策略拒绝，取数逻辑、BI 建模和共享目录的权限说明都要重新核对；发布说明未给性能开销与例外清单，也要在自有共享场景验证。</div>
+</div>
+<div class="item">
+    <h3>零数据丢失不必三台全量服务器，日志确认被拆成轻量组件</h3>
+    
+    <div class="body"><b>来源：</b> <a href="https://clickhouse.com/blog/why-postgres-synchronous-replication-doesnt-have-to-cost-3x">ClickHouse 工程博客（12 月 9 日）</a><br><b>摘要：</b> 12 月 9 日官方博客宣布 Managed Postgres 的单备库同步高可用进入公开测试，覆盖 AWS 与 GCP 所有公有区域。传统跨可用区零 RPO 需一主两备三台完整 Postgres 服务器形成写法定人数；新形态把第二个备库换成只接收 WAL 流、fsync 后确认提交的 WalListener，官方称其约占主库 vCPU 的十六分之一、上限 2 个 vCPU，不运行完整引擎，本地 NVMe 下提交延迟与吞吐保持在 1 毫秒以内。备库断连时监听器切到单确认模式并暂缓节点排空与升级；主库失效且备库落后时，监听器把累积 WAL 上传归档供回放。官方仍建议最强可用性场景用双备库，并称后续会开源该组件代码。<br><b>为什么对数据平台重要：</b> 把「可接管」与「只持久化」两件事拆开，直接改写了事务库上游高可用的成本结构和多可用区容量需求；对把 Postgres 当作数据管道源头的团队，这决定了变更捕获上游的部署形态与故障切换时要核对的 LSN 口径。但它是公测项，单确认模式下的故障域覆盖不如双备库，代码也尚未开源，需按自有故障演练评估，不宜直接写进核心系统容灾承诺。</div>
+</div>
+  </div>
+
+  <!-- Section B: Product & Tech -->
+  <div class="section">
+    <div class="section-header">
+      <span class="badge badge-b">B</span>
+      <h2>Product & Tech</h2>
+    </div>
+    <div class="item">
+    <h3>连续查询可直接关联缓慢变化维表，不必再自建查询缓存</h3>
+    
+    <div class="body"><b>来源：</b> <a href="https://docs.cloud.google.com/bigquery/docs/release-notes#December_09_2026">BigQuery 发布说明（12 月 9 日）</a><br><b>摘要：</b> 12 月 9 日发布说明：连续查询的 stream-to-table joins 进入预览，可把实时事件流与缓慢变化维表关联，无需维护查询缓存或维度变更时重启查询；同日还允许在单条连续查询里用 UNION ALL 合并多个 TUMBLE 聚合输出，两项均为预览。文档说明用 SNAPSHOT 表值函数取维表快照，每条事件按处理时的最新可用快照匹配，刷新不回溯改写已匹配结果；max_staleness 至少 5 分钟，快照扫描与状态维护占用同一 CONTINUOUS 预留的槽位，CDC 维表尚未被后台作业应用的修改不进入连接。<br><b>对数据平台的影响：</b> 实时富化从「流引擎外挂一层维表缓存」收回仓库内，维度更新不再触发查询重启，运维链条和权限面都缩短。代价是语义按处理时而非事件时确定，迟到事件可能落到新维度版本，历史口径要用事件时维表另行对账；还要按自有负载测刷新期间的输出延迟与槽位消耗，预览阶段不宜用于强时间敏感告警。</div>
+</div>
+<div class="item">
+    <h3>查询按标签与规则进预留，成本归属从项目粒度细化到作业</h3>
+    
+    <div class="body"><b>来源：</b> <a href="https://docs.cloud.google.com/bigquery/docs/release-notes#December_09_2026">BigQuery 发布说明（12 月 9 日）</a><br><b>摘要：</b> 12 月 9 日发布说明中另一小节：条件预留分配与分配优先级进入预览，可用 Common Expression Language 对作业标签或作业 ID 写条件，把查询路由到专用或共享预留，并在多条规则同时命中时用数值优先级决定生效的那一条。发布说明未给规则条数上限与配额差异。<br><b>对数据平台的影响：</b> 预留从按项目、文件夹静态绑定变成按作业属性动态分流，混合负载里可以把临时探查、生产管道与智能体生成的小查询分到不同成本池，成本归因与配额控制终于能对齐到提交方打的标签。要注意规则优先级与标签治理一起生效：标签错打或规则重叠会直接改变账单归属，预览阶段还需核对与现有分配共存时的覆盖顺序。</div>
+</div>
+<div class="item">
+    <h3>事务库把模型调用、向量检索与图查询收进同一套扩展栈</h3>
+    
+    <div class="body"><b>来源：</b> <a href="https://azure.microsoft.com/updates?id=582477">Azure 官方更新（12 月 9 日）</a><br><b>摘要：</b> Azure 12 月 9 日更新条目（公测）：Azure Database for PostgreSQL Flexible Server 支持 PostgreSQL 19 上的 AI 扩展栈，含 azure_ai、pg_diskann、Apache AGE 与 pgvector，可在 PostgreSQL 内连接模型、生成与处理嵌入、做快速向量检索并构建图应用；已有部署无需操作。条目标注加入路线图与最后修改均为 12 月 9 日，未给可用区域、计费差异与性能基准。<br><b>对数据平台的影响：</b> 嵌入生成、近似检索与图关系推理不再需要先落到外部向量库或图库，权限、事务边界与备份口径可以留在同一个数据库实例里，跨系统同步链路随之缩短。但这是公测且扩展各自有版本与资源要求，索引构建开销、模型调用的出口与计费都需按自有负载核对；官方条目没有区域与基准数据，不能直接写进选型承诺。</div>
+</div>
+<div class="item">
+    <h3>客户互动平台把取数与回写搬到湖仓内，反向同步链路被省掉</h3>
+    
+    <div class="body"><b>来源：</b> <a href="https://www.prnewswire.co.uk/news-releases/moengage-extends-warehouse-native-engagement-to-the-databricks-lakehouse-with-opensharing-and-customerlake-302962203.html">MoEngage 官方新闻稿（12 月 9 日）</a><br><b>摘要：</b> 12 月 9 日新闻稿：MoEngage 宣布原生支持 Databricks OpenSharing 与 CustomerLake。营销侧可把客户属性和分数拉进 MoEngage，也可原地查询 Databricks 建受众而不搬数据；活动与产品互动数据反向写回 Databricks，客户画像回流 CustomerLake。新闻稿称因此无需建设维护 ETL 或采购反向 ETL 工具，治理、血缘与访问控制留在 Databricks。CEO Raviteja Dodda 称这是「不把数据搬出湖仓」的一对一体验。<br><b>对数据平台的影响：</b> 零复制取数与回写闭环把营销侧从数据副本持有者变回平台内消费者，副本一致性、权限重授与反向同步的工程依赖一并减少；对目录与审计来说，客户信号与归因回到同一受治理环境。但新闻稿未给可用性、计费、延迟与历史数据回补口径，也未说明开通条件，采购前应把这些列为验收项而非按宣称的直接效益入账。</div>
+</div>
+  </div>
+
+  <!-- Section C: Views & Research (People & Views + Analyst Insights 合并) -->
+  <div class="section">
+    <div class="section-header">
+      <span class="badge badge-c">C</span>
+      <h2>Views & Research</h2>
+    </div>
+    <div class="item">
+    <h3>赛迪与华为云：混合云的评估标尺转向数据主权与可量化指标</h3>
+    
+    <div class="body"><b>来源：</b> <a href="https://mp.weixin.qq.com/s?__biz=MzA4NDMwNTEyNA==&mid=2649575553&idx=1&sn=83dd87b1d96dafd45fd32c62cdc557cf&chksm=869b2c6b08a52788662e6add60dc2075adcafb6b65964590ad17fdee2a9df470040b6a5593b2#rd">赛迪信息化与软件产业研究所官方公众号（12 月 9 日）</a><br><b>核心观点：</b> 12 月 9 日第三届 GDTC 全球数智技术大会上，中国电子信息产业发展研究院信息化与软件产业研究所联合下一代互联网国家工程中心、华为云计算技术有限公司发布《先进混合云赋能企业数智化转型研究报告》。报告提出五大趋势，其中底座架构从单一上云走向混合多云、价值逻辑从成本导向走向价值创造；围绕 AI 主权与数据主权，给出「1+3+2」能力框架，即云和算力软硬一体的一底座、数据智能化与模型化及智能体化三使能、智能化运营与内生安全可信两保障，并从技术能力、应用能力、支撑能力、价值效益四维提出 17 个可量化关键评价指标。报告引用赛迪数据称 2025 年中国混合云市场规模 1451.7 亿元，并指出金融、政务、能源等行业核心数据需满足「数据不出域」。<br><b>映射到数据平台的判断：</b> 与平台侧直接相关的是「AI 多模数据湖平台」被列为数据智能化的承载，以及 17 项指标覆盖上云、用数、赋智、增效全链条：混合云交付不再只比算力，而要能给出元数据、数据流转与用量归集的可核对口径。报告给的是框架与指标方向，未给可直接执行的评测基准、行业阈值与各指标计算口径，落地仍需自有任务集与核算规则；文中市场规模与趋势数字均为报告口径。</div>
+</div>
+<div class="item">
+    <h3>Snowflake 管理层：先接受 AI 负载较低毛利，换取工作负载归属</h3>
+    
+    <div class="body"><b>来源：</b> <a href="https://www.investing.com/news/transcripts/snowflake-at-barclays-tech-conference-ai-push-lifts-growth-margins-93CH-5076969">Barclays 全球科技大会发言实录（12 月 9 日）</a><br><b>核心观点：</b> 12 月 9 日 Barclays 第 24 届全球科技大会的问答实录中，Snowflake CFO Brad 说「If we wait until AI gives us the same contribution margin as our traditional sort of core workloads, then we're waiting maybe a year or two years, in which case those workloads are sitting then with someone else」，并称 AI 负载贡献利润率更低、GPU 供需推高成本；CEO Sridhar 把毛利率变化定性为「the change to gross margin is a mix effect」，称靠更大承诺、开放权重模型与优化可以改善。他还把客户采用分为数据现代化与民主化、用 MCP 等工具对信息采取行动、重构工作流三阶段，说「Pretty much all companies are in phase 1, democratize data」，并提到要原生承接可观测性、流数据与事务数据库场景。该实录由媒体整理发布，注明经 AI 辅助生成与编辑审核。<br><b>映射到数据平台的判断：</b> 这是厂商自述的经营口径，不是数据平台采纳率：它把 AI 负载的定价逻辑写成「先占住工作负载，再优化单位成本」，短期内 GPU 相关能力的计费与折扣更可能随竞争变动，采购不宜按当前价推长期总拥有成本。三阶段说法把访问控制与治理放在规模化之前，与平台侧要先把权限、审计做实一致；但流处理、可观测性与事务库都还在「正在做」阶段，没有发布口径，不应计入现有选型清单。</div>
+</div>
+  </div>
+
+  <!-- Section D: Capital & Corporate -->
+  <div class="section">
+    <div class="section-header">
+      <span class="badge badge-d">D</span>
+      <h2>Capital & Corporate</h2>
+    </div>
+    <!-- 使用 funding-tag 类标注类型 -->
+    <!-- <span class="funding-tag tag-funding">投融资</span> -->
+    <!-- <span class="funding-tag tag-earnings">财报发布</span> -->
+    <!-- <span class="funding-tag tag-ipo">IPO</span> -->
+    <!-- <span class="funding-tag tag-ma">收购兼并</span> -->
+    <div class="item">
+    <h3>【收购兼并】Nscale 与 Anyscale 终止收购，转为推理服务合作</h3>
+    
+    <div class="body"><b>来源：</b> <a href="https://www.nscale.com/press-releases/nscale-and-anyscale-end-acquisition-agreement">Nscale 官方新闻稿（12 月 9 日）</a><br><b>核心数据：</b> 12 月 9 日官方新闻稿确认，双方「mutually agreed to end the acquisition agreement announced on July 30, 2026」，即终止 7 月 30 日宣布的收购协议；据《金融时报》及财联社 12 月 9 日报道，原拟以全股票方式支付、对价约 16.5 亿美元，取消交易不产生等额现金支出，Nscale 的上市计划已推迟至 2027 年。官方稿只写双方保持独立、现有客户合同与支持不变，未披露金额与财务条款。<br><b>摘要：</b> 新闻稿称双方把关系转为战略合作，基于 Anyscale 构建、由 Nscale 基础设施提供算力的推理服务将通过 OpenRouter 提供；Anyscale 继续为所有基础设施提供商的客户提供服务。官方表述强调两家仍各自独立，没有给出合作期限、容量承诺与定价。<br><b>对数据平台的影响：</b> 由 Ray 生态公司主导的软件层与算力层整合没有发生，采购方短期内不必按「垂直整合的全栈 AI 云」重排供应商清单，Ray 相关的工作负载编排也维持多云可选。但合作形态把算力与调度拆成两个合同面，跨供应商的服务水平、数据驻留与计费口径需分别与两家核对；在买方融资与上市安排未定之前，长周期算力承诺的交付风险值得单独评估。</div>
+</div>
+  </div>
+
+  <!-- Section E: Watchlist -->
+  <div class="section">
+    <div class="section-header">
+      <span class="badge badge-e">E</span>
+      <h2>Watchlist</h2>
+    </div>
+    <div class="item">
+    <h3>【跟踪】保持独立后，Ray 的开源归属与全栈供给如何并行</h3>
+    
+    <div class="body"><b>来源：</b> <a href="https://www.anyscale.com/blog/building-a-multi-cloud-full-stack-ai-platform">Anyscale 官方博客（12 月 9 日）</a><br><b>为什么值得继续看：</b> 12 月 9 日 Anyscale 四位署名作者写道「We've decided to walk away from the Nscale deal」「Ray continues to be open source under the PyTorch Foundation」，并称客户要的不只是软件还有算力，因此转向全栈：「we've signed our first GPU deals and are adding capacity from providers around the world」。博客列出 Ray 的生态位置：KubeRay 已加入 CNCF，Ray Sandboxes 与 Google 的 GKE 团队共建，正在重构 Ray 核心以支撑十万节点以上集群；客户侧引述 Notion 预计把嵌入基础设施成本降低九成以上、Torc Robotics 把 GPU 利用率从三四成提到约九成。<br><b>需要等待什么信号确认：</b> 这里的观察角度是开源治理与商业供给的分界：要等全栈服务的正式发布与定价、首批 GPU 协议的容量与区域，以及 Ray 核心重构在超大规模集群目标上的可复现数据；也要看基金会治理节奏是否随商业化改变。博客中的客户数字均为厂商转述，不能当作第三方基准；本条与 D 板块主体条目来源互不相交。</div>
+</div>
+  </div>
+
+  <div class="footer">
+    <p>Powered by Data+AI Daily Brief</p>
+    <p>信息截至北京时间 2026-12-10 08:00</p>
+  </div>
+
+</div>
+</body>
+</html>

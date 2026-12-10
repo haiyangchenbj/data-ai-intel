@@ -12984,6 +12984,226 @@
       "source": "Databricks 官方 What's coming 页面",
       "url": "https://docs.databricks.com/aws/en/release-notes/whats-coming",
       "conf": ""
+    },
+    {
+      "date": "2026-12-09",
+      "vendor": "微软",
+      "module": "专题",
+      "title": "pgEdge 把冷数据搬进 Iceberg，Postgres 老表仍可读写",
+      "summary": "来源： pgEdge 官方技术博客（12 月 8 日）摘要： 12 月 8 日官方博客宣布 ColdFront 1.0.0 发布，做 PostgreSQL 的透明冷热分层。它不改社区版 Postgres（16、17、18），以扩展形式把近期行留在原生分区、超过阈值的旧行迁成对象存储上的 Apache Iceberg 表；应用仍用同一关系名和同一条 SQL，视图把两层 UNION 起来，扩展按谓词把读写路由到对应层。跨层查询由进程内 pg_duckdb 承担，Iceberg 元数据交给 Lakekeeper 的 REST catalog，冷层可放 S3 兼容存储、GCS、Azure 或本地路径。分层与解耦两种模式可逐表共存，后者从第一行起就写 Iceberg，Postgres 只留薄视图；向量列随 pgvector 一起分层，用 Parquet 统计做 IVF 检索，官方给出千万级千维向量约 94% 召回、约 38 倍于全文件扫描的数字。项目以 PostgreSQL License 开源。为什么对数据平台重要： 事务库的历史数据不再需要在「留在主库付高价」和「迁到外部系统另建 ETL 与权限」之间二选一；冷层是标准 Iceberg，意味着 Spark、Trino、DuckDB 等引擎可直接读，元数据、权限与血缘的接缝从应用代码挪到 catalog 与存储层。真正要核的是对象存储的读写时延与按次请求费用、MERGE 与 COPY 等写路径在并发下的冲突处理，以及厂商自测数字能否在自有负载复现。",
+      "source": "pgEdge 官方技术博客（12 月 8 日）",
+      "url": "https://www.pgedge.com/blog/pgedge-coldfront-a-cold-tier-you-can-write-to-in-postgres",
+      "conf": ""
+    },
+    {
+      "date": "2026-12-09",
+      "vendor": "Snowflake",
+      "module": "专题",
+      "title": "Snowflake 把 Blackwell 显卡放进容器服务，推理与嵌入生成留在平台内",
+      "summary": "来源： Snowflake 官方发布说明（12 月 8 日）摘要： 12 月 8 日发布说明：GPU_R4K 实例族在 AWS 上的 Snowpark Container Services 正式可用。该实例使用 NVIDIA RTX PRO 4500（Blackwell）GPU，单卡 32 GB 显存，最多扩到 8 卡共 256 GB；官方定位是模型服务与批量推理、中小规模 LLM 推理与微调，以及面向搜索和 RAG 的嵌入生成。定价见服务消耗表，完整规格见 AWS 实例族清单。发布说明只给了实例规格与适用场景，未附性能基准、可用区域与配额。为什么对数据平台重要： 嵌入生成、重排与轻量微调原本常要绕到平台外的 GPU 服务，数据移动、权限重授与出口流量都随之产生；把这一步放进容器服务，等于让数据不出平台就能完成推理链路，成本结构从「数据搬出去」变成「按实例时长计费」。但发布说明没有基准、区域与配额，单卡显存也划定了模型规模上限，实际是否比外部推理更省，要用自有负载核对消耗表与冷启动时延。",
+      "source": "Snowflake 官方发布说明（12 月 8 日）",
+      "url": "https://docs.snowflake.com/release-notes/2026/other/2026-12-08-spcs-gpu-r4k-instance-family-ga",
+      "conf": ""
+    },
+    {
+      "date": "2026-12-09",
+      "vendor": "Snowflake",
+      "module": "技术",
+      "title": "Snowflake 把出站规则细到方法与路径，智能体沙箱不再按域名全放行",
+      "summary": "来源： Snowflake 官方发布说明（12 月 8 日）摘要： 12 月 8 日发布说明：外部访问集成新增 HTTP 规则（公测），可加进 external access integration，按目的地、方法与路径限定出站请求，例如只放行某个 API 路径下的 GET，其余方法与路径一律不允许；网络规则则放行其列出主机的全部请求。HTTP 规则目前只作用于 Cortex Code 云沙箱，UDF、存储过程等使用外部访问集成的能力仍只看网络规则。公测对所有账户开放。对数据平台的影响： 出站治理从「能连哪些主机」细到「能对该主机做什么」，沙箱内由模型生成的代码在调用外部 API 时，破坏面可收窄到具体方法；这让审计与最小权限终于能对齐到请求级。但覆盖面只到 Cortex Code 云沙箱，UDF 与存储过程仍是主机级粒度，同一平台内出现两套出站口径，策略继承与例外清单要一起核对。",
+      "source": "Snowflake 官方发布说明（12 月 8 日）",
+      "url": "https://docs.snowflake.com/en/release-notes/2026/other/2026-12-08-http-rules-preview",
+      "conf": ""
+    },
+    {
+      "date": "2026-12-09",
+      "vendor": "Snowflake",
+      "module": "技术",
+      "title": "托管 MCP 的长调用自动转后台，工具超时不再截断智能体任务",
+      "summary": "来源： Snowflake 官方发布说明（12 月 8 日）摘要： 12 月 8 日发布说明：Snowflake 托管 MCP 服务器中，未设置 background 的 CORTEX_AGENT_RUN 或 CODING_AGENT 工具调用若耗时过长（约 45 秒），会自动转为后台执行，先返回句柄，运行继续在后台进行，与显式设置 background 为 true 的行为一致。客户端可用 ASYNC_AGENT_RUN_STATUS 轮询句柄、用 AGENT_RUN_RESULT 取回答案；也可以自行设置 background 让调用立即返回句柄。官方称此举让调用落在多数 MCP 客户端设置的工具超时之内。对数据平台的影响： 面向数据的智能体常要跑查询、建索引或生成嵌入，耗时天然超过客户端的同步等待窗口；平台层把长调用改成句柄与轮询，客户端不必再自建重试与状态持久化，任务链也不被超时截断。代价是调用语义从一次请求变成异步句柄，编排方要处理轮询退避、句柄失效与结果落库的责任边界，发布说明未给轮询频率、句柄有效期与失败降级口径。",
+      "source": "Snowflake 官方发布说明（12 月 8 日）",
+      "url": "https://docs.snowflake.com/release-notes/2026/other/2026-12-08-mcp-agent-tool-wait",
+      "conf": ""
+    },
+    {
+      "date": "2026-12-09",
+      "vendor": "腾讯",
+      "module": "技术",
+      "title": "腾讯云 PostgreSQL 上线三节点架构，强同步复制对准金融核心场景",
+      "summary": "来源： 腾讯云云数据库 PostgreSQL 产品动态（12 月 8 日）摘要： 腾讯云产品动态页 12 月 8 日新增：云数据库 PostgreSQL 已支持三节点架构，并深度适配强同步复制，面向对数据一致性与业务连续性要求严苛的金融及核心业务场景。当前仅按量计费、本地 SSD 盘的实例可选三节点，需要创建时提交工单。页面未给出切换时延、故障转移时间、可用地域与计费差异。对数据平台的影响： 一致性与连续性从可选配置项变成实例形态，采购时不必再自行用只读实例和代理拼装高可用拓扑；对把事务库当作上游数据源的管道，强同步复制也决定了变更捕获的边界与故障时的重放成本。但目前限定计费方式与盘型、还需工单开通，且缺时延与故障转移指标，不能直接写进核心系统的容灾承诺。",
+      "source": "腾讯云云数据库 PostgreSQL 产品动态（12 月 8 日）",
+      "url": "https://cloud.tencent.com/document/product/239/48651",
+      "conf": ""
+    },
+    {
+      "date": "2026-12-09",
+      "vendor": "信通院",
+      "module": "机构",
+      "title": "信通院：高质量数据集从静态交付转向持续运营，就绪度要可分级",
+      "summary": "来源： 中国信通院官方公众号（12 月 8 日）核心观点： 中国信通院人工智能研究所联合清华大学计算社会科学与国家治理实验室、中国人工智能产业发展联盟数据委员会，12 月 8 日发布《人工智能高质量数据集建设指南（2026 年）》。报告判断数据集建设进入「质量优先、场景适配、安全可信」的新阶段：数据集不再是一次性交付的静态资产，而是围绕应用需求持续供给、持续优化的数据服务，质量标尺从规模扩张转向知识密度与本体完备性。它提出面向具体任务的 AI-Ready 框架，含体系规划、平台建设、数据集开发、长效运营、质量控制与就绪度评估五个环节，并研提就绪度评估指标与分级规则。报告还指出，智能体、具身智能和世界模型把数据需求从静态知识扩展到任务闭环、时序因果与知识结构化；智能体应用数据集需完整留存感知、规划、工具调用、交互与反馈的过程信息。映射到数据平台的判断： 与数据平台直接相接的是「长效运营」和「就绪度评估」两环：数据集要有版本、更新机制、质量监测与权限配置，平台的元数据、血缘与用量归集就要能支撑按任务追溯，而不是只存一份文件。智能体过程信息被列为数据需求，也把工具调用与反馈轨迹变成需要治理和留存的新数据类型。指南给的是框架与分级思路，未给可直接执行的评测基准或行业阈值，落地仍需自有任务集与质量标尺。",
+      "source": "中国信通院官方公众号（12 月 8 日）",
+      "url": "https://mp.weixin.qq.com/s?__biz=MjM5MzU0NjMwNQ==&mid=2650873191&idx=1&sn=5b18d9ed1a52a9780d1481330603cb01&chksm=bc1c742f8afee39c83eee026ebf89dc41cd3d7d5e454650b27d676e91b4b5f0fa5adab498d86#rd",
+      "conf": ""
+    },
+    {
+      "date": "2026-12-09",
+      "vendor": "Gartner",
+      "module": "机构",
+      "title": "Gartner：卡在试点阶段的不是模型，而是运行时治理与决策权",
+      "summary": "来源： Gartner 大会首日官方要点（12 月 8 日）核心观点： Gartner 在 12 月 8 日拉斯维加斯 IT 基础设施、运维与云战略大会首日发布要点：对 298 位负责基础设施与运维及 AI 战略的资深技术负责人（2026 年 6 至 8 月调研）的调查显示，35% 的组织仍把 AI 限制在少数生产领域，31% 的负责人把无法证明清晰的业务价值或 ROI 列为规模化首要障碍，54% 把增强基础设施韧性、降低风险列为最紧迫优先项。开幕主题演讲给出「仅 22% 的 I&O 负责人设有明确的智能体专属控制」，并称到 2028 年全球财富 500 强平均将同时运行超过 15 万个 AI 智能体；分析师 Mark Margevicius 说「大多数组织已经证明 AI 能在业务某处产生价值，下一个挑战是让这种价值可复制、可扩展、可持续」。Gartner 建议建立自治系统治理、把重心从 ROI 指标转向价值指标、重构运维模型，并预测到 2029 年 70% 企业会把智能体 AI 用于 IT 基础设施运维，2025 年不足 5%。映射到数据平台的判断： 「决策权、程序化资源标签、运行时风险映射」这三项近期动作，把治理对象从人与静态策略文档换成机器速度下的执行体；对数据平台意味着权限继承、资源归属与调用轨迹要能在运行时被判定和归集，否则智能体读写数据、调用工具的行为无法进入审计与成本归因。调查样本是 I&O 负责人，数字与预测均为 Gartner 口径，不能当作数据平台采纳率，落地要按自有智能体清单核对专属控制覆盖率。",
+      "source": "Gartner 大会首日官方要点（12 月 8 日）",
+      "url": "https://www.gartner.com/en/newsroom/2026-12-08-gartner-it-infrastructure-operations-and-cloud-strategies-conference-2026-las-vegas-day-1-highlights",
+      "conf": ""
+    },
+    {
+      "date": "2026-12-09",
+      "vendor": "其他",
+      "module": "投融资",
+      "title": "【收购兼并】Zeta Global 完成收购 Tealium，把客户数据基础设施并进平台",
+      "summary": "来源： Zeta Global SEC 8-K 附件新闻稿（12 月 8 日）核心数据： 12 月 8 日宣布交割完成；Tealium 带来约 1.7 亿美元以经常性收入为主的营收，收入成本率低于 30%；公司将向最多 150 名 Tealium 员工授予合计 4000 万美元绩效股票单位，60 天内授予、按 2027 至 2029 财年调整后 EBITDA 目标分三批归属；CEO 称预计十二个月内完成平台整合。交易细节见 12 月 2 日新闻稿与 8-K。摘要： 公告称 Tealium 帮助企业实时采集与连接客户数据、管理身份与同意，并控制数据如何被使用；收购强化 Zeta 的 AI 基础设施与数据主权策略，并预计加快 AthenaOS 的采用。CEO David A. Steinberg 把「首日即可增厚业绩、交叉销售、差异化技术与数据、十二个月内整合进平台、带来人才」列为满足全部五条并购标准。公告同时按惯例给出前瞻性声明风险提示，包括整合难度、客户与员工留存、数据收集与隐私监管。对数据平台的影响： 实时客户数据采集、身份与同意管理被并入营销智能平台，说明 consent 与身份这类治理能力正在成为可收购、可定价的基础设施，而不只是平台内的一个开关。买方拿到的是以经常性收入为主、成本率较低的存量业务；采购方该核对的是交割后同意策略与身份图谱如何与现有目录、权限和审计对接，以及十二个月整合期内接口与数据驻留是否变化。",
+      "source": "Zeta Global SEC 8-K 附件新闻稿（12 月 8 日）",
+      "url": "https://www.sec.gov/Archives/edgar/data/1851003/000119312526491004/zeta-ex99_1.htm",
+      "conf": ""
+    },
+    {
+      "date": "2026-12-09",
+      "vendor": "Iceberg",
+      "module": "技术",
+      "title": "【跟踪】冷层性能与跨引擎互操作，仍需第三方与自有负载复核",
+      "summary": "来源： SiliconANGLE 对 pgEdge 与 IDC 的采访报道（12 月 8 日）为什么值得继续看： 报道给出官方基准之外的另一组数字与边界：厂商在千万条 1024 维向量的近似检索中称 93% 召回、中位 592 毫秒，精确扫描为 32 秒；TPC-DS 衍生负载下单机处理超 60 亿行、存储不到原生 Postgres 的五分之一。IDC 研究总监 Devin Pratt 的判断是「值得注意的不是分层，而是冷数据仍可写且开放」，并提到其调查中超过三分之一的组织把数据准备、存储与服务的成本列为扩展生成式与智能体 AI 的最大障碍之一、约一半使用开放表格式的组织采用 Iceberg、超过八成认为运维与分析负载融合重要或极重要。需要等待什么信号确认： Pratt 明确提醒买方「确认负载下的冲突如何处理、支持哪些 catalog」，并指出各家引擎实现 Iceberg 特性的方式存在差异，应以自有生产表验证互操作；他也说独立复现性能基准会更有说服力，且商业平台仍提供更广的托管服务。要等的正是第三方基准、并发写冲突与 catalog 兼容清单，以及跨引擎读写时的删除同步与权限一致性记录。",
+      "source": "SiliconANGLE 对 pgEdge 与 IDC 的采访报道（12 月 8 日）",
+      "url": "https://siliconangle.com/2026/12/08/database-firm-pgedge-taps-iceberg-to-bring-writable-historical-data-to-postgresql/",
+      "conf": ""
+    },
+    {
+      "date": "2026-12-09",
+      "vendor": "ClickHouse",
+      "module": "投融资",
+      "title": "【跟踪】ClickHouse 新一轮融资洽谈，估值较年初再抬一档",
+      "summary": "来源： Bloomberg Law 报道（12 月 8 日）为什么值得继续看： 12 月 8 日报道援引知情人士称，ClickHouse 正洽谈约 5 亿美元新融资、估值约 250 亿美元，高盛成长股权部门拟领投，同时可能达成商业合作；洽谈仍在进行、条款可能变化、公司未公开确认。转载该消息的报道补充：年初公司以 150 亿美元估值融资 4 亿美元，截至 9 月年化收入约 4 亿美元，5 月时超过 2.5 亿美元，客户约 4000 家。若按洽谈条件落地，估值一年内抬升约三分之二。需要等待什么信号确认： 一手确认只有公司公告或监管文件；要等最终轮次规模、领投方与商业协议条款，以及年化收入、客户数与开源版和云版的收入拆分。在正式确认前，估值倍数不构成对开源分析引擎商业化的定价依据，也不改变既有选型的成本口径。",
+      "source": "Bloomberg Law 报道（12 月 8 日）",
+      "url": "https://news.bloomberglaw.com/capital-markets/clickhouse-in-talks-for-25-billion-value-with-goldman-led-round",
+      "conf": ""
+    },
+    {
+      "date": "2026-12-09",
+      "vendor": "腾讯",
+      "module": "技术",
+      "title": "【降级】国内云数据库调价信号：内存与存储上行、CPU 下行",
+      "summary": "来源： 腾讯云公告经腾讯新闻转述（12 月 8 日）为什么值得继续看： 12 月 8 日多家媒体转述腾讯云公告：2027 年 1 月 1 日起调整 TDSQL Boundless 部分计费子项刊例价，仅涉及中国内地地域，覆盖对等节点、物理机形态下的内存、CPU 与增强型云盘存储容量；生效前已购服务的当前订单或计费周期不受影响。转述所附公告截图给出内存与存储类规格上调 70% 至 160%、CPU 类规格下调 10% 至 35%，并说明包年包月按结算周期整体归属、按量计费按用量发生时间切分，计费项与产品功能不变。需要等待什么信号确认： 公告截图的落款日期为 12 月 10 日，与媒体 12 月 8 日的报道日不一致，官方公告详情页与完整价格表未在窗口内检索到，故按降级收录、不进入正式板块。要等官方详情页与价格明细、各规格的具体调整幅度，以及生效后自有负载的账单复现，才能判断内存密集型负载的总拥有成本变化。",
+      "source": "腾讯云公告经腾讯新闻转述（12 月 8 日）",
+      "url": "https://news.qq.com/rain/a/20261208A0DHFA00",
+      "conf": ""
+    },
+    {
+      "date": "2026-12-10",
+      "vendor": "Databricks",
+      "module": "专题",
+      "title": "Spark 实时模式把与 Flink 的时延差抹平，状态化查询也留在同一引擎",
+      "summary": "来源： Databricks 工程博客（12 月 9 日）摘要： 12 月 9 日官方工程博客给出实时模式的重跑基准与引擎改动：在每秒 10 万事件、相同资源与 60 秒检查点的无状态 Kafka 管线上，Scala API 的 P99 管线时延 27.7 毫秒，Flink 2.3 的 DataStream API 为 27.4 毫秒，中位数都约 6 毫秒；PySpark 中位数 6.3 毫秒对 PyFlink 8.6 毫秒。异步进度追踪把进度保存放到后台，官方 Kafka 到 Kafka 管线的 P99 端到端时延从 849 毫秒降到 61.3 毫秒。Spark 4.3 还把流式聚合、dropDuplicates 与 transformWithState 纳入实时模式，用并发阶段调度与 Streaming Shuffle 让生产与消费阶段同时运行；状态化查询仍同步保存进度，实时模式只支持限定的源、汇与算子，且需常驻算力。为什么对数据平台重要： 过去要毫秒级时延就得再部署一套流引擎，意味着两套安全模型、两套技能栈与跨系统一致性；现在延迟目标可以按查询用同一个触发器和同一套 DataFrame、Spark SQL 语义选择，目录、治理与运维工具不必复制。但要核的是常驻算力带来的成本、状态化查询的尾时延，以及厂商重跑第三方基准的数字能否在自有状态规模与检查点配置下复现；博客本身发布于 12 月 9 日，Spark 4.3 的发布说明早于本期窗口，这里记录的是新的基准与架构说明。",
+      "source": "Databricks 工程博客（12 月 9 日）",
+      "url": "https://www.databricks.com/blog/spark-now-best-engine-batch-and-real-time-processing",
+      "conf": ""
+    },
+    {
+      "date": "2026-12-10",
+      "vendor": "Snowflake",
+      "module": "专题",
+      "title": "Snowflake 把「必须连表查」做成 schema 级策略，共享数据不能单表捞取",
+      "summary": "来源： Snowflake 官方发布说明（12 月 9 日）摘要： 12 月 9 日发布说明：join policies 对企业版及以上账户正式可用。它是 schema 级对象，控制查询是否必须把某张表或视图与另一张表或视图连接，并可限制哪些列能作为连接列；官方定位是让数据提供方防止消费方从单张表里直接选出记录，从而保护共享数据。发布说明只给了对象定义与适用版本，未附性能基准与例外清单。为什么对数据平台重要： 数据共享的最小粒度从「哪些行可见」扩展到「以什么方式可见」，策略对象上提到 schema 层，提供方可以把连接结构写成可继承的约束，而不必在每张表上单独配掩码或行访问策略。对消费方来说，宽表抽取与单表探查会被策略拒绝，取数逻辑、BI 建模和共享目录的权限说明都要重新核对；发布说明未给性能开销与例外清单，也要在自有共享场景验证。",
+      "source": "Snowflake 官方发布说明（12 月 9 日）",
+      "url": "https://docs.snowflake.com/release-notes/2026/other/2026-12-09-join-policies-ga",
+      "conf": ""
+    },
+    {
+      "date": "2026-12-10",
+      "vendor": "AWS",
+      "module": "专题",
+      "title": "零数据丢失不必三台全量服务器，日志确认被拆成轻量组件",
+      "summary": "来源： ClickHouse 工程博客（12 月 9 日）摘要： 12 月 9 日官方博客宣布 Managed Postgres 的单备库同步高可用进入公开测试，覆盖 AWS 与 GCP 所有公有区域。传统跨可用区零 RPO 需一主两备三台完整 Postgres 服务器形成写法定人数；新形态把第二个备库换成只接收 WAL 流、fsync 后确认提交的 WalListener，官方称其约占主库 vCPU 的十六分之一、上限 2 个 vCPU，不运行完整引擎，本地 NVMe 下提交延迟与吞吐保持在 1 毫秒以内。备库断连时监听器切到单确认模式并暂缓节点排空与升级；主库失效且备库落后时，监听器把累积 WAL 上传归档供回放。官方仍建议最强可用性场景用双备库，并称后续会开源该组件代码。为什么对数据平台重要： 把「可接管」与「只持久化」两件事拆开，直接改写了事务库上游高可用的成本结构和多可用区容量需求；对把 Postgres 当作数据管道源头的团队，这决定了变更捕获上游的部署形态与故障切换时要核对的 LSN 口径。但它是公测项，单确认模式下的故障域覆盖不如双备库，代码也尚未开源，需按自有故障演练评估，不宜直接写进核心系统容灾承诺。",
+      "source": "ClickHouse 工程博客（12 月 9 日）",
+      "url": "https://clickhouse.com/blog/why-postgres-synchronous-replication-doesnt-have-to-cost-3x",
+      "conf": ""
+    },
+    {
+      "date": "2026-12-10",
+      "vendor": "其他",
+      "module": "技术",
+      "title": "连续查询可直接关联缓慢变化维表，不必再自建查询缓存",
+      "summary": "来源： BigQuery 发布说明（12 月 9 日）摘要： 12 月 9 日发布说明：连续查询的 stream-to-table joins 进入预览，可把实时事件流与缓慢变化维表关联，无需维护查询缓存或维度变更时重启查询；同日还允许在单条连续查询里用 UNION ALL 合并多个 TUMBLE 聚合输出，两项均为预览。文档说明用 SNAPSHOT 表值函数取维表快照，每条事件按处理时的最新可用快照匹配，刷新不回溯改写已匹配结果；max_staleness 至少 5 分钟，快照扫描与状态维护占用同一 CONTINUOUS 预留的槽位，CDC 维表尚未被后台作业应用的修改不进入连接。对数据平台的影响： 实时富化从「流引擎外挂一层维表缓存」收回仓库内，维度更新不再触发查询重启，运维链条和权限面都缩短。代价是语义按处理时而非事件时确定，迟到事件可能落到新维度版本，历史口径要用事件时维表另行对账；还要按自有负载测刷新期间的输出延迟与槽位消耗，预览阶段不宜用于强时间敏感告警。",
+      "source": "BigQuery 发布说明（12 月 9 日）",
+      "url": "https://docs.cloud.google.com/bigquery/docs/release-notes#December_09_2026",
+      "conf": ""
+    },
+    {
+      "date": "2026-12-10",
+      "vendor": "其他",
+      "module": "技术",
+      "title": "查询按标签与规则进预留，成本归属从项目粒度细化到作业",
+      "summary": "来源： BigQuery 发布说明（12 月 9 日）摘要： 12 月 9 日发布说明中另一小节：条件预留分配与分配优先级进入预览，可用 Common Expression Language 对作业标签或作业 ID 写条件，把查询路由到专用或共享预留，并在多条规则同时命中时用数值优先级决定生效的那一条。发布说明未给规则条数上限与配额差异。对数据平台的影响： 预留从按项目、文件夹静态绑定变成按作业属性动态分流，混合负载里可以把临时探查、生产管道与智能体生成的小查询分到不同成本池，成本归因与配额控制终于能对齐到提交方打的标签。要注意规则优先级与标签治理一起生效：标签错打或规则重叠会直接改变账单归属，预览阶段还需核对与现有分配共存时的覆盖顺序。",
+      "source": "BigQuery 发布说明（12 月 9 日）",
+      "url": "https://docs.cloud.google.com/bigquery/docs/release-notes#December_09_2026",
+      "conf": ""
+    },
+    {
+      "date": "2026-12-10",
+      "vendor": "微软",
+      "module": "技术",
+      "title": "事务库把模型调用、向量检索与图查询收进同一套扩展栈",
+      "summary": "来源： Azure 官方更新（12 月 9 日）摘要： Azure 12 月 9 日更新条目（公测）：Azure Database for PostgreSQL Flexible Server 支持 PostgreSQL 19 上的 AI 扩展栈，含 azure_ai、pg_diskann、Apache AGE 与 pgvector，可在 PostgreSQL 内连接模型、生成与处理嵌入、做快速向量检索并构建图应用；已有部署无需操作。条目标注加入路线图与最后修改均为 12 月 9 日，未给可用区域、计费差异与性能基准。对数据平台的影响： 嵌入生成、近似检索与图关系推理不再需要先落到外部向量库或图库，权限、事务边界与备份口径可以留在同一个数据库实例里，跨系统同步链路随之缩短。但这是公测且扩展各自有版本与资源要求，索引构建开销、模型调用的出口与计费都需按自有负载核对；官方条目没有区域与基准数据，不能直接写进选型承诺。",
+      "source": "Azure 官方更新（12 月 9 日）",
+      "url": "https://azure.microsoft.com/updates?id=582477",
+      "conf": ""
+    },
+    {
+      "date": "2026-12-10",
+      "vendor": "Databricks",
+      "module": "技术",
+      "title": "客户互动平台把取数与回写搬到湖仓内，反向同步链路被省掉",
+      "summary": "来源： MoEngage 官方新闻稿（12 月 9 日）摘要： 12 月 9 日新闻稿：MoEngage 宣布原生支持 Databricks OpenSharing 与 CustomerLake。营销侧可把客户属性和分数拉进 MoEngage，也可原地查询 Databricks 建受众而不搬数据；活动与产品互动数据反向写回 Databricks，客户画像回流 CustomerLake。新闻稿称因此无需建设维护 ETL 或采购反向 ETL 工具，治理、血缘与访问控制留在 Databricks。CEO Raviteja Dodda 称这是「不把数据搬出湖仓」的一对一体验。对数据平台的影响： 零复制取数与回写闭环把营销侧从数据副本持有者变回平台内消费者，副本一致性、权限重授与反向同步的工程依赖一并减少；对目录与审计来说，客户信号与归因回到同一受治理环境。但新闻稿未给可用性、计费、延迟与历史数据回补口径，也未说明开通条件，采购前应把这些列为验收项而非按宣称的直接效益入账。",
+      "source": "MoEngage 官方新闻稿（12 月 9 日）",
+      "url": "https://www.prnewswire.co.uk/news-releases/moengage-extends-warehouse-native-engagement-to-the-databricks-lakehouse-with-opensharing-and-customerlake-302962203.html",
+      "conf": ""
+    },
+    {
+      "date": "2026-12-10",
+      "vendor": "华为",
+      "module": "机构",
+      "title": "赛迪与华为云：混合云的评估标尺转向数据主权与可量化指标",
+      "summary": "来源： 赛迪信息化与软件产业研究所官方公众号（12 月 9 日）核心观点： 12 月 9 日第三届 GDTC 全球数智技术大会上，中国电子信息产业发展研究院信息化与软件产业研究所联合下一代互联网国家工程中心、华为云计算技术有限公司发布《先进混合云赋能企业数智化转型研究报告》。报告提出五大趋势，其中底座架构从单一上云走向混合多云、价值逻辑从成本导向走向价值创造；围绕 AI 主权与数据主权，给出「1+3+2」能力框架，即云和算力软硬一体的一底座、数据智能化与模型化及智能体化三使能、智能化运营与内生安全可信两保障，并从技术能力、应用能力、支撑能力、价值效益四维提出 17 个可量化关键评价指标。报告引用赛迪数据称 2025 年中国混合云市场规模 1451.7 亿元，并指出金融、政务、能源等行业核心数据需满足「数据不出域」。映射到数据平台的判断： 与平台侧直接相关的是「AI 多模数据湖平台」被列为数据智能化的承载，以及 17 项指标覆盖上云、用数、赋智、增效全链条：混合云交付不再只比算力，而要能给出元数据、数据流转与用量归集的可核对口径。报告给的是框架与指标方向，未给可直接执行的评测基准、行业阈值与各指标计算口径，落地仍需自有任务集与核算规则；文中市场规模与趋势数字均为报告口径。",
+      "source": "赛迪信息化与软件产业研究所官方公众号（12 月 9 日）",
+      "url": "https://mp.weixin.qq.com/s?__biz=MzA4NDMwNTEyNA==&mid=2649575553&idx=1&sn=83dd87b1d96dafd45fd32c62cdc557cf&chksm=869b2c6b08a52788662e6add60dc2075adcafb6b65964590ad17fdee2a9df470040b6a5593b2#rd",
+      "conf": ""
+    },
+    {
+      "date": "2026-12-10",
+      "vendor": "Snowflake",
+      "module": "技术",
+      "title": "Snowflake 管理层：先接受 AI 负载较低毛利，换取工作负载归属",
+      "summary": "来源： Barclays 全球科技大会发言实录（12 月 9 日）核心观点： 12 月 9 日 Barclays 第 24 届全球科技大会的问答实录中，Snowflake CFO Brad 说「If we wait until AI gives us the same contribution margin as our traditional sort of core workloads, then we're waiting maybe a year or two years, in which case those workloads are sitting then with someone else」，并称 AI 负载贡献利润率更低、GPU 供需推高成本；CEO Sridhar 把毛利率变化定性为「the change to gross margin is a mix effect」，称靠更大承诺、开放权重模型与优化可以改善。他还把客户采用分为数据现代化与民主化、用 MCP 等工具对信息采取行动、重构工作流三阶段，说「Pretty much all companies are in phase 1, democratize data」，并提到要原生承接可观测性、流数据与事务数据库场景。该实录由媒体整理发布，注明经 AI 辅助生成与编辑审核。映射到数据平台的判断： 这是厂商自述的经营口径，不是数据平台采纳率：它把 AI 负载的定价逻辑写成「先占住工作负载，再优化单位成本」，短期内 GPU 相关能力的计费与折扣更可能随竞争变动，采购不宜按当前价推长期总拥有成本。三阶段说法把访问控制与治理放在规模化之前，与平台侧要先把权限、审计做实一致；但流处理、可观测性与事务库都还在「正在做」阶段，没有发布口径，不应计入现有选型清单。",
+      "source": "Barclays 全球科技大会发言实录（12 月 9 日）",
+      "url": "https://www.investing.com/news/transcripts/snowflake-at-barclays-tech-conference-ai-push-lifts-growth-margins-93CH-5076969",
+      "conf": ""
+    },
+    {
+      "date": "2026-12-10",
+      "vendor": "其他",
+      "module": "投融资",
+      "title": "【收购兼并】Nscale 与 Anyscale 终止收购，转为推理服务合作",
+      "summary": "来源： Nscale 官方新闻稿（12 月 9 日）核心数据： 12 月 9 日官方新闻稿确认，双方「mutually agreed to end the acquisition agreement announced on July 30, 2026」，即终止 7 月 30 日宣布的收购协议；据《金融时报》及财联社 12 月 9 日报道，原拟以全股票方式支付、对价约 16.5 亿美元，取消交易不产生等额现金支出，Nscale 的上市计划已推迟至 2027 年。官方稿只写双方保持独立、现有客户合同与支持不变，未披露金额与财务条款。摘要： 新闻稿称双方把关系转为战略合作，基于 Anyscale 构建、由 Nscale 基础设施提供算力的推理服务将通过 OpenRouter 提供；Anyscale 继续为所有基础设施提供商的客户提供服务。官方表述强调两家仍各自独立，没有给出合作期限、容量承诺与定价。对数据平台的影响： 由 Ray 生态公司主导的软件层与算力层整合没有发生，采购方短期内不必按「垂直整合的全栈 AI 云」重排供应商清单，Ray 相关的工作负载编排也维持多云可选。但合作形态把算力与调度拆成两个合同面，跨供应商的服务水平、数据驻留与计费口径需分别与两家核对；在买方融资与上市安排未定之前，长周期算力承诺的交付风险值得单独评估。",
+      "source": "Nscale 官方新闻稿（12 月 9 日）",
+      "url": "https://www.nscale.com/press-releases/nscale-and-anyscale-end-acquisition-agreement",
+      "conf": ""
+    },
+    {
+      "date": "2026-12-10",
+      "vendor": "Google",
+      "module": "技术",
+      "title": "【跟踪】保持独立后，Ray 的开源归属与全栈供给如何并行",
+      "summary": "来源： Anyscale 官方博客（12 月 9 日）为什么值得继续看： 12 月 9 日 Anyscale 四位署名作者写道「We've decided to walk away from the Nscale deal」「Ray continues to be open source under the PyTorch Foundation」，并称客户要的不只是软件还有算力，因此转向全栈：「we've signed our first GPU deals and are adding capacity from providers around the world」。博客列出 Ray 的生态位置：KubeRay 已加入 CNCF，Ray Sandboxes 与 Google 的 GKE 团队共建，正在重构 Ray 核心以支撑十万节点以上集群；客户侧引述 Notion 预计把嵌入基础设施成本降低九成以上、Torc Robotics 把 GPU 利用率从三四成提到约九成。需要等待什么信号确认： 这里的观察角度是开源治理与商业供给的分界：要等全栈服务的正式发布与定价、首批 GPU 协议的容量与区域，以及 Ray 核心重构在超大规模集群目标上的可复现数据；也要看基金会治理节奏是否随商业化改变。博客中的客户数字均为厂商转述，不能当作第三方基准；本条与 D 板块主体条目来源互不相交。",
+      "source": "Anyscale 官方博客（12 月 9 日）",
+      "url": "https://www.anyscale.com/blog/building-a-multi-cloud-full-stack-ai-platform",
+      "conf": ""
     }
   ],
   "archive": [
@@ -13172,7 +13392,9 @@
     "2026-12-03",
     "2026-12-04",
     "2026-12-07",
-    "2026-12-08"
+    "2026-12-08",
+    "2026-12-09",
+    "2026-12-10"
   ],
   "monthly": [
     {
