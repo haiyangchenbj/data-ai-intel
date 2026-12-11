@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Data+AI 全球日报 | 2026-12-11</title>
+<style>
+  :root {
+    --primary: #1a73e8;
+    --primary-light: #e8f0fe;
+    --accent: #ea4335;
+    --bg: #f8f9fa;
+    --card-bg: #ffffff;
+    --text: #202124;
+    --text-secondary: #5f6368;
+    --border: #dadce0;
+    --green: #34a853;
+    --orange: #fbbc04;
+    --purple: #9334e6;
+    --teal: #00897b;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.7;
+    padding: 20px;
+  }
+  .container { max-width: 900px; margin: 0 auto; }
+
+  /* Header */
+  .header {
+    background: linear-gradient(135deg, #1a73e8 0%, #0d47a1 100%);
+    color: white;
+    padding: 32px 40px;
+    border-radius: 16px;
+    margin-bottom: 24px;
+    box-shadow: 0 4px 20px rgba(26, 115, 232, 0.3);
+  }
+  .header h1 { font-size: 26px; font-weight: 700; margin-bottom: 4px; }
+  .header .date { font-size: 14px; opacity: 0.85; }
+
+  /* Summary Box */
+  .summary-box {
+    background: var(--card-bg);
+    border-left: 4px solid var(--accent);
+    border-radius: 12px;
+    padding: 28px;
+    margin-bottom: 24px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+  }
+  .summary-box h2 { font-size: 18px; color: var(--accent); margin-bottom: 16px; }
+  .summary-box ol { padding-left: 20px; }
+  .summary-box li { margin-bottom: 8px; font-size: 15px; }
+  .summary-box .verdict {
+    background: var(--primary-light);
+    padding: 12px 16px;
+    border-radius: 8px;
+    margin-top: 16px;
+    font-size: 14px;
+    color: var(--primary);
+    font-weight: 500;
+  }
+
+  /* Section */
+  .section {
+    background: var(--card-bg);
+    border-radius: 12px;
+    padding: 28px;
+    margin-bottom: 20px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+  }
+  .section-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 20px;
+    padding-bottom: 12px;
+    border-bottom: 2px solid var(--border);
+  }
+  .section-header .badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    border-radius: 8px;
+    font-weight: 700;
+    font-size: 14px;
+    color: white;
+  }
+  .badge-a { background: var(--accent); }
+  .badge-b { background: var(--primary); }
+  .badge-c { background: var(--green); }
+  .badge-d { background: var(--teal); }
+  .badge-e { background: var(--orange); }
+  .section-header h2 { font-size: 18px; font-weight: 600; }
+
+  /* Item */
+  .item {
+    padding: 16px 0;
+    border-bottom: 1px solid #f0f0f0;
+  }
+  .item:last-child { border-bottom: none; }
+  .item h3 {
+    font-size: 16px;
+    font-weight: 600;
+    margin-bottom: 8px;
+    color: var(--text);
+  }
+  .item .source {
+    font-size: 13px;
+    color: var(--text-secondary);
+    margin-bottom: 8px;
+  }
+  .item .source a { color: var(--primary); text-decoration: none; }
+  .item .source a:hover { text-decoration: underline; }
+  .item .body { font-size: 14px; line-height: 1.7; color: #3c4043; }
+  .item .impact {
+    background: #f0f7ff;
+    padding: 10px 14px;
+    border-radius: 8px;
+    margin-top: 10px;
+    font-size: 13px;
+    color: #1a56db;
+  }
+
+  /* 投融资特殊样式 */
+  .funding-tag {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 4px;
+    font-size: 12px;
+    font-weight: 600;
+    margin-right: 6px;
+  }
+  .tag-funding { background: #fce4ec; color: #c62828; }
+  .tag-earnings { background: #e3f2fd; color: #1565c0; }
+  .tag-ipo { background: #f3e5f5; color: #7b1fa2; }
+  .tag-ma { background: #e8f5e9; color: #2e7d32; }
+
+  /* Footer */
+  .footer {
+    text-align: center;
+    padding: 20px;
+    font-size: 12px;
+    color: var(--text-secondary);
+  }
+
+  /* Responsive */
+  @media (max-width: 640px) {
+    body { padding: 12px; }
+    .header { padding: 24px; }
+    .header h1 { font-size: 22px; }
+    .section, .summary-box { padding: 20px; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <div class="header">
+    <h1>📊 Data+AI 全球日报</h1>
+    <div class="date">2026-12-11 · 严格只包含过去24小时信息</div>
+  </div>
+
+  <!-- 根据实际日报内容填充以下模板 -->
+
+  <div class="summary-box">
+    <h2>🔥 今日最重要的3个变化</h2>
+    <ol>
+      <li>业务语义开始被打包成可交付的上下文资产</li>
+      <li>目录与血缘正从数据表扩到模型和凭证</li>
+      <li>湖仓维护与查询优化同时下沉到引擎内部</li>
+    </ol>
+    <div class="verdict">
+      <strong>总判断：</strong>当天的动作落在同一处：平台把哪些数据可信、由谁定义、如何追溯做成可安装、可计费、可审计的对象，而不是继续堆功能。竞争重心从查询性能转向上下文与治理的交付效率，投入更多压在目录、本体和凭证链路上。
+    </div>
+  </div>
+
+  <!-- Section A: Top Signals -->
+  <div class="section">
+    <div class="section-header">
+      <span class="badge badge-a">A</span>
+      <h2>Top Signals</h2>
+    </div>
+    <div class="item">
+    <h3>Genie for Financial Services 把行业本体与受治理数据打包成可部署的上下文引擎</h3>
+    
+    <div class="body"><b>来源：</b> <a href="https://www.databricks.com/blog/genie-for-financial-services">Databricks 官方博客（12 月 10 日）</a><br><b>摘要：</b> 官方博客宣布 Genie for Industries 首个行业方案上线，首发五个 Genie Context Engines，覆盖信用风险、财务与资金、反洗钱与合规、承保与精算、投资研究。每个引擎把行业定义、指标与基准问题组成的参考本体，通过 Genie Code 安装技能映射到客户自己的表，在 Unity Catalog 生成 metric views 并形成 Genie Agent；答案可回溯源数据，本体随业务变化继续补充上下文。引擎只读，不批信贷、不下单、不提交可疑活动报告。第三方授权数据可选接入，合作方包括 Cotality、邓白氏、FactSet、LSEG、Moody's、Morningstar、MSCI、Nasdaq、S&P Global Market Intelligence 与 Socotra，经 Databricks Marketplace 提供，配置后的智能体在 Genie One 使用；制造、零售、医疗与生命科学方案排在 2027 年 1 月。<br><b>为什么对数据平台重要：</b> 行业知识第一次以可安装、可映射、可验收的对象进入平台：本体定义与指标视图落在目录里归客户所有，第三方授权数据并入同一受治理答案，而不是散在技能文件或提示词里。这把语义层从建模习惯变成可交付、可审计的产品单元，也把平台竞争推向本体质量与映射可信度；映射置信度不足的字段仍需业务专家确认，部署速度能否复制有待首个客户案例验证。</div>
+</div>
+<div class="item">
+    <h3>SageMaker AI 把模型、特征组与数据集并入 Glue 目录，血缘用 OpenLineage</h3>
+    
+    <div class="body"><b>来源：</b> <a href="https://aws.amazon.com/blogs/machine-learning/amazon-sagemaker-ai-now-announces-integration-with-aws-glue-data-catalog-and-aws-context/">AWS 机器学习官方博客（12 月 10 日）</a><br><b>摘要：</b> 官方博客宣布 SageMaker AI 与 AWS Glue Data Catalog、AWS Context 的集成。选择加入后，模型、特征组、评估器与数据集自动登记到 Glue 目录，OpenLineage 兼容的血缘把资产连回源数据；AWS Context 在目录之上提供受治理知识图谱，支持通过 MCP 服务器做按业务意图的自然语言检索。权限沿用现有 IAM 角色，不另设一套鉴权；也可接入 Databricks Unity Catalog 与 Snowflake Horizon Catalog 等第三方目录，让既有资产出现在 SageMaker AI Studio。已登记的资产与元数据、血缘可复制到 Amazon S3 Tables 的 Iceberg 表供 Athena 查询；Bayer Crop Science 引语给出减少约七成算力浪费、每部署十个模型节省逾七百小时开发时间的口径，属单一客户自述。<br><b>为什么对数据平台重要：</b> 目录的边界从数据表扩到模型与评估资产，血缘成为跨服务复用的公共语义，而不是每个工具各存一份元数据。对多目录并存的团队，统一入口降低了找资产与解释训练来源的成本；但第三方目录接入的深浅、血缘覆盖范围与跨云一致性，仍需按实际资产类型核对，客户引语也不能直接当平台收益基准。</div>
+</div>
+<div class="item">
+    <h3>Starburst 长期支持版把上下文治理、Iceberg 自治维护与 GPU 执行收进同一发行版</h3>
+    
+    <div class="body"><b>来源：</b> <a href="https://www.starburst.io/blog/intelligence-layer-context-layer-apache-iceberg-gpu-accelerated-sql">Starburst 官方博客（12 月 10 日）</a><br><b>摘要：</b> 官方博客宣布 Enterprise 2026.6.1 LTS 可用。Context Studio 在控制面私测，用 Git 维护 context.yaml，可从数据产品、查询历史、dbt、Atlan、Cube.dev 或 Markdown 采集定义，冲突时交数据管理员裁定后再经 MCP 交付给各类智能体；LakeOps 在 AWS EKS 公测，按表健康状况做文件年龄感知的压缩、清单重写、快照过期与孤儿文件清理；Metastore 的 Iceberg REST Catalog API 公测，支持 OAuth2 与 Keycloak、Entra ID。查询侧给出 TPC-DS 相对上一 LTS 提升 19%（不启用 Warp Speed 为 9%），Queries Exceeding RAM 转正式可用，Torin GPU SQL 为受限正式可用并扩展连接器与窗口函数，动态密钥轮换亦转正式可用。<br><b>为什么对数据平台重要：</b> 上下文定义、Iceberg 维护与查询加速过去分属语义层、运维脚本和引擎优化三条线，如今被打包进同一个长期支持版，说明开放湖仓的竞争正转向谁能把治理与自治运维做成默认能力。定义冲突由人裁定、维护按表健康触发，给同类平台提供了可对照的实现口径；但多项能力仍是私测或公测，TPC-DS 属厂商自测，成本收益要在自有表规模上复现。</div>
+</div>
+  </div>
+
+  <!-- Section B: Product & Tech -->
+  <div class="section">
+    <div class="section-header">
+      <span class="badge badge-b">B</span>
+      <h2>Product & Tech</h2>
+    </div>
+    <div class="item">
+    <h3>Genie Code CLI 宣布正式可用，本地开发沿用工作区的权限与预算</h3>
+    
+    <div class="body"><b>来源：</b> <a href="https://www.databricks.com/blog/genie-code-cli-generally-available-local-coding-agent-data-and-ai">Databricks 官方博客（12 月 10 日）</a><br><b>摘要：</b> 官方博客宣布 Genie Code CLI 正式可用，用户无需另订模型订阅即可在本地终端编辑文件、跑命令并在工作区建资源；模型经 Unity Gateway 提供，原生接入 Genie Ontology 以选取已认证表与指标定义，答案附来源引用。计费沿用 Genie 按量付费与同一套预算控制，用户可共用每月免费额度，用量落到 system.billing.usage 系统表并带专用标记。工作区操作在用户身份与 Unity Catalog 权限下运行，本机文件与命令不在治理范围内；0.5.1 起在受支持的 Windows 11 设备上默认用执行容器隔离本地命令，区域可用性取决于指定服务的跨地理处理设置。<br><b>对数据平台的影响：</b> 本地开发入口被并入平台的权限、本体和成本边界，语义层不必在每台开发机上重新配置，预算也能和智能体产品合在一处管。治理断点仍在开发者本机：文件读写与命令执行要靠终端侧管控，区域与数据处理设置也构成准入条件；官方列出的模型切换与多智能体集成仍属路线图，不是已交付能力。</div>
+</div>
+<div class="item">
+    <h3>PolarDB MySQL 新版本把列存索引优化集中到过滤、连接与内存占用</h3>
+    
+    <div class="body"><b>来源：</b> <a href="https://helpcdn.aliyun.com/document_detail/424612.html">阿里云 PolarDB MySQL 版 8.0.1 版本发布日志（12 月 10 日）</a><br><b>摘要：</b> 官方发布日志记录 8.0.1.1.59 版本，列存索引（IMCI）多项改动：NOT IN 子查询在非 NULL 场景直接生成 anti semi join；Filter 算子用向量化降低多列过滤开销；列存数据文件已用 extent id 集合的堆占用由约 24B/extent 降至约 1B/extent；JOIN 内部对非连接键列做延迟物化，减少无匹配与低选择率下的无效读取；LIKE/NOT LIKE 常量模式改用连续字符串 SIMD 扫描，并修复同值 pack 后状态残留导致的漏行。另新增 X-Engine 索引列字符集与校对规则、高级版归档为 IBD 格式，以及一个范围查询索引选择参数（默认关闭）。<br><b>对数据平台的影响：</b> 这一版没有新功能形态，收益集中在执行路径与内存占用，说明成熟云数据库的迭代重心是同等资源下压低扫描与物化成本。延迟物化和谓词执行顺序依赖统计信息，实际收益随数据分布与 SQL 形态变化，宜在自有负载上复现而不是直接套用官方描述；默认关闭的新参数也意味着多数实例不会自动获得该选择策略。</div>
+</div>
+  </div>
+
+  <!-- Section C: Views & Research (People & Views + Analyst Insights 合并) -->
+  <div class="section">
+    <div class="section-header">
+      <span class="badge badge-c">C</span>
+      <h2>Views & Research</h2>
+    </div>
+    <div class="item">
+    <h3>Forrester 受委托研究给出 Snowflake Observability 的总体经济影响口径</h3>
+    
+    <div class="body"><b>来源：</b> <a href="https://www.snowflake.com/en/blog/forrester-tei-observe-snowflake-roi/">Snowflake 官方博客（12 月 10 日）</a><br><b>核心观点：</b> 官方博客发布 Forrester Consulting 于 2026 年 11 月完成的 Total Economic Impact 研究摘要，为一家复合组织给出 2240 万美元净现值、190% 投资回报与不足六个月的回收期；拆项包括 1590 万美元传统可观测性工具节省、1500 万美元有效时间节省，以及每年 17.5 万小时技术时间节省。博客明确该研究由 Snowflake 委托、基于复合组织建模，不代表任何个体客户的结果预测，且以 6 分钟阅读的产品与技术类文章形式发布。<br><b>映射到数据平台的判断：</b> 可观测性被算进平台总拥有成本的口径，正在从另买一套工具变成平台内置能力的账单项，这对采购评估方法有影响。但口径来自厂商委托研究，复合组织的成本结构与节省假设未公开到可复核粒度，适合作为厂商论证方向观察，不宜用作选型的收益基准；更值得等的是第三方或客户自有账单的对照。</div>
+</div>
+<div class="item">
+    <h3>邓白氏以银行调研数据解释行业智能体的信任缺口</h3>
+    
+    <div class="body"><b>来源：</b> <a href="https://www.prnewswire.com/news-releases/dun--bradstreet-is-a-data-partner-for-genie-for-financial-services-from-databricks-302963484.html">PR Newswire 邓白氏公告（12 月 10 日）</a><br><b>核心观点：</b> 作为同日行业方案的数据合作方，邓白氏在公告中引用即将发布的 Banking Pulse Survey 2026：仅 38% 的银行表示能有效地把可信、AI-ready 的数据送入模型。其全球数据与 AI 业务负责人称「银行和保险公司在 AI 上遇到的不是智能问题，而是信任问题」；公告说明 D&B Commercial Graph 与 D-U-N-S Number 经 MCP 与 Databricks Marketplace 接入，把实体识别与第三方商业数据带入同一分析。<br><b>映射到数据平台的判断：</b> 这给同日的行业上下文引擎提供了需求侧注脚：瓶颈被数据合作方归到可信输入而非模型能力，也解释了为何平台把本体、指标视图与外部授权数据一并纳入治理。调研为待发布状态、仅披露单一百分比，样本与题项未见全文，宜作为方向性说法而非市场渗透率结论；引语方向以公告原文为准，属合作方立场。</div>
+</div>
+  </div>
+
+  <!-- Section D: Capital & Corporate -->
+  <div class="section">
+    <div class="section-header">
+      <span class="badge badge-d">D</span>
+      <h2>Capital & Corporate</h2>
+    </div>
+    <!-- 使用 funding-tag 类标注类型 -->
+    <!-- <span class="funding-tag tag-funding">投融资</span> -->
+    <!-- <span class="funding-tag tag-earnings">财报发布</span> -->
+    <!-- <span class="funding-tag tag-ipo">IPO</span> -->
+    <!-- <span class="funding-tag tag-ma">收购兼并</span> -->
+    <div class="item">
+    <h3>【投融资】Rogo 完成 4 亿美元 E 轮，年经常性收入破 1 亿美元</h3>
+    
+    <div class="body"><b>来源：</b> <a href="https://www.prnewswire.com/news-releases/rogo-raises-400-million-series-e-surpasses-100-million-in-arr-302963302.html">PR Newswire Rogo 公告（12 月 10 日）</a><br><b>核心数据：</b> 4 亿美元 E 轮、估值 37.5 亿美元、年经常性收入超过 1 亿美元；由 Bessemer Venture Partners 与 General Catalyst 共同领投，Sapphire Ventures、Pershing Square、Hedosophia、Geodesic Capital 及 Sequoia、Khosla Ventures、Thrive Capital、Kleiner Perkins、J.P. Morgan Equity Growth Partners 等跟投；超过 500 家金融机构使用，覆盖全球八大投行中的七家，年经常性收入较 1 月增长近六倍；合作满一年的二十大客户席位总数增长逾三倍。<br><b>摘要：</b> 这家面向金融业的 AI 平台宣布完成 E 轮融资，资金用于扩充工程、研究与产品团队以及加速应用 AI 研究。公告把增长归因于金融工作流落地：平台把模型能力与企业自有数据、机构知识结合，由前置部署的银行从业者团队围绕既有系统搭建工作流，覆盖从研究分析到模型、备忘录与尽调的端到端流程。<br><b>对数据平台的影响：</b> 垂直 AI 应用的估值开始更多由机构内部数据与第三方研究能否统一成受治理输入支撑，而非模型本身。对数据平台来说，这类客户会推高对权限继承、来源追溯与外部授权数据接入的要求；但公告未披露数据底座自研程度与算力成本结构，不宜据此推断基础设施投入规模。</div>
+</div>
+  </div>
+
+  <!-- Section E: Watchlist -->
+  <div class="section">
+    <div class="section-header">
+      <span class="badge badge-e">E</span>
+      <h2>Watchlist</h2>
+    </div>
+    <div class="item">
+    <h3>【跟踪】TDSQL Boundless 调价官方公告详情页已出现，账单口径待生效后复核</h3>
+    
+    <div class="body"><b>来源：</b> <a href="https://cloud.tencent.com/announce/detail/2604">腾讯云 TDSQL Boundless 内存及存储调价公告</a><br><b>为什么值得继续看：</b> 上期因公告详情页与完整价格表未闭环而降级的调价事件，现已有一手公告可核对：内存、存储类计费子项刊例价上调 70%~160%，CPU 类下调 10%~35%，仅限中国内地地域，2027 年 1 月 1 日 00:00:00 生效；包年包月按结算周期整体归属，按量计费按用量发生时间切分，公告明确不涉计费项、计费方式与产品功能变更，调整理由写作匹配资源成本结构与持续投入性能稳定性。这意味着成本变化落在同一产品的不同资源维度上，不是整体涨价。<br><b>需要等待什么信号确认：</b> 控制台价格详情页的完整刊例价表、生效后跨周期账单的实际拆分样本，以及是否有配套的资源选型或规格迁移建议；在这些出现前，无法从区间幅度推算具体实例的成本变化。</div>
+</div>
+<div class="item">
+    <h3>【跟踪】Delta 表写入嵌套字段匹配变更自 12 月 10 日起生效，报错样本待观察</h3>
+    
+    <div class="body"><b>来源：</b> <a href="https://learn.microsoft.com/en-au/Azure/databricks/release-notes/whats-coming">Azure Databricks 官方 What's coming 页面</a><br><b>为什么值得继续看：</b> 官方页面写明自 2026 年 12 月 10 日或之后，Databricks Runtime 19 及以上与无服务器计算上的 Delta 写入行为变更生效：INSERT ... BY NAME 按名称匹配嵌套结构字段，MERGE 与 UPDATE 在映射和嵌套数组内按名称匹配；MERGE 架构演进新增字段须由同名源字段直接赋值；saveAsTable 追加若省略嵌套字段将报 DELTA_MISSING_STRUCT_FIELDS_IN_WRITE。依赖旧匹配方式的写入可能在过渡期被拒绝，官方给出重建源结构体、按目标字段顺序保留值等准备步骤。<br><b>需要等待什么信号确认：</b> 实际生效范围与 rollout 比例、社区或客户复现的报错样本，以及按官方准备步骤改造后的兼容性回归结果；这些决定它是常规行为收敛还是需要全量排查的迁移事项。</div>
+</div>
+  </div>
+
+  <div class="footer">
+    <p>Powered by Data+AI Daily Brief</p>
+    <p>信息截至北京时间 2026-12-11 08:00</p>
+  </div>
+
+</div>
+</body>
+</html>
