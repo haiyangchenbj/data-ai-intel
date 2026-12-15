@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Data+AI 全球日报 | 2026-12-15</title>
+<style>
+  :root {
+    --primary: #1a73e8;
+    --primary-light: #e8f0fe;
+    --accent: #ea4335;
+    --bg: #f8f9fa;
+    --card-bg: #ffffff;
+    --text: #202124;
+    --text-secondary: #5f6368;
+    --border: #dadce0;
+    --green: #34a853;
+    --orange: #fbbc04;
+    --purple: #9334e6;
+    --teal: #00897b;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.7;
+    padding: 20px;
+  }
+  .container { max-width: 900px; margin: 0 auto; }
+
+  /* Header */
+  .header {
+    background: linear-gradient(135deg, #1a73e8 0%, #0d47a1 100%);
+    color: white;
+    padding: 32px 40px;
+    border-radius: 16px;
+    margin-bottom: 24px;
+    box-shadow: 0 4px 20px rgba(26, 115, 232, 0.3);
+  }
+  .header h1 { font-size: 26px; font-weight: 700; margin-bottom: 4px; }
+  .header .date { font-size: 14px; opacity: 0.85; }
+
+  /* Summary Box */
+  .summary-box {
+    background: var(--card-bg);
+    border-left: 4px solid var(--accent);
+    border-radius: 12px;
+    padding: 28px;
+    margin-bottom: 24px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+  }
+  .summary-box h2 { font-size: 18px; color: var(--accent); margin-bottom: 16px; }
+  .summary-box ol { padding-left: 20px; }
+  .summary-box li { margin-bottom: 8px; font-size: 15px; }
+  .summary-box .verdict {
+    background: var(--primary-light);
+    padding: 12px 16px;
+    border-radius: 8px;
+    margin-top: 16px;
+    font-size: 14px;
+    color: var(--primary);
+    font-weight: 500;
+  }
+
+  /* Section */
+  .section {
+    background: var(--card-bg);
+    border-radius: 12px;
+    padding: 28px;
+    margin-bottom: 20px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+  }
+  .section-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 20px;
+    padding-bottom: 12px;
+    border-bottom: 2px solid var(--border);
+  }
+  .section-header .badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    border-radius: 8px;
+    font-weight: 700;
+    font-size: 14px;
+    color: white;
+  }
+  .badge-a { background: var(--accent); }
+  .badge-b { background: var(--primary); }
+  .badge-c { background: var(--green); }
+  .badge-d { background: var(--teal); }
+  .badge-e { background: var(--orange); }
+  .section-header h2 { font-size: 18px; font-weight: 600; }
+
+  /* Item */
+  .item {
+    padding: 16px 0;
+    border-bottom: 1px solid #f0f0f0;
+  }
+  .item:last-child { border-bottom: none; }
+  .item h3 {
+    font-size: 16px;
+    font-weight: 600;
+    margin-bottom: 8px;
+    color: var(--text);
+  }
+  .item .source {
+    font-size: 13px;
+    color: var(--text-secondary);
+    margin-bottom: 8px;
+  }
+  .item .source a { color: var(--primary); text-decoration: none; }
+  .item .source a:hover { text-decoration: underline; }
+  .item .body { font-size: 14px; line-height: 1.7; color: #3c4043; }
+  .item .impact {
+    background: #f0f7ff;
+    padding: 10px 14px;
+    border-radius: 8px;
+    margin-top: 10px;
+    font-size: 13px;
+    color: #1a56db;
+  }
+
+  /* 投融资特殊样式 */
+  .funding-tag {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 4px;
+    font-size: 12px;
+    font-weight: 600;
+    margin-right: 6px;
+  }
+  .tag-funding { background: #fce4ec; color: #c62828; }
+  .tag-earnings { background: #e3f2fd; color: #1565c0; }
+  .tag-ipo { background: #f3e5f5; color: #7b1fa2; }
+  .tag-ma { background: #e8f5e9; color: #2e7d32; }
+
+  /* Footer */
+  .footer {
+    text-align: center;
+    padding: 20px;
+    font-size: 12px;
+    color: var(--text-secondary);
+  }
+
+  /* Responsive */
+  @media (max-width: 640px) {
+    body { padding: 12px; }
+    .header { padding: 24px; }
+    .header h1 { font-size: 22px; }
+    .section, .summary-box { padding: 20px; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <div class="header">
+    <h1>📊 Data+AI 全球日报</h1>
+    <div class="date">2026-12-15 · 严格只包含过去24小时信息</div>
+  </div>
+
+  <!-- 根据实际日报内容填充以下模板 -->
+
+  <div class="summary-box">
+    <h2>🔥 今日最重要的3个变化</h2>
+    <ol>
+      <li>组织级治理开始管到权限对象的创建环节</li>
+      <li>质量监控开始收拢外部工具的检查结果</li>
+      <li>跨云训练把数据与模型产物并入同一目录</li>
+    </ol>
+    <div class="verdict">
+      <strong>总判断：</strong>本窗口的改动集中在治理的落点：规则从表和数据扩到策略对象与模型产物，质量与管道事件开始有可归集的账本。资本侧把智能体查询成本写成了估值依据，但多数能力仍在公测或分阶段生效，选型宜按自有负载核对可用区域、计费口径与审计链路。
+    </div>
+  </div>
+
+  <!-- Section A: Top Signals -->
+  <div class="section">
+    <div class="section-header">
+      <span class="badge badge-a">A</span>
+      <h2>Top Signals</h2>
+    </div>
+    <div class="item">
+    <h3>Databricks 客户在跨云算力上训练开源模型，训练数据与产物同受目录治理</h3>
+    
+    <div class="body"><b>来源：</b> <a href="https://www.databricks.com/blog/breaking-telco-ai-glass-ceilings-how-att-built-open-telco-25-databricks">Databricks 官方博客（12 月 14 日）</a><br><b>摘要：</b> 12 月 14 日官方博客披露 AT&T 构建 OTel 2.5 的工程路径：用开放与前沿模型处理超过三万亿词元、训练约一万亿，数据生成与预处理在 Azure Databricks，三百亿参数模型的微调与强化学习在 AWS 的无服务器 GPU 上完成，两阶段无需重建平台。Unity Gateway 给出每模型每分钟两千万输入、两百万输出词元的额度，以及按模型的用量、时延与花费视图；Unity Catalog 登记生成的训练数据集、容器镜像与检查点，MLflow 跟踪每次运行。<br><b>为什么对数据平台重要：</b> 训练数据、容器与模型产物被写进同一个目录的治理与血缘口径，跨云 GPU 变成按需取用的算力池，架构上不再要求把数据搬到训练所在的云，成本与用量也回到同一控制面。但这些是厂商撰写的单一客户案例，未给跨云传输成本、GPU 排队时延与失败重试口径；模型开源本身也不等于数据平台能力发布，宜按自有训练规模核对额度与目录权限模型。</div>
+</div>
+<div class="item">
+    <h3>Snowflake 数据质量仪表盘向企业版全用户开放，外部检查结果可汇入</h3>
+    
+    <div class="body"><b>来源：</b> <a href="https://docs.snowflake.com/en/release-notes/2026/other/2026-12-14-data-quality-dashboard-rbac">Snowflake 官方发布说明（12 月 14 日）</a><br><b>摘要：</b> 12 月 14 日发布说明：Snowsight 的数据质量监控仪表盘向企业版及以上账户的所有用户开放，仍属公开预览。新增外部数据质量摄取，可查看 dbt 测试结果与其它工具经 OpenLineage 送入的检查；Quick setup 按 schema 加新鲜度与体量异常检测，Advanced setup 给表或列加系统或自定义指标并覆盖有血缘连接的表。默认授权下任何账户角色可给自有对象加系统 DMF，角色权限决定可见的监控与结果；账单更新到账户后，无列 FRESHNESS 定时检查的 credit 倍率从 2.0 降到 0.9，与 ROW_COUNT 对齐，schema 级关联继承的检查同样适用。<br><b>为什么对数据平台重要：</b> 质量监控从平台内指标扩成可汇聚外部工具结果的一处账本，且新鲜度检查的计费倍率降到行数检查同一档，高频监控的成本门槛随之下降，治理可见性由角色权限而不是仪表盘入口决定。要核对的是倍率按账户分批生效、摄取速率与保留期未给，DMF 定价明细仍需从账单复现；功能仍为公开预览。</div>
+</div>
+<div class="item">
+    <h3>BigQuery 自定义组织约束转正，行访问与数据策略的创建进组织级规则</h3>
+    
+    <div class="body"><b>来源：</b> <a href="https://docs.cloud.google.com/bigquery/docs/release-notes">Google Cloud BigQuery 发布说明（12 月 14 日）</a><br><b>摘要：</b> 12 月 14 日发布说明：针对 routines、models、row access policies 与 data policies 的自定义组织约束正式可用，其中 data policy 的自定义约束仅支持 v1 API。同日的三条更新还包括 Pipelines & Connections 统一页面正式可用，永久替代导航里的 Data transfers、Scheduling 与 Scheduled queries 页，以及可在 pipeline 中创建属性图的预览能力。<br><b>为什么对数据平台重要：</b> 组织策略从此能约束行访问策略、数据策略与模型、例程这类治理对象的创建与更新，规则前移到项目、文件夹或组织层级，而不是靠各数据集各自配置；数据集成资产的入口也收拢到一处。边界要写清：官方指南仍把表与若干预留类资源的约束列为预览，约束检查的是资源标识字段而非 SQL 文本或返回行，data policy 只在 v1 API 生效。</div>
+</div>
+  </div>
+
+  <!-- Section B: Product & Tech -->
+  <div class="section">
+    <div class="section-header">
+      <span class="badge badge-b">B</span>
+      <h2>Product & Tech</h2>
+    </div>
+    <div class="item">
+    <h3>Databricks 管道事件系统表转正，可观测性抬到区域级</h3>
+    
+    <div class="body"><b>来源：</b> <a href="https://docs.databricks.com/aws/en/release-notes/product/2026/december">Databricks 官方发布说明（12 月 14 日）</a><br><b>摘要：</b> 12 月 14 日发布说明：pipeline_events 系统表正式可用，路径为 system.lakeflow.pipeline_events，记录区域内所有工作区、所有 pipeline 与每次更新的事件日志，包括生命周期转换、flow 进度、数据质量结果与错误，且在 pipeline 删除后仍保留。旧的 system.lakeflow_pipeline_events_preview.pipeline_events 路径返回同样数据，官方要求把查询迁到新路径。<br><b>对数据平台的影响：</b> 管道可观测性从单个工作区的日志变成区域级系统表，跨工作区的失败归因、质量结果与成本归集可以落在同一张表上，也不必再为审计保留各自的日志导出。落地代价是已有查询与看板要改路径，且官方注明发布分阶段推出，账户可能比初始发布日期晚一周或更久才更新，跨区域数据仍需分别查询。</div>
+</div>
+<div class="item">
+    <h3>Snowflake 嵌入式应用可走私有端点，容器出站仍需单独收口</h3>
+    
+    <div class="body"><b>来源：</b> <a href="https://docs.snowflake.com/release-notes/2026/other/2026-12-14-sis-embedding-private-connectivity-ga">Snowflake 官方发布说明（12 月 14 日）</a><br><b>摘要：</b> 12 月 14 日发布说明：Streamlit in Snowflake 应用嵌入外部页面时的私有连接支持正式可用。若账户为 Streamlit 启用私有连接，把 embed URL 的 mint 请求改发到账户私有 URL 而非公共 URL，请求头与请求体不变，返回的 embed URL 使用应用私有主机名，观看者因此经私有端点加载应用。发布说明同时指出，私有连接不改变应用代码从容器发起的连接，要让这部分流量不走公网，应通过 SNOWFLAKE_HOST 环境变量连接而非账户 URL。<br><b>对数据平台的影响：</b> 嵌入页的入口流量与容器内出站流量被明确划成两条网络边界，安全评审不能只看私有端点是否开通，还要审应用代码用了哪个主机变量；对把数据应用嵌进内部门户的团队，这项正式可用把网络路径从变通方案变成产品能力。限制是仅覆盖启用私有连接的账户与嵌入场景，容器出站仍需应用侧改造。</div>
+</div>
+<div class="item">
+    <h3>BigQuery 把属性图定义放进管道，图任务仍为预览</h3>
+    
+    <div class="body"><b>来源：</b> <a href="https://docs.cloud.google.com/bigquery/docs/pipeline-property-graphs">BigQuery 管道属性图官方文档</a><br><b>摘要：</b> 12 月 14 日发布说明新增可在 pipeline 中创建属性图的预览：一个 pipeline 用 definitions/graph.yaml 定义图任务，把关系型表与视图映射成图节点与边，运行时编译为 CREATE OR REPLACE PROPERTY GRAPH 并在上游节点表、边表建好后按依赖顺序执行，要求 Dataform Core 3.1.4 及以上。官方指南给出顶层 depend_on_dependency_assertions 开关，默认 false，另有单条 source.ref 的 include_dependent_assertions 选项，用于把上游断言加进依赖；服务账号需具备项目上的 BigQuery Job User 与目标数据集上的 BigQuery Data Editor。<br><b>对数据平台的影响：</b> 图建模被并入同一条数据管道，拓扑定义随管道版本走，避免另开一套图构建调度；断言能否成为图替换的前置条件也变成可配置的工程判断。要注意默认开关只保证上游表先建好，不保证其质量断言通过；功能仍为预览，单个 pipeline 只能有一个 graph.yaml，边关系限于多对一，多对多要拆中间实体。</div>
+</div>
+  </div>
+
+  <!-- Section C: Views & Research (People & Views + Analyst Insights 合并) -->
+  <div class="section">
+    <div class="section-header">
+      <span class="badge badge-c">C</span>
+      <h2>Views & Research</h2>
+    </div>
+    <div class="item">
+    <h3>Ari Morcos：数据整编外包的窗口会收窄，实验室更倾向自建</h3>
+    
+    <div class="body"><b>来源：</b> <a href="https://realalpha.app/s/data-vendors-may-lose-work-as-labs-bring-curation-in-house">Unsupervised Learning 访谈实录（12 月 14 日）</a><br><b>核心观点：</b> 12 月 14 日发布的访谈中，DatologyAI 联合创始人兼 CEO Ari Morcos 谈数据供应商的处境：实验室需求每半年就变一次，早期靠监督微调数据起家的公司不得不转向强化学习环境与评测，供应商每年都得重新发明自己。他判断这趟旋转木马总会在某个时点停下来，理由是实验室会越来越在意信息经数据供应商外流，把部分工作收回内部的理由会越来越强；合成环境一旦可自建并进入自我改进循环，外包的理由就越来越弱。他同时把时间留了余地，说可能是三个月也可能是两年。<br><b>映射到数据平台的判断：</b> 对采购方，这指向数据整编的外包边界：把语料清洗、环境构造交给第三方的长期可得性不确定，平台侧更该把数据版本、血缘与合成数据生成能力留在自己手里，采购条款也要能承接供应商转型。这是一位供应商创始人对同业竞争的判断，带有自身立场，未给客户流失率或合同周期数据；方向应读作质疑外包稳定性的观点，不是市场收缩的实测结论。</div>
+</div>
+  </div>
+
+  <!-- Section D: Capital & Corporate -->
+  <div class="section">
+    <div class="section-header">
+      <span class="badge badge-d">D</span>
+      <h2>Capital & Corporate</h2>
+    </div>
+    <!-- 使用 funding-tag 类标注类型 -->
+    <!-- <span class="funding-tag tag-funding">投融资</span> -->
+    <!-- <span class="funding-tag tag-earnings">财报发布</span> -->
+    <!-- <span class="funding-tag tag-ipo">IPO</span> -->
+    <!-- <span class="funding-tag tag-ma">收购兼并</span> -->
+    <div class="item">
+    <h3>【投融资】ClickHouse 完成五亿美元 E 轮，估值较年初抬升约七成</h3>
+    
+    <div class="body"><b>来源：</b> <a href="https://am.gs.com/en-us/institutions/news/press-release/2026/clickhouse-raises-500-million-series-e-goldman-sachs-alternatives">高盛资产管理官方新闻稿（12 月 14 日）</a><br><b>核心数据：</b> 12 月 14 日官宣的五亿美元 E 轮由高盛另类投资成长股权领投，估值二百五十亿美元，较 2026 年 1 月 D 轮的一百五十亿美元抬升约七成；新投资方为 Qube Research & Technologies 与 Archerman Capital，Palo Alto Networks 董事长兼 CEO Nikesh Arora 进入董事会。公司称客户数超过五千家，列举 Tesla、Meta、Visa、Cisco、Ramp、Lovable、Sierra；CEO Aaron Katz 称单个任务会触发数百次查询、乘以数百万智能体成本很快失控，并举例 Cisco 把某安全负载基础设施成本降了 75%、Visa 把多日报表缩短到近即时。<br><b>摘要：</b> 新闻稿说资金用于加大平台研发投入与面向大企业的商业化，重点扩到 Managed Postgres、Observability、Langfuse 与 Security 四条线，同时继续做实时分析与数仓主业；宣称各产品跑在同一实时引擎上并支持 Apache Iceberg 等开放格式。此前 12 月上旬媒体曾报道约五亿美元、二百五十亿美元估值的融资洽谈，本次为条款正式落地。<br><b>对数据平台的影响：</b> 资本给智能体带来的高频查询成本这一命题定了价，也把分析、事务、可观测与安全收进同一引擎的整合路线推成采购选项；估值抬升与五千家客户数是公司自述口径，不能据此推断行业整体融资环境。对买方更实用的是核对各产品线的可用状态与自有负载下的账单，而不是把估值当作能力证明。</div>
+</div>
+  </div>
+
+  <!-- Section E: Watchlist -->
+  <div class="section">
+    <div class="section-header">
+      <span class="badge badge-e">E</span>
+      <h2>Watchlist</h2>
+    </div>
+    <div class="item">
+    <h3>【跟踪】组织约束转正后，接口版本与审计口径仍待部署链路核对</h3>
+    
+    <div class="body"><b>来源：</b> <a href="https://docs.cloud.google.com/bigquery/docs/custom-constraints">BigQuery 自定义约束官方指南</a><br><b>为什么值得继续看：</b> 与本期主体条目对应的官方指南给出落地细节：自定义约束用 CEL 写条件，可下在项目、文件夹或组织层级；例程、模型、行访问策略的约束字段是项目、数据集与对象标识，数据策略可引用策略类型与预定义掩码表达式，均只检查资源的创建或更新，不检查智能体生成的 SQL 文本或返回行。指南仍把表、预留、分配、容量承诺与 BI 预留的约束标为预览，并写明数据策略约束只支持 v1 API、组织政策生效最多十五分钟、dry-run 只记录不阻断；非数据集资源被拒时审计日志不发布 PolicyViolationInfo，只能靠报错里的 constraintId 定位。<br><b>需要等待什么信号确认：</b> 要等部署链路实际使用的接口版本核清、dry-run 到正式启用的违规样本可复现，以及非数据集资源的拒绝事件能否进自有审计台账；也要看表与预留类约束何时转正式可用。本条与 A 板块主体条目来源链接互不相交、角度不同，只记录可核对的官方限制与仍需确认的运维口径。</div>
+</div>
+<div class="item">
+    <h3>【降级】新资金投向的四条产品线成熟度不一，发布日期仍未更新</h3>
+    
+    <div class="body"><b>来源：</b> <a href="https://clickhouse.com/blog/clickhouse-unifies-enterprise-ai-data-stack">ClickHouse 平台扩展官方公告（11 月 9 日）</a><br><b>为什么值得继续看：</b> 与本期融资对应的官方平台公告发布于 11 月 9 日，列明资金投向的产品线当时状态：Managed Postgres 在云上正式可用，Observability 与开源的 Langfuse AI Gateway 为公开测试，Security 为需申请的私测；收购 Xata 带来的即时分支、克隆、缩容到零与面向智能体的专用层仍属后续计划。公告另称 Mercado Libre 在其上每分钟处理四亿条 span，查询快七十五倍、压缩率约 89%。12 月 14 日融资公告只说加大研发与商业化，未给四条线的分项金额或新发布日期；这份成熟度清单超出本期时效窗口，按降级收录。<br><b>需要等待什么信号确认：</b> 等四条线各自转正式可用的时间、区域与计费口径，以及分支克隆等计划项是否随新资金落地；也要看单一引擎上的事务、可观测与安全负载能否在自有环境复现厂商给出的性能数字。融资不是能力发布，公告里的客户数字对应特定负载；本条与 D 板块主体条目来源链接互不相交、角度不同。</div>
+</div>
+  </div>
+
+  <div class="footer">
+    <p>Powered by Data+AI Daily Brief</p>
+    <p>信息截至北京时间 2026-12-15 08:00</p>
+  </div>
+
+</div>
+</body>
+</html>
