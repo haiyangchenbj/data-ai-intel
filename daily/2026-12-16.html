@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Data+AI 全球日报 | 2026-12-16</title>
+<style>
+  :root {
+    --primary: #1a73e8;
+    --primary-light: #e8f0fe;
+    --accent: #ea4335;
+    --bg: #f8f9fa;
+    --card-bg: #ffffff;
+    --text: #202124;
+    --text-secondary: #5f6368;
+    --border: #dadce0;
+    --green: #34a853;
+    --orange: #fbbc04;
+    --purple: #9334e6;
+    --teal: #00897b;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.7;
+    padding: 20px;
+  }
+  .container { max-width: 900px; margin: 0 auto; }
+
+  /* Header */
+  .header {
+    background: linear-gradient(135deg, #1a73e8 0%, #0d47a1 100%);
+    color: white;
+    padding: 32px 40px;
+    border-radius: 16px;
+    margin-bottom: 24px;
+    box-shadow: 0 4px 20px rgba(26, 115, 232, 0.3);
+  }
+  .header h1 { font-size: 26px; font-weight: 700; margin-bottom: 4px; }
+  .header .date { font-size: 14px; opacity: 0.85; }
+
+  /* Summary Box */
+  .summary-box {
+    background: var(--card-bg);
+    border-left: 4px solid var(--accent);
+    border-radius: 12px;
+    padding: 28px;
+    margin-bottom: 24px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+  }
+  .summary-box h2 { font-size: 18px; color: var(--accent); margin-bottom: 16px; }
+  .summary-box ol { padding-left: 20px; }
+  .summary-box li { margin-bottom: 8px; font-size: 15px; }
+  .summary-box .verdict {
+    background: var(--primary-light);
+    padding: 12px 16px;
+    border-radius: 8px;
+    margin-top: 16px;
+    font-size: 14px;
+    color: var(--primary);
+    font-weight: 500;
+  }
+
+  /* Section */
+  .section {
+    background: var(--card-bg);
+    border-radius: 12px;
+    padding: 28px;
+    margin-bottom: 20px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+  }
+  .section-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 20px;
+    padding-bottom: 12px;
+    border-bottom: 2px solid var(--border);
+  }
+  .section-header .badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    border-radius: 8px;
+    font-weight: 700;
+    font-size: 14px;
+    color: white;
+  }
+  .badge-a { background: var(--accent); }
+  .badge-b { background: var(--primary); }
+  .badge-c { background: var(--green); }
+  .badge-d { background: var(--teal); }
+  .badge-e { background: var(--orange); }
+  .section-header h2 { font-size: 18px; font-weight: 600; }
+
+  /* Item */
+  .item {
+    padding: 16px 0;
+    border-bottom: 1px solid #f0f0f0;
+  }
+  .item:last-child { border-bottom: none; }
+  .item h3 {
+    font-size: 16px;
+    font-weight: 600;
+    margin-bottom: 8px;
+    color: var(--text);
+  }
+  .item .source {
+    font-size: 13px;
+    color: var(--text-secondary);
+    margin-bottom: 8px;
+  }
+  .item .source a { color: var(--primary); text-decoration: none; }
+  .item .source a:hover { text-decoration: underline; }
+  .item .body { font-size: 14px; line-height: 1.7; color: #3c4043; }
+  .item .impact {
+    background: #f0f7ff;
+    padding: 10px 14px;
+    border-radius: 8px;
+    margin-top: 10px;
+    font-size: 13px;
+    color: #1a56db;
+  }
+
+  /* 投融资特殊样式 */
+  .funding-tag {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 4px;
+    font-size: 12px;
+    font-weight: 600;
+    margin-right: 6px;
+  }
+  .tag-funding { background: #fce4ec; color: #c62828; }
+  .tag-earnings { background: #e3f2fd; color: #1565c0; }
+  .tag-ipo { background: #f3e5f5; color: #7b1fa2; }
+  .tag-ma { background: #e8f5e9; color: #2e7d32; }
+
+  /* Footer */
+  .footer {
+    text-align: center;
+    padding: 20px;
+    font-size: 12px;
+    color: var(--text-secondary);
+  }
+
+  /* Responsive */
+  @media (max-width: 640px) {
+    body { padding: 12px; }
+    .header { padding: 24px; }
+    .header h1 { font-size: 22px; }
+    .section, .summary-box { padding: 20px; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <div class="header">
+    <h1>📊 Data+AI 全球日报</h1>
+    <div class="date">2026-12-16 · 严格只包含过去24小时信息</div>
+  </div>
+
+  <!-- 根据实际日报内容填充以下模板 -->
+
+  <div class="summary-box">
+    <h2>🔥 今日最重要的3个变化</h2>
+    <ol>
+      <li>智能体接入的身份凭据开始交回企业身份系统</li>
+      <li>函数与模型的消耗被写进平台账本，成本可归人</li>
+      <li>运维可观测性开始跨过托管数据库的边界</li>
+    </ol>
+    <div class="verdict">
+      <strong>总判断：</strong>治理的重心下沉到接入层：身份、用量与权限都要求先有可审计的落点，再谈能力开放。可观测与数据产品同步把托管环境纳入同一套证据链，买方接下来要比的是审计链路是否完整，而不是功能清单长短。资本与基准类消息仍缺一手口径，暂不宜作为选型依据。
+    </div>
+  </div>
+
+  <!-- Section A: Top Signals -->
+  <div class="section">
+    <div class="section-header">
+      <span class="badge badge-a">A</span>
+      <h2>Top Signals</h2>
+    </div>
+    <div class="item">
+    <h3>Oracle 自治数据库 MCP Server 接上企业身份，工具权限仍由模式授权划定</h3>
+    
+    <div class="body"><b>来源：</b> <a href="https://blogs.oracle.com/machinelearning/selectai/bring-enterprise-identity-to-the-autonomous-ai-database-mcp-server">Oracle 官方博客（12 月 15 日）</a><br><b>摘要：</b> 12 月 15 日官方博客说明自治数据库的 MCP Server 外部身份登录：可配置 OCI IAM、Microsoft Entra ID、Google Cloud Platform、AWS Cognito 与 Okta，一个数据库一次只配一家。登录用 OAuth 的动态或静态客户端注册，令牌鉴权不支持外部身份；身份由管理员映射到全局数据库用户，会话沿用该用户的模式与权限，MCP 客户端这条路径不必持有数据库密码，原有数据库凭据登录仍然保留。官方同时给出回调地址注册要求，并说明此场景无需启用 ORDS。<br><b>为什么对数据平台重要：</b> 凭据的落点从 AI 客户端收回企业身份体系，登录者是谁与能碰到哪些数据被拆成两个可分别评审的维度：前者交给单点登录与账号生命周期，后者仍是数据库授权。MCP 访问上下文暴露 EXTERNAL_USER_IDENTITY，可直接写进审计轨迹与 VPD 行级策略，提示注入或工具参数失误也不会越过模式授权面。边界要写清：官方注明身份侧角色变更可能仍需同步改数据库授权，映射粒度由管理员决定，粒度过粗会放大共享权限；该能力在 12 月 10 日的发布说明中已列为新上线，本次博客是对接入细节的原始说明。</div>
+</div>
+<div class="item">
+    <h3>Databricks 把 AI Functions 调用逐条写进系统表，用量与故障并到一处账本</h3>
+    
+    <div class="body"><b>来源：</b> <a href="https://docs.databricks.com/aws/en/release-notes/unity-gateway/">Databricks Unity Gateway 发布说明（12 月 15 日）</a><br><b>摘要：</b> 12 月 15 日 Unity Gateway 发布说明：system.ai_gateway.usage 系统表开始记录 AI Functions 的用量，包括每次函数由谁运行、请求时延与失败情况；对 ai_parse_document 还记录成功与失败的页数。同页另一条同日更新为 DeepSeek V4.1 Flash 1214 在 us-west-2 区域接入网关，属模型新增。发布说明页首注明发布分阶段推出，账户可能比初始发布日期晚一周或更久才更新。<br><b>为什么对数据平台重要：</b> 此前按模型计的调用、时延与花费已有归集口径，SQL 里直接调用的内置函数现在也进同一张表，成本归因能落到人和函数，而不只是落到服务；文档解析按页记录成败，给失败重试与批处理成本核算提供了可查的输入。实际落地要核对系统表的区域覆盖、保留期与权限模型，以及分阶段推送期间账单视图与系统表是否对齐；官方未给采样率、计费单位与补数机制，不宜直接把这张表当作结算凭据。</div>
+</div>
+<div class="item">
+    <h3>SolarWinds DPA 2026.4 扩到 OCI 自治库与 MongoDB，软件即服务侧仍排期</h3>
+    
+    <div class="body"><b>来源：</b> <a href="https://www.solarwinds.com/blog/updates-bring-to-solarwinds-database-observability">SolarWinds 官方博客（12 月 15 日）</a><br><b>摘要：</b> 12 月 15 日官方博客发布自托管数据库可观测 2026.4 版：DPA 新增对 OCI 上 Oracle Autonomous AI Database 的监控，覆盖 Autonomous Lakehouse 与 ATP，可继续做查询画像、等待事件分析与历史趋势对比；MongoDB 7.0 与 8.0 的本地与 Atlas 部署进入技术预览；SAP HANA 扩到本地 2.0 SPS 05 与 EC2 自管实例，并加入集中管理、批量注册与计划爆炸保护。AI Query Assist 扩到 Azure SQL Database、Azure SQL Managed Instance 与 SAP HANA，另有嵌入式自然语言问询、通用 webhook 告警路由与 Docker 镜像；SQL Sentry 可显示持有锁的空闲会话，实时图表不再整图重绘。<br><b>为什么对数据平台重要：</b> 数据库迁到托管云后，云厂商接走例行运维，但应用与查询行为的长期证据仍要留在自家监控面，这版把自治库、文档库与更多内存库并进同一套等待时间与历史对比口径，迁移前后的归因不再换工具。工程上要留意三类边界：软件即服务侧同类工作负载支持排在 2027 年第一季度；Docker 镜像所依赖的 Platform Connect 容器仍在开发，依赖 AI Query Assist 与告警通知的部署要留在虚机；技术预览项与部分能力受数据库版本和部署形态限制，需按官方支持清单核对。</div>
+</div>
+  </div>
+
+  <!-- Section B: Product & Tech -->
+  <div class="section">
+    <div class="section-header">
+      <span class="badge badge-b">B</span>
+      <h2>Product & Tech</h2>
+    </div>
+    <div class="item">
+    <h3>Databricks Lakeflow Connect 让 SQL Server CDC 目标表可单独修复</h3>
+    
+    <div class="body"><b>来源：</b> <a href="https://docs.databricks.com/aws/en/release-notes/product/2026/december#repair-change-data-capture-cdc-target-tables-without-a-full-refresh-beta">Databricks 官方发布说明（12 月 15 日）</a><br><b>摘要：</b> 12 月 15 日发布说明：Lakeflow Connect 的 SQL Server 管道现在可对单张目标表执行 repair，无需全量刷新。修复动作会推进该表的 CDC 游标，并可合并一份源表的新快照，同时保留表中已有数据，官方指向修复操作文档说明用法。该能力标为 Beta。<br><b>对数据平台的影响：</b> 源端结构变更、快照错位或单表数据不一致时，恢复动作从重建整条管道降为表级操作，历史数据与下游依赖不必跟着回退，运维窗口与重摄取成本随之收窄。仍需核清的边界是游标推进与快照合并之间的冲突处理、修复期间上游写入是否排队、执行所需权限与失败重试语义，以及 Beta 阶段支持哪些源表类型；官方发布说明未给这些口径，也不保证分阶段推送账户已可用。</div>
+</div>
+<div class="item">
+    <h3>Databricks Lakewatch 支持纯文本日志正则解析</h3>
+    
+    <div class="body"><b>来源：</b> <a href="https://docs.databricks.com/aws/en/release-notes/lakewatch">Databricks Lakewatch 发布说明（12 月 15 日）</a><br><b>摘要：</b> 12 月 15 日 Lakewatch 发布说明：云存储数据源新增 Text 文件格式读取纯文本日志，自定义解析器可用带命名捕获组的正则表达式，从每一行提取字段与事件时间，官方指向解析器的字段抽取说明。同页 12 月 11 日条目另有探索式查询、内容库规则参数与 Slack 告警，均属本窗口之前。<br><b>对数据平台的影响：</b> 没有结构化输出的日志不再需要先经一道转换或额外采集器才能入湖，字段与事件时间可在摄取侧一次定义，检测规则与查询共用同一套表结构，工程链路随之变短。代价落到解析器本身：正则的回溯开销、多行异常与事件时间缺失时的处理、多来源日志的模式版本管理都要自己承担；官方说明未给吞吐上限、失败行隔离与回溯补数的口径，应在自有日志量级下压测后再替换现有链路。</div>
+</div>
+<div class="item">
+    <h3>BigQuery 预留与容量承诺支持原地升级版本，仍为预览</h3>
+    
+    <div class="body"><b>来源：</b> <a href="https://docs.cloud.google.com/bigquery/docs/reservations-tasks#upgrade_the_edition">BigQuery 预留升级官方指南</a><br><b>摘要：</b> 12 月 15 日 BigQuery 发布说明新增条目：commitments 与 reservations 的 edition 可原地升级，无需先删除再重建，功能处于 Preview；同日另一条是把 BigQuery Studio 左侧窗格恢复为 Classic Explorer，并把 Add data 按钮移回 Explorer，属界面回退。官方指南给出升级操作的具体步骤。<br><b>对数据平台的影响：</b> 计算档位与预留绑定着槽位、作业与预算口径，删建一次往往要连带改分配、权限与调度；原地升级把版本调整收敛成一次配置动作，档位试错的成本下降。要注意这仍是预览能力，官方未在发布说明给出升级期间是否重排作业、支持的版本对、回滚方式与配额变化，正式可用前宜在非生产账户按指南演练并核对分配视图。</div>
+</div>
+<div class="item">
+    <h3>MariaDB 企业版两个长期支持分支同日发稳定版，收紧系统账户与 CDC 口径</h3>
+    
+    <div class="body"><b>来源：</b> <a href="https://mariadb.com/docs/release-notes/enterprise-server/11.4/11.4.14-11">MariaDB 企业版发布说明（12 月 15 日）</a><br><b>摘要：</b> 12 月 15 日发布的 11.4.14-11 为稳定维护版，修复一批 CVE（评分最高 7.5），集成 ColumnStore 25.10.8、Galera 26.4.29，并注明这是 11.4 分支在 Debian 11 上的最后一版。新增 --system-users 启动选项，列出仅系统账户可创建、修改、重命名、删除或授权的账号；配套 --system-schemas 列出仅系统账户可写入或变更对象的模式，其他会话读仍允许。同日 10.6.28-25 也带上这两个选项，并回移四个 JSON 函数。<br><b>对数据平台的影响：</b> 账号与模式的保护从权限脚本前移到服务器启动参数，普通高权限会话也不能改写被列入的系统对象，托管环境与共享集群的越权面随之收窄；但选项要求重启且需配套配置，存量自动化脚本要先核对是否依赖这些写入。另一处修复与数据链路直接相关：binlog_row_image 为 FULL 时，UPDATE 与 DELETE 的行镜像曾漏掉虚拟列与生成列，导致 Debezium 等第三方 CDC 工具看到与 INSERT 不一致的模式，现在三类行镜像保持一致，使用生成列的表需重验下游解析。</div>
+</div>
+  </div>
+
+  <!-- Section C: Views & Research (People & Views + Analyst Insights 合并) -->
+  <div class="section">
+    <div class="section-header">
+      <span class="badge badge-c">C</span>
+      <h2>Views & Research</h2>
+    </div>
+    <div class="item">
+    <h3></h3>
+    
+    <div class="body">今日无合格信息。</div>
+</div>
+  </div>
+
+  <!-- Section D: Capital & Corporate -->
+  <div class="section">
+    <div class="section-header">
+      <span class="badge badge-d">D</span>
+      <h2>Capital & Corporate</h2>
+    </div>
+    <!-- 使用 funding-tag 类标注类型 -->
+    <!-- <span class="funding-tag tag-funding">投融资</span> -->
+    <!-- <span class="funding-tag tag-earnings">财报发布</span> -->
+    <!-- <span class="funding-tag tag-ipo">IPO</span> -->
+    <!-- <span class="funding-tag tag-ma">收购兼并</span> -->
+    <div class="item">
+    <h3></h3>
+    
+    <div class="body">今日无合格信息。</div>
+</div>
+  </div>
+
+  <!-- Section E: Watchlist -->
+  <div class="section">
+    <div class="section-header">
+      <span class="badge badge-e">E</span>
+      <h2>Watchlist</h2>
+    </div>
+    <div class="item">
+    <h3>【降级】Denodo Platform 9.6 把业务定义与技能交给智能体，官方稿早于窗口</h3>
+    
+    <div class="body"><b>来源：</b> <a href="https://www.denodo.com/en/press-release/2026-12-14/denodo-platform-96-expands-business-understanding-enterprise-ai">Denodo 官方新闻稿（12 月 14 日）</a><br><b>为什么值得继续看：</b> 12 月 14 日官方稿发布 9.6 版，中文通稿的发布地日期为 12 月 15 日，超窗按降级收录。新版把增强的指标视图、扩展的知识图谱、可扩展元数据与 Data Marketplace 的智能体技能经 MCP 连成一体，技能由团队集中注册、记录与治理，兼容的外部智能体可取用；自定义属性如归属与质量评级进入会话式发现与检索。另有 Assisted Modeling、公开保存查询与对话历史、按组件与用户活动的词元用量报告及 OpenTelemetry 输出，以及由本地发起出站连接、无需开放入站防火墙端口的 Hybrid Cloud Gateway。<br><b>需要等待什么信号确认：</b> 要等官方给出可用版本、区域与定价，知识图谱与技能的权限边界、版本管理和审计字段说明，以及兼容的外部智能体清单与 OpenTelemetry 输出字段；也要看指标视图跨业务活动的计算口径能否在自有语义层复现。厂商委托与官方新闻稿里的能力清单不等于生产可用状态，本条不进入正式板块。</div>
+</div>
+<div class="item">
+    <h3>【降级】OceanBase 首轮融资阵容与经营指标由鼎晖投资披露</h3>
+    
+    <div class="body"><b>来源：</b> <a href="https://m.10jqka.com.cn/20261215/c682881807.shtml">同花顺财经转述鼎晖投资发布（12 月 15 日）</a><br><b>为什么值得继续看：</b> 12 月 15 日投资方发布消息并获多家媒体转述：分布式数据库与 AI 数据平台公司 OceanBase 披露首轮融资进展，规模预计超过 40 亿元人民币，鼎晖 PE、君联资本、深创投共同领投，恒生电子、北京信息产业发展投资基金、北京市人工智能产业投资基金参投，蚂蚁集团作为原股东继续参投。同期披露的经营指标包括服务全球超 4000 家企业客户、近五年营收复合增长率超 60%、2026 年 AI 业务营收首次突破 1 亿元、海外营收占比突破 15%；公司 11 月推出湖库一体 AI 数据平台。<br><b>需要等待什么信号确认：</b> 融资事件本身在 12 月初已公开，公开融资数据库把该轮记为 12 月 1 日、40 亿元人民币，本轮属领投阵容与经营数据的补充披露而非新交易；金额为「预计」，未给估值、交割状态与资金投向明细，也未取得可访问的一手公告链接，故按降级收录。要等一手公告或监管与工商文件、最终金额与估值、AI 业务营收的计算口径，以及新资金对湖库一体产品线的分项投入。</div>
+</div>
+<div class="item">
+    <h3>【跟踪】QwenPaw-Data 2.0 给出多项基准快照，生产表现仍待复现</h3>
+    
+    <div class="body"><b>来源：</b> <a href="https://news.qq.com/rain/a/20261215A0ANCM00">腾讯新闻转载技术稿（12 月 15 日）</a><br><b>为什么值得继续看：</b> 12 月 15 日的长篇技术稿介绍开源企业级数据分析智能体 QwenPaw-Data 2.0，用语义底座、方法库、执行基座、自我核验与受控自改进把需求澄清、数据理解、任务规划、执行与结果校验串成闭环，并称已支撑 MaxCompute Max Agent 与 Hologres Agent。稿件列出一组公开评测的提交快照：DataAgentBench 通用赛道 90.33% 居首；BIRD-INTERACT 主动交互榜 Lite 第一、Full 国产基座第一；MIT KramaBench 68.32 分、启用经验复用后 76.82 分；DAComp 的 DA 子集 62.38%。<br><b>需要等待什么信号确认：</b> 不同榜单、基座与资源预算下的成绩不能横向归因，稿件自己也说明经验复用结果不意味着系统在所有业务分析中超过人类；开源仓库、论文首发日期与许可证未在窗口内核实闭环，故按跟踪收录。要等官方仓库与许可、第三方在自有负载上的复现、两款数据产品内该能力的可用状态与计费，以及经验复用在生产环境的权限治理、运行成本与响应时延数据。</div>
+</div>
+  </div>
+
+  <div class="footer">
+    <p>Powered by Data+AI Daily Brief</p>
+    <p>信息截至北京时间 2026-12-16 08:00</p>
+  </div>
+
+</div>
+</body>
+</html>
