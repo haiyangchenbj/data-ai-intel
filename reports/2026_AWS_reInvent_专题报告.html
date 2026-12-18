@@ -1,0 +1,904 @@
+<!DOCTYPE html>
+<!--
+  厂商大会深度专题报告 · 淡色 HTML（对外主体）
+  复用模板的 CSS、固定导航、阅读组件与 scroll reveal 脚本；8 段骨架编号 01–08。
+  厂商与客户披露的性能、规模及效率数字均标注 vendor/customer-reported，未经独立验证。
+
+  五、报告定位（定位锁，先于结构）
+    文类为 analyst research note 口径的内参综述；主读者为企业侧数据与 AI 平台负责人、
+    采购与合规决策者；一次通读形成「交付了什么、缺了什么、我该问什么」的判断。
+    中立行业观察，刻意排除定价商务、厂商横评、估值、法律尽调与科普化。
+    主文档只承载面向读者的内容、判断、证据与实质限制。
+-->
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>AWS re:Invent 2026 · 深度专题报告</title>
+<style>
+  :root {
+    --bg: #f5f7fb;
+    --bg-2: #eef1f7;
+    --card: #ffffff;
+    --card-2: #f4f7fe;
+    --stroke: #dce1eb;
+    --stroke-2: #c5ccda;
+    --text: #151a2e;
+    --text-2: #323a50;
+    --muted: #5e667a;
+    --faint: #8a92a8;
+    --accent: #1a5cdb;
+    --accent-2: #5080ff;
+    --warm: #c45f0a;
+    --green: #047857;
+    --violet: #6b3fa0;
+    --cyan: #0891b2;
+    --pink: #b91c6b;
+    --grad: linear-gradient(135deg, #1a5cdb, #6b3fa0);
+    --grad-soft: linear-gradient(135deg, rgba(26,92,219,.06), rgba(107,63,160,.06));
+    --radius: 14px;
+    --radius-sm: 10px;
+    --maxw: 1100px;
+    --nav-h: 60px;
+  }
+
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth;scroll-padding-top:80px}
+  body{
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", sans-serif;
+    line-height: 1.7;
+    font-size: 15px;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  a{color:var(--accent);text-decoration:none}
+
+  /* Nav */
+  .nav{
+    position: fixed; top:0; left:0; right:0; height:var(--nav-h);
+    background: rgba(255,255,255,.85); backdrop-filter: blur(14px);
+    border-bottom: 1px solid var(--stroke);
+    display: flex; align-items: center; gap: 12px; padding: 0 20px; z-index: 100;
+  }
+  .nav .brand{font-weight:700;font-size:14px;color:var(--text);white-space:nowrap}
+  .nav .brand small{color:var(--muted);font-weight:400;font-size:12px}
+  .nav-links{display:flex;gap:2px;margin-left:auto;overflow-x:auto;scrollbar-width:none}
+  .nav-links::-webkit-scrollbar{display:none}
+  .nav-links a{
+    font-size:12px;color:var(--muted);padding:6px 10px;border-radius:8px;
+    white-space:nowrap;transition:.2s;flex-shrink:0;
+  }
+  .nav-links a:hover{color:var(--text);background:var(--card-2)}
+  .nav-links a.active{color:var(--accent);background:rgba(37,99,235,.08);font-weight:600}
+
+  /* Container */
+  .container{max-width:var(--maxw);margin:0 auto;padding:0 20px}
+
+  /* Hero - compact */
+  .hero{
+    padding: calc(var(--nav-h) + 28px) 0 24px;
+    text-align: center;
+    background: linear-gradient(180deg, #fff 0%, var(--bg) 100%);
+    border-bottom: 1px solid var(--stroke);
+  }
+  .hero h1{
+    font-size: clamp(24px,3.4vw,38px);font-weight:800;
+    letter-spacing:-.02em;line-height:1.18;
+    background: var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;
+  }
+  .hero .sub{
+    margin-top: 10px; color: var(--muted); font-size: .98rem;
+  }
+  .hero .meta{
+    margin-top: 6px; color: var(--faint); font-size: .82rem;
+  }
+
+  /* Section */
+  section{padding:52px 0 30px;scroll-margin-top:76px}
+  section+section{border-top:1px solid var(--stroke);margin-top:0}
+  .sec-head{margin-bottom:22px}
+  .sec-no{font-size:12px;font-weight:600;color:var(--accent);letter-spacing:.15em;margin-bottom:4px}
+  .sec-title{font-size:clamp(20px,2.8vw,30px);font-weight:700;line-height:1.25}
+  .sec-desc{color:var(--muted);font-size:14.5px;margin-top:6px;max-width:720px}
+
+  /* ===== 阅读组件：判断句 / 要点行 / 限定条 / 引述块 ===== */
+
+  /* 条目卡片：观察、产品、买方共用骨架 */
+  .card{
+    background:var(--card);border:1px solid var(--stroke);border-radius:var(--radius);
+    padding:20px 24px;margin-bottom:12px;
+  }
+  .card-num{
+    font-size:11px;font-weight:700;color:var(--accent);letter-spacing:.14em;margin-bottom:6px;
+  }
+  /* 判断句标题：可独立读懂，不加句号 */
+  .card-h{
+    font-size:17px;font-weight:700;line-height:1.5;color:var(--text);
+    padding-left:13px;position:relative;margin-bottom:10px;
+  }
+  .card-h::before{
+    content:"";position:absolute;left:0;top:.24em;width:3px;height:1.02em;
+    background:var(--accent);border-radius:2px;
+  }
+  /* 导语：背景与事实，字重稍轻 */
+  .lead{font-size:14.5px;color:var(--text-2);line-height:1.85;margin-bottom:12px}
+  /* 要点行 */
+  .pts{list-style:none;display:flex;flex-direction:column;gap:9px}
+  .pts li{
+    position:relative;padding-left:17px;font-size:14px;color:var(--text-2);line-height:1.8;
+  }
+  .pts li::before{
+    content:"";position:absolute;left:0;top:.66em;width:5px;height:5px;
+    border-radius:1px;background:var(--stroke-2);
+  }
+  .pts li.key::before{background:var(--accent)}
+  .pts li b,.pts li strong{color:var(--text);font-weight:600}
+  /* 数字强调 */
+  .num{font-variant-numeric:tabular-nums;font-weight:700;color:var(--accent)}
+  /* 限定条：边界、风险、caveat */
+  .lim{
+    margin-top:12px;background:var(--card-2);border:1px solid var(--stroke);
+    border-left:3px solid var(--warm);border-radius:var(--radius-sm);
+    padding:11px 15px;font-size:13px;color:var(--text-2);line-height:1.72;
+  }
+  .lim .lim-t{font-size:10.5px;font-weight:700;color:var(--warm);letter-spacing:.08em;display:block;margin-bottom:3px}
+  /* 引述块：承担判断的单句 */
+  .pull{
+    margin-top:12px;background:var(--grad-soft);border:1px solid var(--stroke);
+    border-left:3px solid var(--accent);border-radius:var(--radius-sm);
+    padding:12px 16px;font-size:14px;color:var(--text);line-height:1.78;font-weight:500;
+  }
+  .pull strong{color:var(--accent)}
+  .pull.pull-lead{margin-top:0;font-size:15px}
+  /* 独立判断行：不依附卡片的判断句 */
+  .judg{
+    font-size:15px;font-weight:700;color:var(--text);line-height:1.55;
+    padding-left:13px;position:relative;margin:22px 0 6px;
+  }
+  .judg::before{
+    content:"";position:absolute;left:0;top:.22em;width:3px;height:1.05em;
+    background:var(--accent);border-radius:2px;
+  }
+  /* 小字注释 */
+  .note{font-size:12.5px;color:var(--faint);line-height:1.68;margin-top:10px}
+  .note strong{color:var(--muted);font-weight:600}
+
+  /* 状态徽标 */
+  .badges{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}
+  .badge{
+    font-size:10.5px;font-weight:700;letter-spacing:.04em;
+    padding:2px 8px;border-radius:20px;border:1px solid var(--stroke);
+    color:var(--muted);background:var(--card-2);white-space:nowrap;
+  }
+  .badge.b-ga{color:var(--green);border-color:rgba(4,120,87,.28);background:rgba(4,120,87,.07)}
+  .badge.b-prev{color:var(--warm);border-color:rgba(196,95,10,.28);background:rgba(196,95,10,.07)}
+  .badge.b-arch{color:var(--violet);border-color:rgba(107,63,160,.28);background:rgba(107,63,160,.07)}
+
+  /* 流程条 */
+  .flow{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:10px}
+  .flow-step{
+    font-size:12.5px;color:var(--text-2);background:var(--card-2);
+    border:1px solid var(--stroke);border-radius:6px;padding:6px 10px;line-height:1.5;
+  }
+  .flow-arrow{color:var(--stroke-2);font-size:12px}
+
+  /* 优势 / 风险 双列 */
+  .swot{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
+  .swot-col{background:var(--card);border:1px solid var(--stroke);border-radius:var(--radius-sm);padding:14px 18px}
+  .swot-col.pro{border-left:3px solid var(--green)}
+  .swot-col.con{border-left:3px solid var(--warm)}
+  .swot-h{font-size:11px;font-weight:700;letter-spacing:.08em;margin-bottom:8px}
+  .swot-col.pro .swot-h{color:var(--green)}
+  .swot-col.con .swot-h{color:var(--warm)}
+  .swot ul{list-style:none;display:flex;flex-direction:column;gap:7px}
+  .swot li{position:relative;padding-left:15px;font-size:13px;color:var(--text-2);line-height:1.65}
+  .swot li::before{content:"";position:absolute;left:0;top:.62em;width:4px;height:4px;border-radius:1px;background:var(--stroke-2)}
+
+  /* Verdict card */
+  .verdict{
+    background: var(--grad-soft);
+    border: 1px solid var(--stroke);
+    border-left: 3px solid var(--accent);
+    border-radius: var(--radius);
+    padding: 22px 26px;
+    margin-bottom: 16px;
+  }
+  .verdict p{font-size:15px;line-height:1.85;margin-bottom:10px}
+  .verdict p:last-child{margin-bottom:0}
+  .verdict strong{color:var(--accent)}
+
+  /* Fact strip */
+  .fact-strip{
+    display:flex;flex-wrap:wrap;gap:1px;margin-top:14px;
+    background:var(--stroke);border:1px solid var(--stroke);border-radius:var(--radius-sm);overflow:hidden;
+  }
+  .fact{
+    flex:1;min-width:150px;background:var(--card);padding:12px 16px;
+    display:flex;flex-direction:column;gap:3px;
+  }
+  .fact .fk{font-size:11px;color:var(--muted);font-weight:600;letter-spacing:.03em}
+  .fact .fv{font-size:13px;color:var(--text);font-weight:600}
+
+  /* Takeaways */
+  .takeaway-grid{
+    display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;
+    margin-top:14px;
+  }
+  .takeaway{
+    background:var(--card);border:1px solid var(--stroke);border-radius:var(--radius-sm);
+    padding:14px 16px;
+  }
+  .takeaway .tn{font-size:11px;font-weight:700;color:var(--accent);margin-bottom:4px}
+  .takeaway p{font-size:13.5px;color:var(--text-2)}
+
+  /* Info box */
+  .info-box{
+    background:var(--card);border:1px solid var(--stroke);border-radius:var(--radius);
+    padding:20px 24px;margin-bottom:16px;
+  }
+  .info-box .label{font-size:11px;font-weight:600;color:var(--muted);letter-spacing:.08em;margin-bottom:8px}
+
+  details summary{font-size:13.5px;font-weight:600;color:var(--accent);cursor:pointer;padding:8px 0}
+  details summary:focus{outline:none}
+
+  /* Customer row */
+  .customer-grid{
+    display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px;
+    margin-top:14px;
+  }
+  .customer{
+    background:var(--card);border:1px solid var(--stroke);border-radius:var(--radius-sm);
+    padding:16px 18px;transition:border-color .2s,box-shadow .2s;
+  }
+  .customer:hover{border-color:var(--accent-2);box-shadow:0 2px 12px rgba(26,92,219,.08)}
+  .customer .cname{font-weight:700;font-size:14px;margin-bottom:4px}
+  .customer .cindustry{font-size:11px;color:var(--muted);margin-bottom:8px}
+  .customer .ctext{font-size:13px;color:var(--text-2);line-height:1.65}
+  .customer .cdata{font-size:13px;color:var(--green);margin-top:9px;font-weight:600;line-height:1.6}
+
+  /* Competition */
+  .comp-row{
+    background:var(--card);border:1px solid var(--stroke);border-radius:var(--radius);
+    padding:18px 22px;margin-bottom:12px;
+  }
+  .comp-row .cr-title{font-weight:700;font-size:15px;margin-bottom:8px}
+  .comp-row .cr-text{font-size:13.5px;color:var(--text-2);line-height:1.78}
+
+  /* Comparison table */
+  .cmp-wrap{overflow-x:auto;margin-top:12px}
+  .cmp-table{width:100%;border-collapse:collapse;font-size:13px;min-width:600px}
+  .cmp-table th{
+    background:var(--card-2);padding:10px 12px;text-align:left;border-bottom:2px solid var(--stroke);
+    font-weight:600;white-space:nowrap;color:var(--text-2);
+  }
+  .cmp-table td{padding:10px 12px;border-bottom:1px solid var(--stroke);color:var(--text-2);vertical-align:top}
+
+  /* Layer stack */
+  .layer-stack{display:flex;flex-direction:column;gap:5px;margin-top:12px}
+  .layer{
+    background:var(--card);border:1px solid var(--stroke);border-left:3px solid var(--stroke-2);
+    border-radius:6px;padding:10px 14px;
+  }
+  .layer.active{border-left-color:var(--accent);background:var(--card-2)}
+  .layer .lname{font-weight:600;font-size:13.5px;margin-bottom:2px}
+  .layer .lplayers{font-size:12px;color:var(--muted)}
+  .layer .lbet{font-size:12px;color:var(--accent-2);margin-top:2px}
+
+  /* Question */
+  .q-item{
+    background:var(--card);border:1px solid var(--stroke);border-radius:var(--radius-sm);
+    padding:16px 18px;margin-bottom:10px;
+  }
+  .q-item .qnum{font-size:11px;font-weight:700;color:var(--warm);margin-bottom:5px}
+  .q-item .qh{font-size:14px;font-weight:700;color:var(--text);margin-bottom:6px}
+  .q-item p{font-size:13.5px;color:var(--text-2);line-height:1.72}
+
+  /* Buyer cards */
+  .buyer-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:12px;margin-top:14px}
+  .buyer{
+    background:var(--card);border:1px solid var(--stroke);border-left:3px solid var(--accent);
+    border-radius:var(--radius-sm);padding:16px 18px;
+  }
+  .buyer .brole{font-size:11px;font-weight:700;color:var(--accent);letter-spacing:.06em;margin-bottom:9px}
+  .buyer .bjudg{
+    font-size:13.5px;color:var(--text);line-height:1.72;font-weight:500;
+    padding-bottom:9px;margin-bottom:9px;border-bottom:1px dashed var(--stroke);
+  }
+
+  /* Summary section */
+  .summary-hero{
+    background: var(--grad-soft);
+    border: 1px solid var(--stroke);
+    border-radius: var(--radius);
+    padding: 26px;
+    margin-top: 12px;
+  }
+  .summary-hero .big{
+    font-size: 15px;
+    line-height: 1.85;
+    color: var(--text-2);
+    margin-bottom: 14px;
+  }
+  .summary-hero .big strong{color: var(--accent)}
+  .judgment{
+    margin-top:14px;
+    display: grid; gap: 12px;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  }
+  .judgment .j-item{
+    background: var(--card);
+    border: 1px solid var(--stroke);
+    border-radius: var(--radius-sm);
+    padding: 14px 16px;
+  }
+  .judgment .j-item .j-period{
+    font-size: 11px; font-weight: 700; color: var(--accent);
+    letter-spacing: .04em; margin-bottom: 8px;
+  }
+  .judgment .j-item p{font-size: 12.5px; color: var(--text-2); line-height: 1.65; margin-bottom:7px}
+  .judgment .j-item .pts{gap:7px}
+  .judgment .j-item .pts li{font-size:12.5px;line-height:1.65}
+  .spa{
+    margin-top:16px;background:var(--card);border:1px solid var(--accent);
+    border-radius:var(--radius-sm);padding:16px 18px;
+  }
+  .spa .spa-label{font-size:11px;font-weight:700;color:var(--accent);letter-spacing:.08em;margin-bottom:6px}
+  .spa p{font-size:13.5px;color:var(--text-2);line-height:1.72}
+
+  /* Footer */
+  footer{
+    text-align:center;padding:32px 20px;
+    color:var(--faint);font-size:.82rem;
+    border-top:1px solid var(--stroke);margin-top:48px;
+  }
+
+  /* Responsive */
+  @media(max-width:768px){
+    .nav-links a{padding:4px 6px;font-size:10.5px}
+    .nav .brand{font-size:12px}
+    .nav .brand small{display:none}
+    .takeaway-grid{grid-template-columns:1fr 1fr}
+    .cmp-table{font-size:12px;min-width:480px}
+    .judgment{grid-template-columns:1fr}
+    .swot{grid-template-columns:1fr}
+    .card{padding:16px 17px}
+    .card-h{font-size:15.5px}
+    .lead,.pts li{font-size:13.5px}
+  }
+
+  /* Scroll reveal */
+  .reveal{opacity:0;transform:translateY(10px);transition:opacity .4s ease,transform .4s ease}
+  .reveal.in{opacity:1;transform:translateY(0)}
+</style>
+</head>
+<body>
+
+<div class="nav">
+  <div class="brand">AWS re:Invent 2026 <small>· 深度专题报告</small></div>
+  <nav class="nav-links">
+    <a href="#judgment">判断</a>
+    <a href="#observations">观察</a>
+    <a href="#products">产品</a>
+    <a href="#cases">案例</a>
+    <a href="#competition">竞争</a>
+    <a href="#buyers">买方</a>
+    <a href="#industry">行业</a>
+    <a href="#summary">总结</a>
+  </nav>
+</div>
+
+<div class="hero">
+  <div class="container">
+    <h1>AWS re:Invent 2026<br/>上下文成为基础层，Agent 有了数据底座</h1>
+    <div class="sub">数百项发布 · 数据基础设施重构 · 企业 Agent 的生产门槛</div>
+    <div class="meta">2026年12月 · Data+AI Daily Brief</div>
+  </div>
+</div>
+
+<div class="container">
+
+  <!-- 01 核心判断 -->
+  <section id="judgment">
+    <div class="sec-head">
+      <div class="sec-no">01</div>
+      <h2 class="sec-title">核心判断</h2>
+    </div>
+
+    <div class="verdict reveal">
+      <p>AWS re:Invent 2026 将<strong>上下文</strong>列为与计算、存储、数据库并列的基础层。数据主题演讲切中了一个普遍痛点：演示环境里跑通的 Agent，一旦接入企业真实数据、权限体系与业务规则，往往难以稳定运行。顺着这一判断，AWS 将数据库、分析引擎、业务语义与执行边界放进同一条主线同步重构。</p>
+      <p>整场发布建立在一个清晰判断之上：<strong>模型能力正在商品化，Agent 真正卡在进生产这一步</strong>。演讲援引了一项覆盖两千余名 CIO 与企业高管的第三方调研，企业 AI 用例数量成倍增加，生产成功率却停在原地。AWS 借此把战场拉回自己根基最深的位置，即企业数据的存放地，以及围绕数据运转多年的权限体系。</p>
+    </div>
+
+    <div class="takeaway-grid">
+      <div class="takeaway reveal"><div class="tn">01</div><p>数据系统的服务对象从人转向 Agent，<strong>机器并发形态重塑底层架构</strong></p></div>
+      <div class="takeaway reveal"><div class="tn">02</div><p>业务语义从应用代码迁入平台托管，成为<strong>独立基础组件</strong></p></div>
+      <div class="takeaway reveal"><div class="tn">03</div><p>开放表格式与开源引擎同步引入，<strong>以低迁入摩擦换取查询入口</strong></p></div>
+      <div class="takeaway reveal"><div class="tn">04</div><p>身份、边界与审计直接嵌入执行路径，<strong>治理成为上线前置条件</strong></p></div>
+    </div>
+
+    <div class="fact-strip reveal">
+      <div class="fact"><span class="fk">大会</span><span class="fv">12/1–5 · 拉斯维加斯 · 官方称 6 万+ 参会</span></div>
+      <div class="fact"><span class="fk">发布规模</span><span class="fv">News Briefing 分组收录数百项</span></div>
+      <div class="fact"><span class="fk">数据层主线</span><span class="fv">Aurora 四项 · Athena on DuckDB · AWS Context</span></div>
+      <div class="fact"><span class="fk">交付进度</span><span class="fv">Context GA · 其余多为 Preview · 部分排至 2027</span></div>
+      <div class="fact"><span class="fk">客户口径</span><span class="fv">NTT DOCOMO 80% · Cox 40% · UCSD 630 工时</span></div>
+    </div>
+
+    <p class="note"><strong>数据来源说明：</strong>参会规模、产品性能与采用率数字均来自 AWS 官方发布与客户现场自述（vendor/customer-reported），未经独立基准测试验证；覆盖两千余名 CIO 与高管的调查为第三方口径，原始问卷与抽样条件未随演讲公开。各来源效率数字统计口径不一，不能直接横比。</p>
+  </section>
+
+  <!-- 02 具体观察 -->
+  <section id="observations">
+    <div class="sec-head">
+      <div class="sec-no">02</div>
+      <h2 class="sec-title">具体观察</h2>
+      <div class="sec-desc">从本届数据主线提炼的五个判断</div>
+    </div>
+
+    <article class="card reveal">
+      <div class="card-num">观察 01</div>
+      <h3 class="card-h">瓶颈落在数据底座，换更强模型解决不了落地失败</h3>
+      <p class="lead">企业 AI 的演示与生产落差几乎处处可见：演示环境数据干净、权限敞开、口径唯一，Agent 表现亮眼；进了生产环境，面对散落在交易库、文档与业务系统里的数据，以及互相冲突的业务规则，输出立刻开始漂移。</p>
+      <ul class="pts">
+        <li>既有数据系统都是按人类的提问节奏设计的，而 Agent 会以机器速度发起海量探索查询，频繁改动 schema，并同时拉起大量隔离实验。</li>
+        <li>这套归因对 AWS 最有利，同时也把自己放上了检验台：如果数据底座补齐后企业采用率依然没起色，问题就会重新指向模型能力与组织流程。</li>
+        <li>对企业买方来说，这一判断至少排除了一个惯性误区：落地受阻时，优先要查的不再是「要不要换一个更强的模型」。</li>
+      </ul>
+      <div class="pull">把落地失败全归咎于模型能力，恰恰漏掉了演示与生产之间最顽固的那道坎。</div>
+    </article>
+
+    <article class="card reveal">
+      <div class="card-num">观察 02</div>
+      <h3 class="card-h">服务对象从人转向 Agent，并发形态倒逼架构重写</h3>
+      <p class="lead">人类用数据是「提问—等待—看结果—再提问」的串行节奏；Agent 为了得出一个结论，会连续发出大量细碎查询，并在秒级内创建、验证、销毁数据库对象。负载模型变了，数据库、分析引擎、权限模型与计费方式必须跟着改写。</p>
+      <ul class="pts">
+        <li>数据库侧必须提供低成本、用完即弃且继承既有安全策略的隔离副本；分析侧则要压低单次查询的固定开销，让高频微查询在账面上算得过来。</li>
+        <li>共享预发布环境、人工集中审批的 schema 变更、按重型查询调优的引擎，过去都是围绕人类节奏攒出来的工程折中，到了 Agent 场景全变成排队瓶颈。</li>
+        <li>这一规律本身不取决于某款产品成败，只要机器并发成为常态，底层架构就躲不开这次改造。</li>
+      </ul>
+    </article>
+
+    <article class="card reveal">
+      <div class="card-num">观察 03</div>
+      <h3 class="card-h">上下文升格为独立托管层，业务语义从应用代码迁入平台</h3>
+      <p class="lead">业务语义过去散落在应用代码、BI 指标定义、内部文档和团队默契里，Agent 光靠通用知识猜不出「活跃客户」在某家公司到底怎么算。本届 AWS 直接把业务术语、规则、策略与数据的关联关系做成平台原生对象，支持创建、存储与查询，并自动继承原有权限。</p>
+      <ul class="pts">
+        <li>语义存在哪一层，议价权就落在哪一层。一旦口径定义沉淀为平台对象，Agent 应用对云平台的依赖就会从底层存储延伸到业务判断依据。</li>
+        <li>系统能标出规则冲突，但最终仍需业务负责人拍板。平台解决的是发现与表达，组织内部的口径对齐依然绕不开。</li>
+        <li>上下文工程正从零散的 prompt 技巧，演进为带权限、有生命周期的托管资产，这一范式本身可以脱离单一厂商迁移。</li>
+      </ul>
+      <div class="pull">谁托管了语义资产，谁就握住了平台与应用之间新的议价筹码。</div>
+    </article>
+
+    <article class="card reveal">
+      <div class="card-num">观察 04</div>
+      <h3 class="card-h">引入开放格式与开源引擎，用低迁入成本争夺查询入口</h3>
+      <p class="lead">Aurora 数据持续复制到 Apache Iceberg 开放表、DuckDB 进入托管分析服务、目录服务新增对同业治理目录的发现支持，三条线都在让数据与语义更容易被外部引擎和工具直接消费。</p>
+      <ul class="pts">
+        <li>降低迁入摩擦与抢占默认查询入口是一体两面：开放接口把数据选择权留给客户，同时把日常访问流量收进自家托管服务。</li>
+        <li>把同业治理目录纳入发现层，释放的信号很清楚：元数据与语义层的竞争已经跳出单一云内，变成跨平台的争夺。</li>
+        <li>这份开放承诺有多实，还要看后续交付。引擎完整开源与更多服务内置都排在后续年份，眼下仍停留在路线图阶段。</li>
+      </ul>
+    </article>
+
+    <article class="card reveal">
+      <div class="card-num">观察 05</div>
+      <h3 class="card-h">治理从外围合规审查，直接嵌入 Agent 执行路径</h3>
+      <p class="lead">面向 Agent 的独立身份、模型之外的自动推理校验，以及将策略解读与存储执行解耦的数据授权机制，共同把「这个 Agent 能干什么」变成运行时可实时裁决的问题。治理边界也随之从数据访问外扩到操作行为。</p>
+      <ul class="pts">
+        <li>治理嵌进执行路径后，任何绕开管控层的调用都会留下可追踪的缺口。对企业来说，管控覆盖面远比单点功能清单重要。</li>
+        <li>现场客户不约而同走了同一条路：先搭好身份、连接与防护这套公共底座，再放开全公司推广。</li>
+        <li>这套机制深度绑定云厂商原有的身份与审计体系，能力越顺手，跨云与多云边界上的局限也越明显。</li>
+      </ul>
+      <div class="pull">治理不再是拖慢进度的审批关卡，而是 Agent 放量上生产的前提。</div>
+    </article>
+  </section>
+
+  <!-- 03 产品全景 -->
+  <!-- 成熟度状态词表：GA / Public Preview / Private Preview / 路线图 / 未定。
+       状态只标兑现程度，不写核验步骤；核心判断不得把路线图写成已交付。 -->
+  <section id="products">
+    <div class="sec-head">
+      <div class="sec-no">03</div>
+      <h2 class="sec-title">产品全景</h2>
+      <div class="sec-desc">本届数据主线的五项核心发布，状态按官方发布页与 News Briefing 标注；其余十项收录在末尾折叠表中。</div>
+    </div>
+
+    <article class="card reveal">
+      <div class="badges"><span class="badge b-prev">Preview</span></div>
+      <h3 class="card-h">Aurora 以四项预览能力将实验隔离下沉至数据库层</h3>
+      <p class="lead">让编码 Agent 与运维 Agent 在不碰生产库的前提下修改表结构、隔离租户、横向扩缩，并将业务数据同步给分析引擎。</p>
+      <ul class="pts">
+        <li><b>数据库分支</b>：写时复制的可写隔离副本，官方称约 <span class="num">1 分钟</span>拉起；继承父集群加密、IAM 控制、数据库角色与动态脱敏，计算可缩容至零，到期自动销毁。</li>
+        <li><b>数据组</b>：单集群管理超过 <span class="num">1000</span> 个数据组，每组配备独立 KMS 密钥与备份恢复，支持秒级跨集群迁移。</li>
+        <li><b>数据库集群组</b>：面向 Aurora MySQL 的跨集群横向扩展，PostgreSQL 版本留待后续支持。</li>
+        <li><b>Aurora × S3 Tables</b>：托管式持续复制为 Apache Iceberg 开放表，官方称分钟级同步并自动处理 schema 变更。</li>
+      </ul>
+      <div class="lim">
+        <span class="lim-t">状态与范围</span>
+        四项目前均为 Preview。数据库分支要求 Aurora PostgreSQL 17 及以上，首批开放 US East (Ohio)、Europe (Frankfurt)、Asia Pacific (Mumbai)；数据组需 Aurora PostgreSQL 19 beta 4 且仅限 RDS Database Preview 环境。区域与版本门槛是评估可用性的第一关。
+      </div>
+    </article>
+
+    <article class="card reveal">
+      <div class="badges"><span class="badge b-ga">GA</span></div>
+      <h3 class="card-h">AWS Context 将业务语义沉淀为可查询的平台对象</h3>
+      <p class="lead">企业级语义上下文图谱。它打通数据、文档与业务软件里的既有信息，映射业务术语、规则、策略与数据的关联，让 Agent 查询时只拉取与当前用户和任务相关的切片；遇到规则冲突时自动标出，交由负责人裁决。</p>
+      <ul class="pts">
+        <li>图谱直接继承 AWS IAM 权限体系，官方称在 Aurora、RDS、DynamoDB、Athena、Redshift、S3 Tables 等受支持服务上免费创建与存储。</li>
+        <li>据 AWS 披露，同一模型接入上下文后准确率更高，token 消耗减少超过 <span class="num">65%</span>（vendor-reported，未经独立验证）。</li>
+        <li>Glue Data Catalog 同步补齐了语义上下文、搜索能力，以及对同业治理目录的发现支持。</li>
+      </ul>
+    </article>
+
+    <article class="card reveal">
+      <div class="badges"><span class="badge b-prev">Preview</span></div>
+      <h3 class="card-h">DuckDB 落地 Athena，通用分析语言路线排至 2027</h3>
+      <p class="lead">DuckDB 创始团队 DuckLabs 于 2026 年 8 月加入 AWS，本届交出第一批整合成果：DuckDB 驱动的 Athena 进入 Preview，可直接查询 S3 数据；DuckDB Scales 支持单条查询跨多台服务器分布式执行。</p>
+      <ul class="pts">
+        <li>据 AWS 披露，相较 Athena engine v3，查询速度最高提升 <span class="num">2 倍</span>，大型数据集查询成本最高降低 <span class="num">50%</span>（vendor-reported，未经独立验证）。</li>
+        <li>Keynote 演示中，<span class="num">30 亿</span>行数据在笔记本上 <span class="num">2 秒</span>查完，复杂地理连接耗时 <span class="num">13 秒</span>；AWS 称超过 <span class="num">95%</span> 的查询可在单主机完成。</li>
+        <li>按官方路线图，DuckDB SQL 将作为 AWS 分析体系的通用语言，陆续进入 EMR 并内置 Redshift，完整开源版本计划 2027 年初推出。</li>
+      </ul>
+      <div class="lim">
+        <span class="lim-t">口径待澄清</span>
+        演示与性能数据均为厂商单方披露，题集难度、数据分布、并发条件与成本口径均未公开，不能当作可复现的横向基准。
+      </div>
+    </article>
+
+    <article class="card reveal">
+      <div class="badges"><span class="badge b-ga">GA / Preview</span><span class="badge b-prev">路线图</span></div>
+      <h3 class="card-h">Agent 治理进度分化：身份已上线，边界校验仍在预览</h3>
+      <p class="lead">这组能力旨在把「Agent 能做什么」从纸面规范变成运行时约束，目前横跨已发布、预览与路线图三个阶段。</p>
+      <ul class="pts">
+        <li><b>面向 Agent 的 IAM</b>：将最小权限原则落到 Agent 访问控制，为每个 Agent 与工作流分配独立身份，配套动态数据脱敏与审计日志。</li>
+        <li><b>AWS Greenlight（Preview）</b>：在模型之外引入自动推理，校验 Agent 行为是否越界，支持客户限定操作范围与超时阈值。</li>
+        <li><b>Data grants（路线图，2027 年初）</b>：将策略解读、存储层执行与可信引擎过滤拆开的数据授权机制。</li>
+        <li><b>Continuum 与 Assurance</b>：前者新增三项能力，以机器速度排查并修复软件与运行时风险；后者用持续监控压缩审计准备周期。</li>
+      </ul>
+    </article>
+
+    <article class="card reveal">
+      <div class="badges"><span class="badge b-prev">Preview</span><span class="badge b-arch">混合状态</span></div>
+      <h3 class="card-h">目录发现伸入同业治理体系，语义进入跨平台争夺</h3>
+      <p class="lead">围绕数据、元数据与语义的跨平台消费，AWS 给出一组开放连接能力。</p>
+      <ul class="pts">
+        <li>Aurora 向 S3 Tables 的 Iceberg 开放表复制（Preview），以及 Glue Data Catalog 的语义上下文与搜索能力。</li>
+        <li>Glue Data Catalog 新增对 Snowflake Horizon 与 Databricks Unity Catalog 的发现支持。</li>
+        <li>S3 Files 支持 VPC 之外的 Agent 挂载，SageMaker AI Catalog 负责 AI 资产编目。</li>
+      </ul>
+      <div class="lim">
+        <span class="lim-t">能力深度未披露</span>
+        跨目录发现能否同步语义、权限与血缘，发生冲突时以哪一侧为准，官方公告尚未说明。
+      </div>
+    </article>
+
+    <details style="margin-top:16px">
+      <summary>展开其余 10 项发布 ▾</summary>
+      <div style="border:1px solid var(--stroke);border-radius:var(--radius-sm);overflow:hidden;margin-top:8px">
+        <table style="width:100%;border-collapse:collapse;font-size:13px">
+          <tr style="background:var(--card-2)"><th style="padding:8px 12px;text-align:left;font-weight:600;border-bottom:1px solid var(--stroke);color:var(--text-2);width:180px">产品</th><th style="padding:8px 12px;text-align:left;font-weight:600;border-bottom:1px solid var(--stroke);color:var(--text-2)">定位</th><th style="padding:8px 12px;text-align:left;font-weight:600;border-bottom:1px solid var(--stroke);color:var(--text-2);width:130px">状态</th></tr>
+          <tr><td style="padding:7px 12px;border-bottom:1px solid var(--stroke);color:var(--text-2);font-weight:600">Amazon Ergo</td><td style="padding:7px 12px;border-bottom:1px solid var(--stroke);color:var(--text-2)">面向软件工程与 Agent 工作流的开放权重模型，官方称输出速度与成本占优。</td><td style="padding:7px 12px;border-bottom:1px solid var(--stroke);color:var(--green)">发布</td></tr>
+          <tr><td style="padding:7px 12px;border-bottom:1px solid var(--stroke);color:var(--text-2);font-weight:600">Trainium3SR / Graviton5</td><td style="padding:7px 12px;border-bottom:1px solid var(--stroke);color:var(--text-2)">推理专用芯片与新一代通用计算实例族。</td><td style="padding:7px 12px;border-bottom:1px solid var(--stroke);color:var(--green)">发布</td></tr>
+          <tr><td style="padding:7px 12px;border-bottom:1px solid var(--stroke);color:var(--text-2);font-weight:600">Bedrock Gateway 与 Smart Routing</td><td style="padding:7px 12px;border-bottom:1px solid var(--stroke);color:var(--text-2)">统一入口管控模型请求，支持按用户或 IAM 角色设美元预算上限，并按任务复杂度路由模型。</td><td style="padding:7px 12px;border-bottom:1px solid var(--stroke);color:var(--warm)">Gated Preview</td></tr>
+          <tr><td style="padding:7px 12px;border-bottom:1px solid var(--stroke);color:var(--text-2);font-weight:600">AWS Ops Agent</td><td style="padding:7px 12px;border-bottom:1px solid var(--stroke);color:var(--text-2)">部署前自动审查变更并生成可审批修复方案；网络与 FinOps 能力为 Preview。</td><td style="padding:7px 12px;border-bottom:1px solid var(--stroke);color:var(--green)">GA（部分 Preview）</td></tr>
+          <tr><td style="padding:7px 12px;border-bottom:1px solid var(--stroke);color:var(--text-2);font-weight:600">AWS Quick 系列</td><td style="padding:7px 12px;border-bottom:1px solid var(--stroke);color:var(--text-2)">AI 原生生产力工具、行业定制并与 Kiro 集成；Quick Docs 与 Quick Sheets 12 月开启 Preview。</td><td style="padding:7px 12px;border-bottom:1px solid var(--stroke);color:var(--warm)">GA / Preview</td></tr>
+          <tr><td style="padding:7px 12px;border-bottom:1px solid var(--stroke);color:var(--text-2);font-weight:600">Amazon Connect Customer</td><td style="padding:7px 12px;border-bottom:1px solid var(--stroke);color:var(--text-2)">客服场景的 Agent 能力，跨团队跟踪问题直至解决。</td><td style="padding:7px 12px;border-bottom:1px solid var(--stroke);color:var(--green)">发布</td></tr>
+          <tr><td style="padding:7px 12px;border-bottom:1px solid var(--stroke);color:var(--text-2);font-weight:600">Amplify / 共享 Kiro Crew</td><td style="padding:7px 12px;border-bottom:1px solid var(--stroke);color:var(--text-2)">应用发布与研发团队进度协同。</td><td style="padding:7px 12px;border-bottom:1px solid var(--stroke);color:var(--green)">发布</td></tr>
+          <tr><td style="padding:7px 12px;border-bottom:1px solid var(--stroke);color:var(--text-2);font-weight:600">AWS AI Factories</td><td style="padding:7px 12px;border-bottom:1px solid var(--stroke);color:var(--text-2)">将 Anthropic 模型部署至客户本地环境。</td><td style="padding:7px 12px;border-bottom:1px solid var(--stroke);color:var(--green)">发布</td></tr>
+          <tr><td style="padding:7px 12px;border-bottom:1px solid var(--stroke);color:var(--text-2);font-weight:600">Project C2</td><td style="padding:7px 12px;border-bottom:1px solid var(--stroke);color:var(--text-2)">结合 LLM 与自动推理排查开源软件隐患，官方称在 22 个项目中检出 800+ 缺陷。</td><td style="padding:7px 12px;border-bottom:1px solid var(--stroke);color:var(--violet)">研究项目</td></tr>
+          <tr><td style="padding:7px 12px;border-bottom:none;color:var(--text-2);font-weight:600">Quick for Industries</td><td style="padding:7px 12px;border-bottom:none;color:var(--text-2)">行业定制版本，首批接入 500+ 生命科学数据集。</td><td style="padding:7px 12px;border-bottom:none;color:var(--green)">发布</td></tr>
+        </table>
+      </div>
+    </details>
+
+    <h3 style="font-size:15px;font-weight:700;color:var(--text);margin:28px 0 4px">技术栈分层</h3>
+    <p style="font-size:13px;color:var(--muted);margin-bottom:12px">Keynote 结尾给出了 AWS 自述的四层技术栈，上层能力逐级依赖下层提供的语义与边界。</p>
+    <div class="layer-stack">
+      <div class="layer"><div class="lname">数据底座</div><div class="lplayers">Aurora 四项能力 · S3 Tables · Iceberg</div><div class="lbet">支撑 Agent 以低成本、隔离、机器速度读写数据。</div></div>
+      <div class="layer"><div class="lname">分析引擎</div><div class="lplayers">Athena on DuckDB · DuckDB Scales · EMR / Redshift 后续内置</div><div class="lbet">压低高频微查询的固定开销。</div></div>
+      <div class="layer active"><div class="lname">上下文层</div><div class="lplayers">AWS Context · Glue Data Catalog 语义能力</div><div class="lbet">向 Agent 提供与组织一致的业务口径，本届加码重点。</div></div>
+      <div class="layer"><div class="lname">治理与执行</div><div class="lplayers">Agent IAM · Greenlight · Continuum · Bedrock AgentCore</div><div class="lbet">在运行时校验并证明 Agent 的行为边界。</div></div>
+    </div>
+  </section>
+
+  <!-- 04 客户实证 -->
+  <section id="cases">
+    <div class="sec-head">
+      <div class="sec-no">04</div>
+      <h2 class="sec-title">客户实证</h2>
+      <div class="sec-desc">Keynote 与客户现场披露的生产案例。所有数字均为厂商或客户单方披露（vendor/customer-reported），未经独立验证；各案例统计口径不一，不能直接横比。</div>
+    </div>
+
+    <div class="customer-grid">
+      <div class="customer reveal">
+        <div class="cname">NTT DOCOMO</div>
+        <div class="cindustry">电信 · 日本</div>
+        <div class="ctext">用 AI Agent 推进 5G 网络部署，官方与现场披露部署提速 80%，将 Agent 直接切入电信基础设施作业现场。</div>
+        <div class="cdata">5G 网络部署速度提升 80%</div>
+      </div>
+      <div class="customer reveal">
+        <div class="cname">Cox Automotive</div>
+        <div class="cindustry">汽车服务 · 美国</div>
+        <div class="ctext">小范围试点见效后主动叫停全员铺开，先补建覆盖数据连接、访问权限与安全的公共底座，再放开全公司在统一平台上开发。团队将「身份、连接与防护全数内置」称为「有护栏的自由」。</div>
+        <div class="cdata">工程交付提速 40% · 质量提升接近 50% · 173+ AI 流程 · 节省 2 万+ 小时</div>
+      </div>
+      <div class="customer reveal">
+        <div class="cname">UCSD Health</div>
+        <div class="cindustry">医疗 · 美国</div>
+        <div class="ctext">在医疗高监管环境下部署 AI Agent 协助接听患者来电，划清人机分工边界，每周为员工省下最多 630 个工时。</div>
+        <div class="cdata">每周节省最多 630 工时</div>
+      </div>
+      <div class="customer reveal">
+        <div class="cname">Rio Tinto</div>
+        <div class="cindustry">矿业 · 全球</div>
+        <div class="ctext">用语义层让 Agent 先读懂一套运行 30 年、横跨 5000 多张表的遗留系统，不再盲猜表结构，直接按真实业务口径查数。</div>
+        <div class="cdata">30 年遗留系统 · 5000+ 张表</div>
+      </div>
+      <div class="customer reveal">
+        <div class="cname">Delta Air Lines</div>
+        <div class="cindustry">航空 · 美国</div>
+        <div class="ctext">公开了自建的 Agentic Foundations 框架，涵盖数据准备、身份管理、集中网关控制与带自动熔断的运行时监控，首个 Agent 两个月内从规划进生产。团队强调，上线提速但没有跳过任何一道安全检查与清单核对。</div>
+        <div class="cdata">首个 Agent 两个月进入生产</div>
+      </div>
+    </div>
+
+    <p class="note">其余公开提及的案例还包括：PGA TOUR 赛事报道制作提速最高 10 倍；NBA 投篮识别准确率超过 97%；Nubank 不到 40 分钟完成灾难恢复；Marsh 从第一天起内置审计控制，两个月上线生产；亚马逊自述已有 2700 多个团队在日常办公中使用 Agent。上述数字均为厂商或客户单方披露，未经独立验证。</p>
+
+    <div class="info-box reveal" style="margin-top:16px">
+      <div class="label">分析师注</div>
+      <ul class="pts">
+        <li>案例集中在电信、汽车服务、医疗、矿业、航空、金融与体育，<b>清一色是数据治理门槛高、存量系统复杂的大型企业，且总部多在欧美与日本</b>。</li>
+        <li>这些效率数字缺少基线交代（原环境配置、并发规模、任务难度与人工介入比例），企业选型时仍需拿自有负载实测。</li>
+        <li>速度、工时、准确率、表数量与恢复时长分属不同维度，并列呈现并不代表可以横向比较。</li>
+        <li>比单点提速更具参考价值的是推进顺序：Delta、Cox 与 Marsh 无一例外，都把身份、连接与防护底座建在规模推广之前。</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 05 竞争格局 -->
+  <!-- 结构位：主场 / 客场两张表分列。用于区分同一厂商在不同市场的对手集合，
+       不是性能、价格或份额的横向测评；本次大会不构成双市场格局时保留一段文字说明即可。 -->
+  <section id="competition">
+    <div class="sec-head">
+      <div class="sec-no">05</div>
+      <h2 class="sec-title">竞争格局</h2>
+      <div class="sec-desc">主场与客场的对手完全不同，主场优势不能直接外推</div>
+    </div>
+
+    <p style="font-size:14px;color:var(--muted);margin-bottom:12px">两张表分别拆解 AWS 在不同市场面对的对手与约束，不作性能、价格或份额横评。</p>
+
+    <h3 style="font-size:15px;font-weight:700;color:var(--text);margin:18px 0 8px">主场：欧美公有云与 AWS 存量客户市场</h3>
+    <div class="cmp-wrap reveal">
+      <table class="cmp-table">
+        <tr><th></th><th>维度</th><th>内容</th></tr>
+        <tr><td><strong>对手集合</strong></td><td>平台层</td><td>Snowflake、Databricks、Microsoft、Google Cloud 的数据与 Agent 平台</td></tr>
+        <tr><td><strong>竞争焦点</strong></td><td>语义层</td><td>企业语义与上下文由谁托管，Agent 的默认数据入口落在哪一层</td></tr>
+        <tr><td><strong>现有基础</strong></td><td>存量</td><td>Aurora、RDS、S3、Redshift 上的存量数据，以及 IAM 与审计体系</td></tr>
+        <tr><td><strong>关键落子</strong></td><td>目录</td><td>Glue Data Catalog 新增对 Snowflake Horizon 与 Databricks Unity Catalog 的发现支持</td></tr>
+        <tr><td><strong>主要风险</strong></td><td>覆盖</td><td>上下文图谱与预览能力深度绑定 AWS 服务，多云与跨云客户的覆盖不足</td></tr>
+      </table>
+    </div>
+
+    <h3 style="font-size:15px;font-weight:700;color:var(--text);margin:22px 0 8px">客场：多云混合、区域化与本地合规市场</h3>
+    <div class="cmp-wrap reveal">
+      <table class="cmp-table">
+        <tr><th></th><th>维度</th><th>内容</th></tr>
+        <tr><td><strong>对手集合</strong></td><td>本地生态</td><td>国内云厂商、本地数据库与数据平台厂商、可自托管的开源引擎</td></tr>
+        <tr><td><strong>竞争焦点</strong></td><td>交付</td><td>区域可用性、数据跨境与合规结构、交付形态与开源自托管能力</td></tr>
+        <tr><td><strong>现有基础</strong></td><td>开放</td><td>开放表格式、开源引擎路线与跨目录发现承诺</td></tr>
+        <tr><td><strong>验证门槛</strong></td><td>落地</td><td>区域功能差异清单、能力上线时点、本地交付与责任划分</td></tr>
+        <tr><td><strong>主要风险</strong></td><td>前提</td><td>Keynote 叙事默认全球公有云环境，换到交付模式与合规约束不同的市场必须重新验证</td></tr>
+      </table>
+    </div>
+
+    <div class="comp-row reveal" style="margin-top:18px">
+      <div class="cr-title">主场优势到了客场，先要过区域与交付关</div>
+      <p class="cr-text">AWS 在主场靠存量数据与身份体系争夺上下文托管权；一到客场，这套能力到底能用多少，取决于区域可用性与本地交付条件，<b>而不是 Keynote 上的功能清单</b>。想把主场逻辑照搬到客场，必须补足本地化证据。</p>
+    </div>
+
+    <div class="comp-row reveal">
+      <div class="cr-title">企业上下文层已是跨厂商共识</div>
+      <p class="cr-text">就在两周前的 Microsoft Ignite 2026 上，微软推出 Microsoft IQ，将 Fabric、Foundry 与 Microsoft 365 纳入统一的上下文管理层；同期 Snowflake 进一步扩大与微软的合作。头部平台在同一时间窗口把业务语义单独成层，说明这不是 AWS 一家的路线押注。</p>
+    </div>
+
+    <div class="comp-row reveal">
+      <div class="cr-title">优势与风险</div>
+      <div class="swot">
+        <div class="swot-col pro">
+          <div class="swot-h">优势</div>
+          <ul>
+            <li>身份、审计与存储体系积累多年，对手难以靠单次发布追平</li>
+            <li>引入开放表格式与开源引擎，压低客户迁入成本</li>
+            <li>语义图谱免费创建与存储，降低试用门槛</li>
+            <li>治理直接嵌进执行路径，无缝承接既有权限体系</li>
+          </ul>
+        </div>
+        <div class="swot-col con">
+          <div class="swot-h">风险</div>
+          <ul>
+            <li>数据层核心能力多在 Preview 阶段，且受区域与版本限制</li>
+            <li>DuckLabs 并入后，开源社区治理归属与跨云通用性仍有变数</li>
+            <li>语义资产沉淀为平台原生对象，客户对锁定的顾虑会随之加重</li>
+            <li>多数效率数字缺少基线，规模化实效仍需客户侧验证</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 06 对买方的建议 -->
+  <section id="buyers">
+    <div class="sec-head">
+      <div class="sec-no">06</div>
+      <h2 class="sec-title">对买方的建议</h2>
+      <div class="sec-desc">按决策角色拆解落地动作</div>
+    </div>
+
+    <div class="buyer-grid">
+      <div class="buyer reveal">
+        <div class="brole">数据平台负责人</div>
+        <div class="bjudg">按成熟度分层排期，别跟着 Keynote 节奏画架构图。AWS Context 已 GA，Aurora 四项与 DuckDB 仍在预览，Data grants 及 EMR / Redshift 内置排到 2027，混在一起规划极易踩空。</div>
+        <ul class="pts">
+          <li>预览能力的首批区域与引擎版本门槛是排期的第一道条件，分支、数据组与集群组的适用版本各不相同。</li>
+          <li>业务语义梳理可以先行启动。口径定义属于企业自有资产，不绑定单一平台版本，即便日后换底座也不白做。</li>
+          <li>选型阶段提前核实上下文图谱的跨平台消费能力：能否直接供给外部 BI 与 Agent 工具，支持什么格式的导出。</li>
+        </ul>
+      </div>
+      <div class="buyer reveal">
+        <div class="brole">AI 平台负责人</div>
+        <div class="bjudg">评估治理能力先看覆盖面。独立身份、自动推理校验与审计只有拦在真实业务流量上才算数，停在演示环境没有意义。</div>
+        <ul class="pts">
+          <li>要求厂商讲清既有自研 Agent 与第三方 Agent 如何接入管控；只要还有调用能绕开执行路径，策略和审计就会漏水。</li>
+          <li>单主机查询占比、token 降幅与准确率提升都缺少公开测试条件，必须拿企业自己的高难度问题集和真实负载跑一遍复现。</li>
+          <li>数据库分支这类隔离能力能省多少工程时间，取决于它能否顺畅接入团队现有的 CI 与发布流水线。</li>
+        </ul>
+      </div>
+      <div class="buyer reveal">
+        <div class="brole">采购</div>
+        <div class="bjudg">签约前需要把验收基准、预览退路、路线区分与区域责任四件事落进合同条款。</div>
+        <ul class="pts">
+          <li>明确 Keynote 披露的性能与成本数字是否接受以双方约定的基准做验收。</li>
+          <li>写清 Preview 能力的 GA 时间表、逾期未 GA 时的服务级别与退出条款，以及目标区域的开放计划。</li>
+          <li>将开放格式与开源引擎的路线节点列为路线承诺，与已交付的功能承诺分开约定。</li>
+          <li>涉及区域化部署时，单独确认区域功能差异清单与数据处理责任划分，这两项通常不在标准协议里。</li>
+        </ul>
+      </div>
+      <div class="buyer reveal">
+        <div class="brole">竞品厂商（含国内云厂商）</div>
+        <div class="bjudg">AWS 把语义、实验隔离与治理深度绑进自家服务，既是壁垒也是破绽——语义资产在单一平台沉淀越深，客户对锁定的警惕就越高。</div>
+        <ul class="pts">
+          <li>反击点落在三个切口：突出语义资产的可迁移性、做实区域化与本地合规交付、提供开源引擎的自托管与中立治理。</li>
+          <li>开放表格式与跨目录发现已经让「它读不了别家数据」这类旧话术失效，竞争焦点必须转向交付形态与语义归属权。</li>
+          <li>DuckLabs 并入云厂商后的开源治理归属，未来一年会持续影响客户信心，是必须紧盯的结构变量。</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- 07 行业延伸 -->
+  <section id="industry">
+    <div class="sec-head">
+      <div class="sec-no">07</div>
+      <h2 class="sec-title">行业延伸</h2>
+      <div class="sec-desc">上下文层的归属，正重划数据平台与 Agent 平台的边界</div>
+    </div>
+
+    <div class="pull pull-lead reveal"><strong>上下文层的归属，正在成为数据平台与 Agent 平台之间的新分界。</strong></div>
+    <p class="note" style="margin-bottom:14px">下表综合多家厂商的同期动向整理，代表独立分析视角，并非 AWS 官方架构口径。</p>
+
+    <div class="cmp-wrap reveal">
+      <table class="cmp-table">
+        <tr><th></th><th>此前的形态</th><th>本届之后的形态</th><th>依赖条件</th></tr>
+        <tr><td><strong>上下文工程</strong></td><td>应用侧 prompt 技巧与人工维护的口径文档</td><td>平台侧带权限、有生命周期的托管对象</td><td>组织能拍板解决规则冲突</td></tr>
+        <tr><td><strong>实验隔离</strong></td><td>共享预发布环境与人工审批的 schema 变更</td><td>数据库原生分支：低成本、用完即弃、继承安全策略</td><td>与现有 CI 及发布流水线打通</td></tr>
+        <tr><td><strong>验证层</strong></td><td>模型输出的人工抽检</td><td>模型之外的自动推理校验与边界证明</td><td>校验覆盖范围决定可信度</td></tr>
+        <tr><td><strong>开放格式</strong></td><td>各家数仓的内部实现细节</td><td>跨引擎、跨目录的发现与交换面</td><td>交付节奏与开源社区治理</td></tr>
+      </table>
+    </div>
+
+    <p class="judg">上下文工程、数据库分支与模型外校验都可以脱离 AWS 的服务清单独立落地，真正可复用的是一套架构思路，而不是某家的功能清单。</p>
+
+    <p class="note">跨厂商语义目录由谁仲裁、自动推理校验如何独立评估、开源引擎并入云厂商后如何保持中立治理，本届大会均未给出可验证的答案。</p>
+
+    <h3 style="font-size:15px;font-weight:700;color:var(--text);margin:24px 0 12px">待验证的问题</h3>
+
+    <div class="q-item reveal">
+      <div class="qnum">问题 1</div>
+      <div class="qh">语义收益的测试条件未公开</div>
+      <p>token 降幅与准确率提升均出自厂商口径，题集难度、数据规模、语义覆盖度与人工裁决成本一律未披露。缺少测试条件的基准，说服力等同于现场演示。</p>
+    </div>
+    <div class="q-item reveal">
+      <div class="qnum">问题 2</div>
+      <div class="qh">开放承诺的交付周期跨年</div>
+      <p>DuckDB 完整开源、EMR 与 Redshift 内置以及 Data grants 的可用形态全排在 2027 年，通用分析语言能否真正跨云成立，要看后续交付与开源治理。</p>
+    </div>
+    <div class="q-item reveal">
+      <div class="qnum">问题 3</div>
+      <div class="qh">跨目录发现的能力深度不明</div>
+      <p>对同业治理目录的发现支持已写进发布清单，但能否同步语义、权限与血缘，冲突时以哪一侧为准，官方公告尚未说明。</p>
+    </div>
+  </section>
+
+  <!-- 08 总结 -->
+  <section id="summary">
+    <div class="sec-head">
+      <div class="sec-no">08</div>
+      <h2 class="sec-title">总结</h2>
+    </div>
+
+    <div class="summary-hero reveal">
+      <p class="big">在数百项发布里，数据主线的内在逻辑最为自洽：Aurora 解决 Agent 改数时的隔离与成本，DuckDB 系列压低高频微查询的固定开销，AWS Context 托管业务语义，治理套件守住执行边界。四组能力分别回应机器负载的四个切面，共同把<strong>上下文</strong>推上了基础层的位置。</p>
+      <ul class="pts">
+        <li>一张 Keynote 不等于既成市场，这套打法能否跑通，要在接下来三个时间窗口里逐项检验。</li>
+        <li>把瓶颈钉在数据底座上之后，从产品组合到客户实证都落在了同一条因果线上，但买方是否买账仍取决于生产环境的真实复现。</li>
+      </ul>
+      <div class="pull" style="margin-top:14px">战略方向已经明牌，悬念全在执行节奏。数据层核心能力大多停在预览态且受限于区域与版本，<strong>上下文图谱的规模化实效与语义资产的可移植性，将是检验这套打法的试金石。</strong></div>
+
+      <div class="judgment">
+        <div class="j-item">
+          <div class="j-period">短期 · 6–12 个月</div>
+          <ul class="pts">
+            <li>预览能力的区域扩张速度与 GA 时点是第一个硬信号</li>
+            <li>数据层补齐后企业采用率是否抬头，直接检验本届的核心诊断</li>
+          </ul>
+          <p style="margin-top:8px;color:var(--muted)">客户在自有负载上能否复现 Keynote 的效率数字，将决定这批案例的含金量。</p>
+        </div>
+        <div class="j-item">
+          <div class="j-period">中期 · 12–24 个月</div>
+          <ul class="pts">
+            <li>上下文层的托管权将在云厂商、数据平台与 Agent 平台之间分出胜负</li>
+            <li>开放表格式与跨目录发现推动语义资产交换面走向标准化</li>
+            <li>DuckLabs 并入后的开源治理归属，直接左右通用语言路线的可信度</li>
+          </ul>
+        </div>
+        <div class="j-item">
+          <div class="j-period">长期 · 24 个月以上</div>
+          <ul class="pts">
+            <li>只要模型继续商品化、治理仍是企业上线的硬门槛，把语义与边界做成托管层的路线就站得住脚</li>
+            <li>最关键的前提不在任何一家云厂商手里——Agent 必须真正成为企业日常运营的主流方式</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="spa">
+        <div class="spa-label">Strategic Planning Assumption</div>
+        <p>到 2028 年，企业级上下文图谱将从平台增值项变为数据平台的标配组件（<strong>置信度：中等偏高</strong>）；届时差异化将从「有没有语义层」转向「语义资产的可移植性与跨目录消费能力」，这一转向利好买方、削弱平台锁定（<strong>置信度：中等</strong>）。</p>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<footer>
+  <div>AWS re:Invent 2026 · 深度专题报告</div>
+  <div style="margin-top:4px">基于 AWS re:Invent 2026 官方 News Briefing、What's New 公告、Keynote 现场报道与第三方分析综合撰写</div>
+  <div style="margin-top:4px">所有厂商与客户披露的性能、规模及效率数字均为 vendor/customer-reported，未经独立验证，引用时保留原始归属</div>
+</footer>
+
+<script>
+  // Scroll reveal
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+    });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+  // Nav active state
+  const navLinks = document.querySelectorAll('.nav-links a');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (!e.isIntersecting) return;
+      navLinks.forEach(a => {
+        a.classList.toggle('active', a.getAttribute('href') === '#' + e.target.id);
+      });
+    });
+  }, { rootMargin: '-40% 0px -55% 0px' });
+  document.querySelectorAll('section[id]').forEach(s => observer.observe(s));
+</script>
+
+</body>
+</html>
