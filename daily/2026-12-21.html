@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Data+AI 全球日报 | 2026-12-21</title>
+<style>
+  :root {
+    --primary: #1a73e8;
+    --primary-light: #e8f0fe;
+    --accent: #ea4335;
+    --bg: #f8f9fa;
+    --card-bg: #ffffff;
+    --text: #202124;
+    --text-secondary: #5f6368;
+    --border: #dadce0;
+    --green: #34a853;
+    --orange: #fbbc04;
+    --purple: #9334e6;
+    --teal: #00897b;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.7;
+    padding: 20px;
+  }
+  .container { max-width: 900px; margin: 0 auto; }
+
+  /* Header */
+  .header {
+    background: linear-gradient(135deg, #1a73e8 0%, #0d47a1 100%);
+    color: white;
+    padding: 32px 40px;
+    border-radius: 16px;
+    margin-bottom: 24px;
+    box-shadow: 0 4px 20px rgba(26, 115, 232, 0.3);
+  }
+  .header h1 { font-size: 26px; font-weight: 700; margin-bottom: 4px; }
+  .header .date { font-size: 14px; opacity: 0.85; }
+
+  /* Summary Box */
+  .summary-box {
+    background: var(--card-bg);
+    border-left: 4px solid var(--accent);
+    border-radius: 12px;
+    padding: 28px;
+    margin-bottom: 24px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+  }
+  .summary-box h2 { font-size: 18px; color: var(--accent); margin-bottom: 16px; }
+  .summary-box ol { padding-left: 20px; }
+  .summary-box li { margin-bottom: 8px; font-size: 15px; }
+  .summary-box .verdict {
+    background: var(--primary-light);
+    padding: 12px 16px;
+    border-radius: 8px;
+    margin-top: 16px;
+    font-size: 14px;
+    color: var(--primary);
+    font-weight: 500;
+  }
+
+  /* Section */
+  .section {
+    background: var(--card-bg);
+    border-radius: 12px;
+    padding: 28px;
+    margin-bottom: 20px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+  }
+  .section-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 20px;
+    padding-bottom: 12px;
+    border-bottom: 2px solid var(--border);
+  }
+  .section-header .badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    border-radius: 8px;
+    font-weight: 700;
+    font-size: 14px;
+    color: white;
+  }
+  .badge-a { background: var(--accent); }
+  .badge-b { background: var(--primary); }
+  .badge-c { background: var(--green); }
+  .badge-d { background: var(--teal); }
+  .badge-e { background: var(--orange); }
+  .section-header h2 { font-size: 18px; font-weight: 600; }
+
+  /* Item */
+  .item {
+    padding: 16px 0;
+    border-bottom: 1px solid #f0f0f0;
+  }
+  .item:last-child { border-bottom: none; }
+  .item h3 {
+    font-size: 16px;
+    font-weight: 600;
+    margin-bottom: 8px;
+    color: var(--text);
+  }
+  .item .source {
+    font-size: 13px;
+    color: var(--text-secondary);
+    margin-bottom: 8px;
+  }
+  .item .source a { color: var(--primary); text-decoration: none; }
+  .item .source a:hover { text-decoration: underline; }
+  .item .body { font-size: 14px; line-height: 1.7; color: #3c4043; }
+  .item .impact {
+    background: #f0f7ff;
+    padding: 10px 14px;
+    border-radius: 8px;
+    margin-top: 10px;
+    font-size: 13px;
+    color: #1a56db;
+  }
+
+  /* 投融资特殊样式 */
+  .funding-tag {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 4px;
+    font-size: 12px;
+    font-weight: 600;
+    margin-right: 6px;
+  }
+  .tag-funding { background: #fce4ec; color: #c62828; }
+  .tag-earnings { background: #e3f2fd; color: #1565c0; }
+  .tag-ipo { background: #f3e5f5; color: #7b1fa2; }
+  .tag-ma { background: #e8f5e9; color: #2e7d32; }
+
+  /* Footer */
+  .footer {
+    text-align: center;
+    padding: 20px;
+    font-size: 12px;
+    color: var(--text-secondary);
+  }
+
+  /* Responsive */
+  @media (max-width: 640px) {
+    body { padding: 12px; }
+    .header { padding: 24px; }
+    .header h1 { font-size: 22px; }
+    .section, .summary-box { padding: 20px; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <div class="header">
+    <h1>📊 Data+AI 全球日报</h1>
+    <div class="date">2026-12-21 · 严格只包含过去24小时信息</div>
+  </div>
+
+  <!-- 根据实际日报内容填充以下模板 -->
+
+  <div class="summary-box">
+    <h2>🔥 今日最重要的3个变化</h2>
+    <ol>
+      <li>强一致读写跨地域铺开，见证节点不再是必需</li>
+      <li>行业数据中枢把标准接口与可信核验一起承担</li>
+      <li>凭据和智能体服务的应急处置下沉为默认动作</li>
+    </ol>
+    <div class="verdict">
+      <strong>总判断：</strong>跨地域强一致、行业数据中枢和默认凭据处置看似互不相干，落在同一处：数据平台的可信边界正前移到接入层，接口由谁定义、凭据由谁发放、核验由谁承担，会比算力单价更早进入选型清单。买方的成本口径也要跟着挪到任务与接口层。
+    </div>
+  </div>
+
+  <!-- Section A: Top Signals -->
+  <div class="section">
+    <div class="section-header">
+      <span class="badge badge-a">A</span>
+      <h2>Top Signals</h2>
+    </div>
+    <div class="item">
+    <h3>AWS 让 Aurora DSQL 三个区域都提供强一致读写端点，见证区域退出默认拓扑</h3>
+    
+    <div class="body"><b>来源：</b> <a href="https://aws.amazon.com/about-aws/whats-new/2026/12/aurora-dsql-three-active-multi-region-cluster-peering/">AWS 官方公告（12 月 18 日）</a><br><b>摘要：</b> 12 月 18 日 AWS 宣布 Aurora DSQL 支持三活多区域集群对等：三个对等区域各有独立端点、各持完整数据副本，三地应用对同一个强一致数据库直接读写。此前多区域集群是两个对等读写区域加一个见证区域，后者只存加密事务日志、没有端点也不提供数据访问。拓扑在创建多区域集群时选定，所有支持多区域集群的 AWS 区域可用。<br><b>为什么对数据平台重要：</b> 第三地理区域从只放日志变成能承载本地读写，跨区域部署少一条把流量转回其他区域的链路，架构与容灾设计的取舍随之改变：多一份完整副本也意味着写入提交要跨三个区域达成一致。官方公告未给三活拓扑的延迟、提交冲突处理、跨区域计费与配额变化，也没有从双活加见证在线升级到三活的说明；迁移前需要按自有写入分布评估成本与时延，不能只按区域数量推断可用性收益。</div>
+</div>
+<div class="item">
+    <h3>中国数联发布国家级物流大数据平台「物流有数」，把数据联接中枢和标准接口落到同一平台</h3>
+    
+    <div class="body"><b>来源：</b> <a href="https://ysxw.cctv.cn/article.html?toc_style_id=feeds_default&item_id=6969252180508109571&channelId=1119">央视网（12 月 19 日）</a><br><b>摘要：</b> 12 月 19 日中国数联第二届科技创新暨生态伙伴大会上，国家级物流大数据平台「物流有数」正式发布，定位物流供应链行业国家数据公共基础设施，承担国家物流网的数据联接中枢与标准规范接口职能，向各类主体提供统一接入与按场景调用。首发基础公益、市场普惠、商业增值三类 30 余款产品和服务，覆盖港口航运、公路物流、航空物流、铁路物流、口岸贸易、多式联运、物流枢纽、特种物流八大领域。会上同步启动与 95306 国家多式联运平台的协同建设，以铁水联运「一单制」切入，先期开通营口、天津、武汉、上海、青岛、厦门、广州、钦州等 8 条示范线路，推动单证互认、运单状态贯通；公路货运数据服务平台以「五流合一」交叉核验做跨区域运单真实性核验。同日还发布物流行业 Token 工厂、物流信息开放交互体系首批 16 个分册技术规范与首批 5 个运价子指数。<br><b>为什么对数据平台重要：</b> 行业级数据公共基础设施把「联接中枢」和「标准接口」写进同一职责，跨主体数据互联不再只依赖各家自建对接；对数据平台从业者，值得看的是统一接入、按场景调用与核验留痕如何落到接口层，而不是又多一个数据集。边界要清楚：发布口径未给平台的接口规格、调用配额、计费方式与数据授权细则，「物流行业 Token 工厂」、白皮书趋势研判与「可信第三方」定位均为发布方口径，8 条示范线路属首批试点，不能据此推断跨行业可复制性或既有系统的迁移成本。</div>
+</div>
+<div class="item">
+    <h3>Azure Databricks 把泄露凭据保护设为默认，并给智能体服务加上暂停与账号级管控</h3>
+    
+    <div class="body"><b>来源：</b> <a href="https://learn.microsoft.com/en-us/azure/databricks/release-notes/product/2026/december">Azure Databricks 官方发布说明（12 月 18–19 日）</a><br><b>摘要：</b> 12 月 19 日发布说明称，Azure Databricks 会检测泄露的个人访问令牌与 OAuth 密钥，通知用户后可撤销凭据或移除高风险 scopes，保护默认开启。12 月 18 日一批条目把智能体服务的处置通道补齐：可暂停 MCP、模型或模型提供方服务以在事故期间挡住新请求，暂停不改权限与配置，之后可恢复，需 metastore admin、所有权或服务上的 MANAGE；以账号级身份认证的 service 可经账号级 REST API 列出、读取并暂停或恢复 metastore 中的 MCP，无需工作区。同批还有 Lakewatch 连续多次调度失败后自动暂停检测规则以免继续消耗 SQL warehouse 算力、Genie One 仪表板与实时数据 Beta（打开 artifact 时按查看者权限运行 local metric views），以及新 Databricks apps 默认零停机部署且不再预装 Python 库。<br><b>为什么对数据平台重要：</b> 凭据治理从「事后轮换」变成平台主动撤销，定时作业与集成应用的可用性假设要跟着改：被撤销凭据的应用与调度任务必须换用新凭据才能通过验证。暂停/恢复与账号级 MCP 接口给智能体事故提供了不改权限的最小处置动作，规则自动暂停则把失控检测成本挡在账单之前，artifact 按查看者权限运行也把实时数据接进原有权限模型。代价是默认行为变化与分阶段推送叠加：官方注明账号可能晚一周以上才更新，未给撤销判定阈值、通知渠道、恢复流程与审计字段，Beta 功能与零停机部署的依赖声明要求也需单独验收。</div>
+</div>
+  </div>
+
+  <!-- Section B: Product & Tech -->
+  <div class="section">
+    <div class="section-header">
+      <span class="badge badge-b">B</span>
+      <h2>Product & Tech</h2>
+    </div>
+    <div class="item">
+    <h3>AWS 为 Aurora DSQL 免费加上 PostgreSQL 触发器，兼容性补齐到审计类逻辑</h3>
+    
+    <div class="body"><b>来源：</b> <a href="https://aws.amazon.com/about-aws/whats-new/2026/12/aurora-dsql-triggers/">AWS 官方公告（12 月 18 日）</a><br><b>摘要：</b> 12 月 18 日 AWS 宣布 Aurora DSQL 支持 PostgreSQL 触发器：INSERT、UPDATE、DELETE 改变表或视图时自动运行函数，可在操作前或后、按行或按语句触发，视图支持 INSTEAD OF，另支持 WHEN 条件、UPDATE OF 列清单、转换表与可延迟到事务末尾的约束触发器；函数用 PL/pgSQL 编写，典型场景是订单状态变更时写审计表。所有提供 Aurora DSQL 的区域可用，不额外收费。<br><b>对数据平台的影响：</b> 存量 PostgreSQL 应用迁到分布式 SQL 时，写审计表、状态变更留痕这类库内逻辑不必搬到应用层或另起一条变更流，迁移改造成本降一档，也让库内约束与业务规则留在同一事务边界里。边界同样具体：官方只说明可用区域全覆盖、不额外收费，未给触发器执行对事务时延与并发提交的影响、递归或级联触发的限制，以及与既有隔离级别交互的说明；按自有写入峰值验证触发函数开销之后，再决定是否把关键审计逻辑放进来。</div>
+</div>
+<div class="item">
+    <h3>ProxySQL 4.0.14 引入原生 TCP 代理与集群选主，默认配置有三处要改</h3>
+    
+    <div class="body"><b>来源：</b> <a href="https://github.com/sysown/proxysql/releases/tag/v4.0.14">ProxySQL GitHub Release（12 月 19 日）</a><br><b>摘要：</b> 12 月 19 日（UTC）发布的 4.0.14 增加 tcp_proxy 插件，在 Linux 上做字节透明 TCP 转发，每个 TCP hostgroup 映射到已有 MySQL 或 PostgreSQL hostgroup，复用原生 hostgroup manager 的后端选择、权重、健康、状态与共享连接上限，支持 IPv4/IPv6、TLS 透传、按源地址路由、监听器级超时与 Prometheus 指标；可选 admin-cluster_leader_election 从可达成员中选出配置写入者，followers 自动只读，选举态可在 stats_proxysql_servers_status 与 Prometheus 查看。leader 还能通过 Admin 通道收集各节点 TSDB 时序样本，REST API 支持 cluster_node 参数。插件底盘升至 ABI 19，Linux DEB/RPM/tarball 随包提供 MySQLX、GenAI 与 TCP 代理插件。<br><b>对数据平台的影响：</b> 数据库接入层把 TCP 透传和集群配置写入权收进同一进程，多活代理集群不再需要外部判定谁可改配置，运维面收敛；升级不是无痛：TSDB 原始指标与后端探测保留期默认 2 天、小时级汇总 365 天，PostgreSQL 前端启用校验时验证失败的客户端证书会被拒绝，插件须与 ABI 19 及匹配的 release/debug 构建同源，AlmaLinux 8 包被排除，DuckDB 与 MySQL Router 兼容仍需源码构建。选主默认关闭且网络分区下各可达组可能各自选出 leader，要求跨分区单写入者的部署还得配外部 fencing policy。</div>
+</div>
+<div class="item">
+    <h3>阿里云 PolarDB MySQL 8.0.2.2.40.1 修复列存与冷归档的一批正确性缺陷</h3>
+    
+    <div class="body"><b>来源：</b> <a href="https://www.alibabacloud.com/help/zh/doc-detail/172561.html">阿里云官方发布日志（12 月 19 日）</a><br><b>摘要：</b> 12 月 19 日更新的 8.0.2 发布日志给出 8.0.2.2.40.1：优化 dbms_oss.list_table() 支持列出 PFS 上归档的 InnoDB 表、分区与子分区，集群重启后可查询归档大小，只读节点按本地可见数据返回清单。九项缺陷修复集中在列存索引与冷归档路径：修复排序压缩分批提交期间并发查询漏读已提交数据、物化视图全量重建缺行；修复 OSS 导出最终选择列不可下推时的缺列与错值，并保证 UNION、去重、窗口、全局排序限量及重复执行的结果正确；修复共享数据字典缓存未命中导致只读节点首次加载失败与回放停滞、X-Engine 独立备库回放冷列存文件漏打 OSS 标记，以及单表 WITHOUT VALIDATION 快速转分区时锁升级失败的清理，并拒绝与原表不同的存储引擎。<br><b>对数据平台的影响：</b> 这一版不是加功能，而是把「查询结果是否正确」的边界补齐：漏读已提交数据、物化视图缺行与导出错值都直接命中报表与对账口径，用列存索引、OSS 冷归档或增量物化视图的集群应优先排期。升级动作也有行为变化：单表快速转分区不再支持同时变更存储引擎，存量脚本先核一遍；官方未给各修复项的触发条件与回归用例，也不含性能基准，不宜据此推算自有负载收益。</div>
+</div>
+<div class="item">
+    <h3>BigQuery 把 Knowledge Catalog 管道血缘上报改为默认关闭，需显式开启</h3>
+    
+    <div class="body"><b>来源：</b> <a href="https://cloud.google.com/bigquery/docs/release-notes">BigQuery 官方发布说明（12 月 18 日）</a><br><b>摘要：</b> 12 月 18 日发布说明中的一条公告写明：Knowledge Catalog 中对 BigQuery 管道的数据血缘上报现默认关闭，需在 workflow_settings.yaml 里把 lineage.enabled 设为 true 才会启用；该能力最早在 11 月 12 日宣布且当时标为 GA。同日的另一条特性是 BigQuery 生成式 AI 函数新增 gemini-helium 模型支持并已 GA。<br><b>对数据平台的影响：</b> 治理侧的默认行为变了：依赖血缘图做影响分析、合规审计或故障溯源的项目，沿用默认配置会出现血缘缺口，且这类缺失通常不会报错，往往到追溯时才发现。配置入口明确，但公告未给存量管道是否需要重新部署、历史血缘是否保留与区域适用范围；把 lineage.enabled 纳入 Dataform 工程模板与版本控制，是当下最直接的应对。</div>
+</div>
+  </div>
+
+  <!-- Section C: Views & Research (People & Views + Analyst Insights 合并) -->
+  <div class="section">
+    <div class="section-header">
+      <span class="badge badge-c">C</span>
+      <h2>Views & Research</h2>
+    </div>
+    <div class="item">
+    <h3>国家数据局：国家数据基础设施建设行动计划征求意见，把智能体用数写进六项能力</h3>
+    
+    <div class="body"><b>来源：</b> <a href="https://www.nda.gov.cn/sjj/hdjl/yjzq/yjzqform/list/index_pc.html?code=ff808081-a22a1167-01a2-91ce04d0-5e1f">国家数据局综合司公告（12 月 20 日）</a><br><b>核心观点：</b> 12 月 20 日国家数据局综合司就《国家数据基础设施建设行动计划（公开征求意见稿）》公开征求意见，截止 12 月 26 日。文件提出「十五五」分两步：三年夯基，到 2028 年开展试点试验、完善技术标准体系、率先覆盖重点行业；两年提质，到 2030 年实现更广覆盖与按需互联，初步形成国家数据基础设施体系。架构上完善「3+6+N」：共享互联、运行监测、监督协调三大基础，可信流通、高效供给、加工治理、赋能人工智能、跨境流动、共性支撑六大能力。与数据平台直接相关的是「加快构建适配人工智能的数据服务能力」：推进技术标准、业务流程与服务接口的适应性改造，规范数据筛选、校验与评级，构建基于数据基础设施的智能体运行框架，提供规则编排、动态授权、过程核验与反馈修正，并建衔接数据资源与模型训推环境的数据管线。另提出统一目录标识、统一身份登记、统一接口要求，探索数算模一体化与可信公共云、词元工厂，合理把控投资规模、鼓励社会资本参与。<br><b>映射到数据平台的判断：</b> 政策口径把智能体的权限与核验放进数据基础设施，而不是留给上层应用各自实现：统一身份、统一接口与动态授权一旦成为接入要求，目录、权限模型与审计留痕会成为平台选型的硬指标，任务级数据管线也可能从厂商能力变成公共接口。文件同时把「合理把控投资规模」与「鼓励社会资本参与」并列，采购节奏更可能按试点与场景清单推进。必须标明状态：这是公开征求意见稿，不是正式发布的行动计划，2028/2030 为阶段目标，技术标准、投资规模与落地清单均待后续文件确认，不宜当作已生效的合规要求。</div>
+</div>
+<div class="item">
+    <h3>Gartner Rita Sallam：数据、业务上下文与治理才是最容易被漏算的成本</h3>
+    
+    <div class="body"><b>来源：</b> <a href="https://www.cfodive.com/news/scaling-ai-requires-new-cost-playbook-gartner-says/886363/">CFO Dive（12 月 18 日，媒体报道）</a><br><b>核心观点：</b> Gartner 新报告提出，企业把 AI 从单点应用扩到自主智能体工作流后，月度账单与事后报告不再够用，需要在运行时实时追踪支出、设定消耗上限并把支出与业务价值对齐。高级分析师 Rita Sallam 在邮件回复中说「Most organizations still struggle to connect AI spending to business value, making it difficult to make precise investment decisions」；她指出简单问答只需少量步骤、复杂智能体工作流可能需要数千次，单个 token 价格下降并不等于单任务成本下降，并明确「The biggest overlooked costs are in foundations such as data, business context and governance」。Gartner 2025 年调研中超过一半组织表示缺乏管理 AI 成本的工具或实践；建议组建财务、采购、工程、运营与 AI 团队的跨职能 AI FinOps，把成本归因到用户、工作流与业务单元，并设置支出限额、限制单任务算力与关键动作审批。报道还引述沃顿商学院与埃森哲上月一项研究：规模相近的两家公司，35 个智能体的组合五年成本可差三倍以上，差异来自任务复杂度、数据需求与智能体承担的工作占比。<br><b>映射到数据平台的判断：</b> 把成本单位从 token 换成任务，等于要求把模型调用、检索、查询消耗、治理与人工复核拼成一条可审计的执行轨迹，这正是数仓、目录与网关账单需要对齐的地方；此前的请求级成本追踪多停留在网关或某一层系统表，跨层归因尚无统一口径，任务级计价也会把采购谈判从单价推向验收标准。也要划清信源边界：本条依据 12 月 18 日媒体报道与记者获得的邮件评论，未见 Gartner 报告原文，报告出版日期、样本构成与预测模型未公开；沃顿与埃森哲研究为建模组合，不是客户实际账单，不宜当作选型基准。</div>
+</div>
+  </div>
+
+  <!-- Section D: Capital & Corporate -->
+  <div class="section">
+    <div class="section-header">
+      <span class="badge badge-d">D</span>
+      <h2>Capital & Corporate</h2>
+    </div>
+    <!-- 使用 funding-tag 类标注类型 -->
+    <!-- <span class="funding-tag tag-funding">投融资</span> -->
+    <!-- <span class="funding-tag tag-earnings">财报发布</span> -->
+    <!-- <span class="funding-tag tag-ipo">IPO</span> -->
+    <!-- <span class="funding-tag tag-ma">收购兼并</span> -->
+    <div class="item">
+    <h3></h3>
+    
+    <div class="body">今日无合格信息。</div>
+</div>
+  </div>
+
+  <!-- Section E: Watchlist -->
+  <div class="section">
+    <div class="section-header">
+      <span class="badge badge-e">E</span>
+      <h2>Watchlist</h2>
+    </div>
+    <div class="item">
+    <h3>【跟踪】Confluent Lightning Tables 补齐规格清单，聚合与关联查询仍未开放</h3>
+    
+    <div class="body"><b>来源：</b> <a href="https://www.confluent.io/blog/introducing-lightning-tables/">Confluent 官方博客（12 月 18 日）</a><br><b>为什么值得继续看：</b> 12 月 18 日官方博客详述 Lightning Tables：托管服务层把 Kafka topic 变成只读表，新记录在提交后 100 ms（p50）内可查，单 topic 最高 10 MB/s，数据存内存与对象存储，沿用 Schema Registry 的 topic schema 跟随变更、沿用既有 RBAC，且保留期与 topic 独立；GA 可从 Cloud Console SQL 编辑器、Lightning Tables API（同步/异步）、CLI、JDBC 驱动以及 Real-Time Context Engine（MCP server）查询，限于单表只读 SQL，支持键查找、过滤、排序与 AND/OR 谓词，不支持 join 与聚合。可用 11 个 AWS 区域、Basic/Standard/Enterprise/Dedicated 集群，网络覆盖公网、VPC peering、Transit Gateway 与 PrivateLink。博客明确 GA 是 11 月 4 日 Current 旧金山大会上宣布的，本次是规格与限制的说明，不是新发布。<br><b>需要等待什么信号确认：</b> 按发布时间回溯，GA 事件落在窗口外，本条按跟踪收录，不作为当日新功能。要等聚合与关联查询开放、AWS 之外云与区域覆盖、读写负载下的尾时延与计费口径，以及 Real-Time Context Engine 的智能体调用权限与审计样本；在拿到这些之前，100 ms（p50）与 10 MB/s 是厂商口径说明，不宜直接当作自有事件流的容量承诺。</div>
+</div>
+<div class="item">
+    <h3>【降级】腾讯云 TDSQL Nexa Lakebase 年度产品材料披露四引擎架构与百余客户</h3>
+    
+    <div class="body"><b>来源：</b> <a href="https://m.10jqka.com.cn/20261219/c683065158.shtml">金猿产品展材料（12 月 19 日，同花顺转载）</a><br><b>为什么值得继续看：</b> 12 月 19 日公开的产品展材料把 TDSQL Nexa Lakebase 的架构讲得较完整：宽表、分析、搜索与 AI 计算四类引擎由核心引擎编排，NTS 引擎负责异构索引构建与数据同步；兼容 MySQL、Elasticsearch、OpenSearch 生态接口，提供 SQL、HTTP 与 MCP 接入，上层有 Nexa Ontology 与 Nexa Pipeline，底层基于 COS 存 Lance、Iceberg 开放表格式并经 GooseFS/CFS 加速。AI 计算引擎覆盖文档解析、视频抽帧、去重、脱敏、推理打标与 Embedding，算子结果可直接写入搜索与宽表引擎；材料称已服务超过 100 家客户，并给出智能驾驶训练数据链路的场景说明。<br><b>需要等待什么信号确认：</b> 这是年度奖项产品展材料而非新版本公告，按降级收录：所述能力为 2026 年全年建设成果，发布日期与产品可用状态、区域、计费和服务规格未给，超过 100 家客户与场景收益均为厂商口径。要等官方发布说明、公测或商用状态、引擎间一致性与权限模型文档、开放表格式的外部引擎兼容清单，以及 MCP 接入的授权与审计口径；在此之前不宜把它当作当期产品变化或选型依据。</div>
+</div>
+  </div>
+
+  <div class="footer">
+    <p>Powered by Data+AI Daily Brief</p>
+    <p>信息截至北京时间 2026-12-21 08:00</p>
+  </div>
+
+</div>
+</body>
+</html>
