@@ -14314,6 +14314,86 @@
       "source": "Yahoo Finance：Dynamite Blockchain Corp. Acquires 10% Stake in SUBT3RRA AI Data Centers Inc.（12 月 24 日）",
       "url": "https://finance.yahoo.com/technology/ai/articles/dynamite-blockchain-corp-acquires-10-100050239.html",
       "conf": ""
+    },
+    {
+      "date": "2026-12-28",
+      "vendor": "AWS",
+      "module": "专题",
+      "title": "Apache Polaris 1.10.0 把令牌绑定到 realm，并把血缘与指标报告纳入权限",
+      "summary": "来源： Apache Polaris 1.10.0 变更记录（12 月 25 日发布）摘要： 12 月 25 日正式发布的 1.10.0 在变更记录中列出多项边界调整：Polaris 签发的令牌新增 polaris-realm claim 并绑定签发 realm，提交到其它 realm 会被拒绝；新增 TABLE_READ_LINEAGE、TABLE_INGEST_LINEAGE、VIEW_READ_LINEAGE、VIEW_INGEST_LINEAGE 四项血缘权限与 TABLE_READ_METRICS，Table Metrics Reports REST API 进入 beta；Cloudflare R2 本地签发临时凭证、GCS 分层命名空间桶的父目录创建开关、Cassandra 持久化后端 beta 与 NoSQL index format v2 同批交付。升级说明同时写明：滚动升级期 NoSQL 页令牌格式变化会让旧版令牌返回 400，realm 绑定要等全部节点升级且旧令牌过期后才完全生效；AWS endpoint 必须是绝对 http/https URI，Ranger 部署须重新导入 service definition。为什么对数据平台重要： 目录层的权限模型从能不能读表扩到能不能读血缘、能不能读指标、令牌属于哪个 realm，凭证签发的边界也交给服务端配置。升级因此不再是单纯替换构建产物：滚动期间的令牌与页令牌兼容性成了可用性依赖，目录升级要与客户端、Ranger/OPA 策略、云凭证配置一起排期。对把 Iceberg REST catalog 当共享底座的团队，beta 标记的 R2 凭证签发、Cassandra 后端与指标报告接口不宜按 GA 计入选型。",
+      "source": "Apache Polaris 1.10.0 变更记录（12 月 25 日发布）",
+      "url": "https://github.com/apache/polaris/blob/apache-polaris-1.10.0/CHANGELOG.md",
+      "conf": ""
+    },
+    {
+      "date": "2026-12-28",
+      "vendor": "Oracle",
+      "module": "专题",
+      "title": "Bytebase dbhub 同日两版把主体授权与调用归因压进数据库接入层",
+      "summary": "来源： GitHub：dbhub v2.8.0 发布说明（12 月 27 日）摘要： v2.8.0 的变更列表里有四条方向一致的改动：工具注册接受 filter，把工具存在与谁能看到工具拆开；HTTP 传输按 principal 控制工具可见性；把 principal 的调用归属写进 tag、trace 与 log；在每种 SQL 引擎上测试一次调用在会话里留下了什么。同日 v2.9.0 把 MySQL 与 MariaDB 的只读检查改由 Omni 承担，一个 Go 写的 WebAssembly 适配器随包分发，返回语句事实，访问策略仍由 TypeScript 侧掌握。官方 Access Control、Query Attribution 与 Read-Only Mode 文档给出的边界很直接：只读模式是护栏而非权限边界，一个连接最终能做什么由数据库账号决定；只要定义了 principal，HTTP 认证就会自动打开，未授权工具与工具不存在的回答完全一致。为什么对数据平台重要： 多个智能体共用一个数据库账号时，账号层做不到按主体区分，工具层的可见性、语句标签与会话痕迹就成了唯一还能追责的地方。把这层能力前移也把配置责任交给使用方：换成能力更强的工具后默认并非只读，主体定义会改变服务暴露面，各引擎的标签落点也不一致（Oracle 用会话 MODULE/ACTION，ClickHouse 用 log_comment）。治理方案不能只写最小权限账号，还要写清归因字段落在哪个系统视图、谁能看到这些痕迹。",
+      "source": "GitHub：dbhub v2.8.0 发布说明（12 月 27 日）",
+      "url": "https://github.com/bytebase/dbhub/releases/tag/v2.8.0",
+      "conf": ""
+    },
+    {
+      "date": "2026-12-28",
+      "vendor": "其他",
+      "module": "技术",
+      "title": "qData 主数据平台开源版 v1.1.0 把审批、任务与分发口径收进同一套模型",
+      "summary": "来源： Gitee：qData-mdm v1.1.0 发行版（12 月 25 日 14:52）摘要： 千桐科技 12 月 25 日 14:52 发布 v1.1.0，同版本 README 标注技术栈为 JDK 1.8+、Spring Boot 2.5.15、Vue 3.5.21，许可证为 Apache License 2.0 with additional project terms（移除品牌、白标、OEM 或再打包需单独商业授权）。能力表覆盖七类：多源汇入与源记录版本跟踪；共享模型与自动标识；跨系统去重合并；十类以上质量检查与整改任务；生命周期与版本历史；主数据分发与只读 REST API；行、字段、操作级权限与审计。其中去重合并由用户裁决冲突、经质量检查与审批形成可追溯主记录，质量检查可按需或定时运行并指派整改任务，发布模型后才生成可配置 filters、response fields 与 access grants 的只读 API，并按目标端映射字段推送全量或增量数据集。对数据平台的影响： 主数据治理的边界从建模型扩到审批流、整改任务、只读接口与分发配额，选型时可直接对照这七项与既有目录、BI、身份系统的对接成本。附加许可条款把白标和再打包单独划出，作为内部平台组件二次分发前要先确认授权范围。发行版页只给出提交信息与源码包，没有结构化发布说明和升级清单，版本差异难以逐项对账，宜先在测试环境按能力表跑一遍再谈替换。",
+      "source": "Gitee：qData-mdm v1.1.0 发行版（12 月 25 日 14:52）",
+      "url": "https://gitee.com/qiantongtech/qData-mdm/releases/tag/v1.1.0",
+      "conf": ""
+    },
+    {
+      "date": "2026-12-28",
+      "vendor": "其他",
+      "module": "技术",
+      "title": "rqlite v10.11.1 修复只读权限用户可创建临时视图的中危漏洞",
+      "summary": "来源： GitHub：rqlite v10.11.1 发布说明（12 月 27 日）摘要： 发布说明明确本版本修复一个中危安全漏洞：拥有 query-only 权限的用户可以构造查询创建临时视图，主数据库不会受影响，但所有用户的查询结果可能被改变；使用 Permissions 的用户应当升级。本版本不含新功能，另有五项实现变更与修复：默认快照 autoreap 阈值恢复为 8、增量快照前显式移除 clean snapshot 文件、优化 WAL 压缩、禁止修改 query_only 的值、Monitoring 页补充 Autoreap 时序信息。对数据平台的影响： 把只读当作权限边界的部署要按会话级属性重新验一遍：只读账号能否改变共享查询语义，取决于引擎是否允许会话级临时对象与配置变更。这同时给数据库接入代理与只读工具链提供了可复用的验收项——不只看拦截了哪些语句，还要检查调用在会话里留下了什么。发布方未给出 CVE 编号与受影响版本范围，升级优先级宜按是否启用权限体系判断。",
+      "source": "GitHub：rqlite v10.11.1 发布说明（12 月 27 日）",
+      "url": "https://github.com/rqlite/rqlite/releases/tag/v10.11.1",
+      "conf": ""
+    },
+    {
+      "date": "2026-12-28",
+      "vendor": "国家数据局",
+      "module": "机构",
+      "title": "国家发展改革委、国家数据局：把国家数据基础设施建设行动计划列入明年重点工作",
+      "summary": "来源： 国家发展改革委：2027年全国数据工作会议在京召开（12 月 26 日）核心观点： 12 月 25 日会议、12 月 26 日官网发布。郑栅洁要求聚焦数据要素转化利用，持续抓好高质量数据集建设、加快培育全国一体化数据市场，并细化数据安全规则、健全新技术新业态安全治理框架。刘烈宏把 2027 年定为「数智驱动 数据要素价值释放提升年」，称 2026 年在成立世界数据组织、组建国家数据集团、建设应用「一表通」系统三方面取得突破。九方面重点工作中与基础设施直接相关的包括：以授权运营为重点推动公共数据资源开发利用并建立开发利用责任制、组织制定《国家数据基础设施建设行动计划》、继续深入实施可信数据空间发展行动计划、大力推进行业高质量数据集建设与数据标注先行先试、深化国家数据集团和各级数据集团协同发展，以及以重大规划和重大项目支撑价值释放全链条。映射到数据平台的判断： 政策侧把数据集、授权运营、可信数据空间、数据集团与重大项目绑成一条落地链，明年国内数据平台的采购口径会更依赖公共数据授权运营责任制与行业高质量数据集的具体标准，而非泛化的湖仓能力清单。但会议稿是任务部署，未给时间表、投资规模、技术标准文本或试点名单，短期不宜当作可验收的产品或合规要求；行动计划正式稿与配套标准出台前，架构决策仍应留出接口与授权口径的可替换空间。",
+      "source": "国家发展改革委：2027年全国数据工作会议在京召开（12 月 26 日）",
+      "url": "https://www.ndrc.gov.cn/fzggw/wld/zsj/zyhd/202612/t20261226_1410825.html",
+      "conf": ""
+    },
+    {
+      "date": "2026-12-28",
+      "vendor": "其他",
+      "module": "技术",
+      "title": "【跟踪】Apache Polaris 1.10.0 交付形态齐了，滚动升级与生态跟进仍待验证",
+      "summary": "来源： GitHub：Apache Polaris 1.10.0 Release（12 月 25 日）为什么值得继续看： 12 月 25 日的 Release 页给出源码与二进制发行包、Helm chart 包、Docker Hub 镜像 apache/polaris:1.10.0 与 apache/polaris-admin:1.10.0、Maven Central 构件，全部以 GPG 签名并附 SHA-512 校验；官方下载页把该版本标为 12 月 25 日发布。能交付的构件已经齐备，但这是一次带令牌 claim、页令牌格式与凭证签发扩展的升级，构件可用不等于存量集群可以平滑滚动过去；本条与 A1 的差别在于看交付与验证责任，而非能力与权限清单。需要等待什么信号确认： 等各引擎插件与托管目录服务公布 1.10.0 的兼容范围与升级窗口；等 R2 凭证签发、Cassandra 后端、Table Metrics Reports API 三个 beta 项转正以及区域、计费口径；等首批滚动升级中 realm 绑定与旧页令牌被拒的故障样本、回退方式，以及自定义 authorizer 工厂改签名后的迁移说明是否被验证。",
+      "source": "GitHub：Apache Polaris 1.10.0 Release（12 月 25 日）",
+      "url": "https://github.com/apache/polaris/releases/tag/apache-polaris-1.10.0",
+      "conf": ""
+    },
+    {
+      "date": "2026-12-28",
+      "vendor": "腾讯",
+      "module": "技术",
+      "title": "【降级】WodenBase 正式发布的基准与许可口径都还需要一手复核",
+      "summary": "来源： 腾讯云开发者社区：WodenBase 正式发布：一个引擎，把事务、分析、向量和图装到了一起（12 月 24 日）为什么值得继续看： 12 月 24 日 19:26 的发布文把 WodenBase 描述为 Rust 编写、按 Apache 2.0 开源、兼容 MySQL 8.0.46 的单二进制数据库：应用走 MySQL 协议、服务走 REST SQL、Agent 走 MCP，三种入口落到同一 SQL 引擎，下挂 MVCC/WAL/B-tree 事务存储、并行向量化分析执行与全文、向量、图检索；版本串为 8.0.46-wodenbase-1.1.4-20261222。文中给出 sysbench 点查 1.94×、TPC-H 派生 23.83×、TPC-DS 派生 42.84× 与 Cohere 1M 向量 5121 qps、Recall@100 94.741% 等厂商自测数值。仓库侧另有 1.1.5 与 1.2.0 两个 release，分别落在 12 月 25 日 07:51 与 12 月 28 日 09:03，恰在本期窗口起点前与终点后。需要等待什么信号确认： 原始发布日期 12 月 24 日早于本期窗口起点，按降级收录。要等仓库与官网给出结构化发布说明、许可文件原文（第三方仓库快照把许可记为 Custom license / NOASSERTION，与文中 Apache 2.0 不一致）、基准脚本与机器配置，以及第三方或客户自有负载的复现；在此之前这些倍数只视作厂商自测，不进入选型依据。[补录 12-24]",
+      "source": "腾讯云开发者社区：WodenBase 正式发布：一个引擎，把事务、分析、向量和图装到了一起（12 月 24 日）",
+      "url": "https://cloud.tencent.com/developer/article/2820588",
+      "conf": ""
+    },
+    {
+      "date": "2026-12-28",
+      "vendor": "其他",
+      "module": "技术",
+      "title": "【跟踪】Apache Kafka 维护线连出候选版，正式发布与升级清单尚未落地",
+      "summary": "来源： GitHub：Apache Kafka 3.9.3-rc3（12 月 25 日）为什么值得继续看： 仓库发布记录显示 12 月 24 日先出 4.4.1-rc0、4.4.1-rc1 与 3.9.3-rc2，12 月 25 日再出 3.9.3-rc3，两条维护线在同一周末连续放出候选版。这类 RC 是社区投票与验证用构件，不是正式版本，发布页本身也没有面向使用方的升级说明。对把 Kafka 当作实时数据底座的平台团队，此刻值得留意的是维护线节奏与投票进度，而不是改生产版本。需要等待什么信号确认： 等社区投票结果、正式 release 公告与变更清单，尤其是 3.9.3 的缺陷修复范围、4.4.1 的兼容性说明、客户端与连接器版本对照，以及滚动升级是否需要停机；在此之前候选版只适合进测试环境。",
+      "source": "GitHub：Apache Kafka 3.9.3-rc3（12 月 25 日）",
+      "url": "https://github.com/apache/kafka/releases/tag/3.9.3-rc3",
+      "conf": ""
     }
   ],
   "archive": [
@@ -14515,7 +14595,8 @@
     "2026-12-22",
     "2026-12-23",
     "2026-12-24",
-    "2026-12-25"
+    "2026-12-25",
+    "2026-12-28"
   ],
   "monthly": [
     {
