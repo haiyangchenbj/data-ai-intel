@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Data+AI 全球日报 | 2026-12-29</title>
+<style>
+  :root {
+    --primary: #1a73e8;
+    --primary-light: #e8f0fe;
+    --accent: #ea4335;
+    --bg: #f8f9fa;
+    --card-bg: #ffffff;
+    --text: #202124;
+    --text-secondary: #5f6368;
+    --border: #dadce0;
+    --green: #34a853;
+    --orange: #fbbc04;
+    --purple: #9334e6;
+    --teal: #00897b;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.7;
+    padding: 20px;
+  }
+  .container { max-width: 900px; margin: 0 auto; }
+
+  /* Header */
+  .header {
+    background: linear-gradient(135deg, #1a73e8 0%, #0d47a1 100%);
+    color: white;
+    padding: 32px 40px;
+    border-radius: 16px;
+    margin-bottom: 24px;
+    box-shadow: 0 4px 20px rgba(26, 115, 232, 0.3);
+  }
+  .header h1 { font-size: 26px; font-weight: 700; margin-bottom: 4px; }
+  .header .date { font-size: 14px; opacity: 0.85; }
+
+  /* Summary Box */
+  .summary-box {
+    background: var(--card-bg);
+    border-left: 4px solid var(--accent);
+    border-radius: 12px;
+    padding: 28px;
+    margin-bottom: 24px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+  }
+  .summary-box h2 { font-size: 18px; color: var(--accent); margin-bottom: 16px; }
+  .summary-box ol { padding-left: 20px; }
+  .summary-box li { margin-bottom: 8px; font-size: 15px; }
+  .summary-box .verdict {
+    background: var(--primary-light);
+    padding: 12px 16px;
+    border-radius: 8px;
+    margin-top: 16px;
+    font-size: 14px;
+    color: var(--primary);
+    font-weight: 500;
+  }
+
+  /* Section */
+  .section {
+    background: var(--card-bg);
+    border-radius: 12px;
+    padding: 28px;
+    margin-bottom: 20px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+  }
+  .section-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 20px;
+    padding-bottom: 12px;
+    border-bottom: 2px solid var(--border);
+  }
+  .section-header .badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    border-radius: 8px;
+    font-weight: 700;
+    font-size: 14px;
+    color: white;
+  }
+  .badge-a { background: var(--accent); }
+  .badge-b { background: var(--primary); }
+  .badge-c { background: var(--green); }
+  .badge-d { background: var(--teal); }
+  .badge-e { background: var(--orange); }
+  .section-header h2 { font-size: 18px; font-weight: 600; }
+
+  /* Item */
+  .item {
+    padding: 16px 0;
+    border-bottom: 1px solid #f0f0f0;
+  }
+  .item:last-child { border-bottom: none; }
+  .item h3 {
+    font-size: 16px;
+    font-weight: 600;
+    margin-bottom: 8px;
+    color: var(--text);
+  }
+  .item .source {
+    font-size: 13px;
+    color: var(--text-secondary);
+    margin-bottom: 8px;
+  }
+  .item .source a { color: var(--primary); text-decoration: none; }
+  .item .source a:hover { text-decoration: underline; }
+  .item .body { font-size: 14px; line-height: 1.7; color: #3c4043; }
+  .item .impact {
+    background: #f0f7ff;
+    padding: 10px 14px;
+    border-radius: 8px;
+    margin-top: 10px;
+    font-size: 13px;
+    color: #1a56db;
+  }
+
+  /* 投融资特殊样式 */
+  .funding-tag {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 4px;
+    font-size: 12px;
+    font-weight: 600;
+    margin-right: 6px;
+  }
+  .tag-funding { background: #fce4ec; color: #c62828; }
+  .tag-earnings { background: #e3f2fd; color: #1565c0; }
+  .tag-ipo { background: #f3e5f5; color: #7b1fa2; }
+  .tag-ma { background: #e8f5e9; color: #2e7d32; }
+
+  /* Footer */
+  .footer {
+    text-align: center;
+    padding: 20px;
+    font-size: 12px;
+    color: var(--text-secondary);
+  }
+
+  /* Responsive */
+  @media (max-width: 640px) {
+    body { padding: 12px; }
+    .header { padding: 24px; }
+    .header h1 { font-size: 22px; }
+    .section, .summary-box { padding: 20px; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <div class="header">
+    <h1>📊 Data+AI 全球日报</h1>
+    <div class="date">2026-12-29 · 严格只包含过去24小时信息</div>
+  </div>
+
+  <!-- 根据实际日报内容填充以下模板 -->
+
+  <div class="summary-box">
+    <h2>🔥 今日最重要的3个变化</h2>
+    <ol>
+      <li>持久性的成本开始由日志落盘方式决定</li>
+      <li>数据治理能力正被安全平台整包收编</li>
+      <li>可信流通从搭系统转向跨主体互联</li>
+    </ol>
+    <div class="verdict">
+      <strong>总判断：</strong>这三条主线都不在功能清单上：一份副本被不跑数据库的日志接收进程替掉，数据发现与访问治理并进安全套件，可信空间由单系统验证走向跨企业互联。共同改的是谁承担故障切换、谁出具授权举证，厂商给的多是自测数字；把切换演练与责任条款列进验收项更实在。
+    </div>
+  </div>
+
+  <!-- Section A: Top Signals -->
+  <div class="section">
+    <div class="section-header">
+      <span class="badge badge-a">A</span>
+      <h2>Top Signals</h2>
+    </div>
+    <div class="item">
+    <h3>ClickHouse 开源 WalListener，用一个日志接收进程替掉第二个 PostgreSQL 备节点</h3>
+    
+    <div class="body"><b>来源：</b> <a href="https://clickhouse.com/blog/inside-wallistener-open-source-technical-deep-dive">ClickHouse 官方博客：Inside WalListener（12 月 28 日）</a><br><b>摘要：</b> 12 月 28 日开源的技术长文给出实现细节：WalListener 用 Rust 写成、按 Apache 2.0 发布，主库把备节点与监听器当作 ANY 1 同步确认组，任一落盘即确认提交；它不解析 WAL，只把数据大小换算成日志序号，写出与 PostgreSQL 相同的 16 MiB 分段，一次提交的代价是本地 NVMe 上一次写加一次 fsync。备节点健康时攒批刷盘，备节点不能确认事务时切到独占确认模式逐帧 fsync。官方实测表给出 64 vCPU 批量插入下攒批 368 MB/s、0.46 vCPU、3536 IOPS、每秒 343 次 fsync，独占确认 381 MB/s、0.51 vCPU、8753 IOPS、每秒 2915 次 fsync；小事务负载分别为 1.3 与 1.4 MB/s。监听器在 Kubernetes 上以 StatefulSet 按一库一 Pod 运行，共享节点本地 NVMe 且位于与主从不同的可用区；尾部 WAL 由 wal-rus 归档到 S3 或 GCS，主库失联超过 30 秒主动上传，磁盘超出预算时继续写但暂停确认。<br><b>为什么对数据平台重要：</b> 跨可用区零数据丢失的常见做法是两台完整备节点，这里把第二个备节点换成只写日志的轻量进程，把提交确认路径与数据库实例解耦，省下的是一整份数据副本和一套引擎进程。但故障切换仍依赖控制面请求上传尾部 WAL 并让备节点回放，验收不能只看厂商自测的 CPU 与 IOPS，还要覆盖「备节点落后且主库同时失效」的组合场景。不解析 WAL 换来跨 PostgreSQL 版本兼容，代价是撕裂分段与尾部零填充只能交给回放时逐条校验；这些数字来自 ClickHouse 自有测试环境，尚无第三方复现。</div>
+</div>
+<div class="item">
+    <h3>Proofpoint 完成约 63 亿美元收购 Varonis，把数据发现与治理并进智能体安全平台</h3>
+    
+    <div class="body"><b>来源：</b> <a href="https://www.globenewswire.com/news-release/2026/12/28/3427723/35374/en/proofpoint-completes-acquisition-of-varonis.html">GlobeNewswire：Proofpoint Completes Acquisition of Varonis（12 月 28 日）</a><br><b>摘要：</b> 12 月 28 日 09:16 ET 的一手新闻稿宣布完成全现金交易，作价约 63 亿美元；Proofpoint 把自身在人与智能体如何接触数据上的防护，与 Varonis 发现、治理和保护数据的能力合到一个平台，目标是把「有什么数据、谁能访问、数据在云与协作及 AI 工作流中如何流动」串起来。合并后公司称约 35 亿美元 ARR、服务超 1.6 万家企业与数百万组织，并自述为全球第三大纯网络安全软件公司；Ontario Teachers' Pension Plan 与 Lunate 借本次交易取得少数股权，Thoma Bravo 仍是多数股东。Varonis 普通股已从纳斯达克停止交易、转为私有公司，双方开始整合业务与上市路径；新闻稿未披露客户迁移条款或 Varonis 独立产品线的存续时间。<br><b>为什么对数据平台重要：</b> 数据分类、访问权限治理与异常行为检测被并入以人和智能体为入口的安全套件，买方比较的对象会从独立数据治理工具移向安全平台内的一组能力，目录与权限策略的对接面、API 和许可方式都可能随整合重排。对已用 Varonis 做数据目录与权限收敛的团队，眼下最该问的是整合期的产品边界、现有合同与接口兼容性，而不是新平台的功能清单；约 35 亿美元 ARR 与 1.6 万家企业均为公司自述口径，本次交割稿没有给客户侧的过渡安排。</div>
+</div>
+<div class="item">
+    <h3>中国节能发布可信数据空间 2.0 与绿色账户大数据平台，二十家央企启动数据互联互通工程</h3>
+    
+    <div class="body"><b>来源：</b> <a href="https://www.cecep.cn/cecep/news/jtxw/2026/12/I1587183117402112000.html">中国节能官网：发布 AI+ 专项行动系列成果（12 月 28 日）</a><br><b>摘要：</b> 12 月 28 日云端发布会上，立足国家数据基础设施行业功能节点定位的悉数通节能环保行业可信数据空间 2.0，在已正式上线的 1.0 基础上完成密态计算、可信存证等流通控制技术升级，阶段由系统搭建和场景验证转向互联互通与生态运营。中节能大数据有限公司自研的绿色账户大数据平台归集分散能耗碳排放数据形成碳排放一本账，面向园区与企业输出环境合规指引、碳足迹核算、ESG 报告编制与绿色金融对接，并探索「央企投资、政府监管、市场反哺」运营模式：邯郸完成数据汇聚模式验证，正推进南京城市级多源数据融合与河北、辽宁省域复制。中国节能联合国家数据集团发起、20 家中央企业参与的绿色低碳领域数据互联互通工程同时启动；同批发布的悉数·清宇称端到端问数准确率由 31.3% 提升至 85%，属厂商口径。<br><b>为什么对数据平台重要：</b> 可信数据空间从单点上线走向跨主体互联，架构问题变成密态计算与可信存证的接口、跨央企身份与授权、以及数据集和模型复用的规则，采购口径也会从「是否支持可信空间」转向「能不能与已有目录和权限体系对上」。但工程启动稿没给技术标准、接口规范、时间表与验收口径，20 家央企的参与范围与数据共享边界也未量化，短期不宜当作可对接的产品能力；绿色账户平台的城市与省域复制，是可用来观察成本与运营口径是否成立的外部样本。</div>
+</div>
+  </div>
+
+  <!-- Section B: Product & Tech -->
+  <div class="section">
+    <div class="section-header">
+      <span class="badge badge-b">B</span>
+      <h2>Product & Tech</h2>
+    </div>
+    <div class="item">
+    <h3>SQLark V4.6 新增 SQL Server 迁移达梦，并让百灵 Agent 接入第三方与本地模型</h3>
+    
+    <div class="body"><b>来源：</b> <a href="https://www.cnblogs.com/sqlark/p/24099070">SQLark 百灵连接：V4.6 更新公告（12 月 28 日 13:52）</a><br><b>摘要：</b> 12 月 28 日 13:52 的更新说明称这是今年最后一更：新增 SQL Server 迁移至达梦，加上原有 Oracle、MySQL、PostgreSQL，提供向导式评估、实施、校验全流程，按对象依赖一键选择迁移顺序，称一次迁移成功率达 95% 以上、已帮 39+ 行业与 100+ 家企业完成 TB 级项目迁移。百灵 Agent 除内置 Qwen3.5-122B-A10B 与 GLM-5.3-Flash 外，支持接入 DeepSeek、腾讯云、阿里云、MiniMax、Kimi、智谱等在线模型及本地部署模型，并把对象检索扩到全部对象类型，把表、视图、触发器的 DDL、依赖与注释加入推理上下文。数据导入从 V4.6 起对 Pro 版不限文件大小（此前 TXT/CSV/JSON/XML 为 100MB、XLSX/XLS 为 20MB）；SQL 编辑器新增两种按名称引用的变量写法（美元符号加花括号、方括号），覆盖达梦、Oracle、MySQL、PostgreSQL、SQL Server、OceanBase MySQL 模式及 TiDB。<br><b>对数据平台的影响：</b> 国产化迁移工具把成功率、对象依赖排序与智能体上下文打包成可核对清单，选型时能拿「一次成功率 95% 以上」去对照自有库的对象类型覆盖率和失败样本，而不是听功能列表。内网接入自有模型把模型选择权交回使用方，但也意味着 DDL、注释等元数据进入推理链路，先要确认数据边界与日志留痕；导入限额与变量语法的变更会影响既有脚本和批处理作业。成功率、行业与客户数均为厂商自测口径，公告未附第三方复现或失败案例清单。</div>
+</div>
+<div class="item">
+    <h3>Teable 12 月 28 日更新把容量提醒、审计归因与自托管迁移恢复写进变更清单</h3>
+    
+    <div class="body"><b>来源：</b> <a href="https://help.teable.io/zh/changelog">Teable 官方更新日志：2026-12-28</a><br><b>摘要：</b> 12 月 28 日条目标为「应用仓库与审计日志优化」：保存版本时若应用仓库空间使用率超过 80% 会提醒，AI 可估算仅保留最新版本所需空间、找出占空间最多的文件，清理仍不足时建议把大文件移到数据表附件字段，且需用户同意才移动。修复应用写入旧版数据表的报错，审计日志与记录历史仍把更改归于对应应用用户；修复旧版数据表关联字段创建或复制失败；改进 BYODB 迁移失败后的恢复，重启服务不再在目标库重建已清理的空表、原空间仍可读写。变更清单另写明升到 V2 引擎后，升级前由 V1 引擎记录的操作无法再撤销或重做，自托管升级不会自动重算已有公式结果；同时修正舍入、对数、混合类型计数、日期比较、货币文本解析等计算，SEARCH 改为不区分大小写、COUNTALL 支持多参数、MID 首字符位置改为 1。<br><b>对数据平台的影响：</b> 自托管表格与应用平台把容量治理、审计归因和引擎升级的不可逆边界写进同一份清单，运维要据此复验升级排期：升级前操作不可撤销重做、已有公式结果不自动重算、MID 起算位置由 0 改为 1 会改变存量表达式。BYODB 迁移失败后能否继续在原空间读写，决定了一次失败尝试会不会演变成停机事故；这类条款比新功能更该进入升级前的验收项，尤其是把公式与审计日志接到下游报表的部署。</div>
+</div>
+<div class="item">
+    <h3>Databasus v3.87.0 把个人 API 令牌、无头账号设置与智能体备份技能一起交付</h3>
+    
+    <div class="body"><b>来源：</b> <a href="https://github.com/databasus/databasus/releases/tag/v3.87.0">GitHub：Databasus v3.87.0 Release（12 月 28 日）</a><br><b>摘要：</b> 12 月 28 日变更记录列出六项新增功能：agents 发布安装与备份技能、openspec 规划建库后的智能体技能与引导、api 发布交互式 API 文档并简化请求指引、cli 支持无头账号设置与 API 令牌签发、users 支持以个人 API 令牌管理 Databasus、openspec 规划个人令牌管理能力。修复项包括测试等待备节点流式传输标记后再提升、Docker 就绪与云探测超时恢复、桌面端 Windows 图标与控制台窗口；重构项明确「用户 API 契约只适用于一个版本」。同批交付 Docker 镜像 databasus/databasus:v3.87.0 与 ghcr 镜像（linux/amd64、arm64），以及 Windows、deb、rpm 等桌面安装包。<br><b>对数据平台的影响：</b> 数据库备份工具把「给智能体的操作技能」和「给人的令牌」拆成两条入口，令牌签发与无头账号设置让备份调度可以并入自动化流水线，同时把长期凭据保管、权限范围与审计留痕推给使用方。文档明确 API 契约只对单一版本有效，升级脚本不能假定跨版本兼容；发布说明没有给出智能体备份技能可调用的操作边界、失败回滚行为与令牌吊销方式，纳入生产前宜先在测试库把这几项跑通。</div>
+</div>
+  </div>
+
+  <!-- Section C: Views & Research (People & Views + Analyst Insights 合并) -->
+  <div class="section">
+    <div class="section-header">
+      <span class="badge badge-c">C</span>
+      <h2>Views & Research</h2>
+    </div>
+    <div class="item">
+    <h3>OceanBase 杨冰、杨传辉：非结构化数据要成为数据管理的一等公民</h3>
+    
+    <div class="body"><b>来源：</b> <a href="https://www.163.com/dy/article/LF91BTLL0514A42S.html">新闻晨报随申Hi：穹彻智能与 OceanBase 联合解题（12 月 28 日）</a><br><b>核心观点：</b> 12 月 28 日 21:21 刊发的采访与沟通会报道，属媒体转述的原始引语、未见公司正式文件。杨冰称过去企业管理的数据以结构化为主，今天视频、音频、文档、会议纪要等非结构化数据也要成为数据管理中的「一等公民」，与结构化数据统一管理和使用，仅靠传统交易型数据库已很难满足；他区分两类数据为「结构化数据是对现实世界的高度抽象，非结构化数据则是对现实世界的高度还原」。杨传辉称原始数据进入模型前要经过质检、打标、去重形成完整管线，OceanLake 用「多模表」以表结构和索引组织多模态信息，客户数据及业务逻辑对平台方不可见，并支持多云与企业本地部署。报道给出蚂蚁灵波实践中对象存储读取量减少 97%、千亿级标量与百亿级标签混合检索下 SQL 响应 P95 15.7 毫秒，均为厂商口径。<br><b>映射到数据平台的判断：</b> 把多模态数据纳入同一套表结构、索引与权限模型，意味着元数据、缓存和检索路径要按非结构化负载重新设计，而不是在交易库外挂一层向量服务；多云与本地部署、平台方不可见客户数据，是采购阶段可以写进合同的能力边界。不过 97% 与 15.7 毫秒来自单一客户实践与厂商自测，报道未给数据量、硬件配置与查询分布，跨行业复制前需要自有负载复验；这些说法仍是厂商对架构方向的判断，不是可验收的产品规格。</div>
+</div>
+  </div>
+
+  <!-- Section D: Capital & Corporate -->
+  <div class="section">
+    <div class="section-header">
+      <span class="badge badge-d">D</span>
+      <h2>Capital & Corporate</h2>
+    </div>
+    <!-- 使用 funding-tag 类标注类型 -->
+    <!-- <span class="funding-tag tag-funding">投融资</span> -->
+    <!-- <span class="funding-tag tag-earnings">财报发布</span> -->
+    <!-- <span class="funding-tag tag-ipo">IPO</span> -->
+    <!-- <span class="funding-tag tag-ma">收购兼并</span> -->
+    <div class="item">
+    <h3></h3>
+    
+    <div class="body">今日无合格信息。</div>
+</div>
+  </div>
+
+  <!-- Section E: Watchlist -->
+  <div class="section">
+    <div class="section-header">
+      <span class="badge badge-e">E</span>
+      <h2>Watchlist</h2>
+    </div>
+    <div class="item">
+    <h3>【跟踪】WalListener 仓库给出独立部署条件，故障切换与生态采纳仍待验证</h3>
+    
+    <div class="body"><b>来源：</b> <a href="https://github.com/ClickHouse/wal-listener">GitHub：ClickHouse/wal-listener 仓库 README</a><br><b>为什么值得继续看：</b> 本条与 A1 的差别在于看部署门槛与未闭合项，而非开源实现细节。README 写明可对任意 PostgreSQL 主库独立运行：主库设置 synchronous_standby_names 为 ANY 1 并放行客户端证书复制连接，还要给复制角色授予 pg_read_all_stats；接收端强制 mTLS 与 verify-full、按 DNS SAN 校验主库证书，控制 API 默认 8444 且必须 mTLS、没有明文 HTTP 模式，证书轮换需重启 Pod。管理接口提供 /metrics、/validate-shutdown 与 /batching，攒批窗口默认 2 毫秒，强制独占确认攒批会让每次提交多等约两倍窗口。Known gaps 明写独占确认模式下不延迟 SIGTERM 优雅停机，Pod 升级、驱逐或迁移会暂时让主库失去唯一同步确认者；项目以 Apache 2.0 许可发布。<br><b>需要等待什么信号确认：</b> 等优雅停机守卫落地以及 /validate-shutdown 是否被 Kubernetes 编排接入；等第三方 PostgreSQL 发行版或云厂商采用同一形态，判断这套做法会不会从厂商内部优化变成可移植的工程套路；等主库失效且备节点落后时尾部 WAL 上传、回放与提升的第三方演练，以及 CPU 与 IOPS 数字在多监听器共享 NVMe 场景下的复测。</div>
+</div>
+<div class="item">
+    <h3>【跟踪】OceanBase 与穹彻智能签下多模态数据底座合作，产品口径与客户验证仍待落地</h3>
+    
+    <div class="body"><b>来源：</b> <a href="https://www.thepaper.cn/newsDetail_forward_34803286">澎湃新闻：蚂蚁 OceanBase 与穹彻智能达成战略合作（12 月 28 日）</a><br><b>为什么值得继续看：</b> 12 月 28 日双方正式签署战略合作协议，共建具身智能多模态数据底座，围绕模型研发中的基础设施需求开展技术研发与产品适配；后续会把 OceanBase 的 AI 数据基础设施能力用于世界模型研发场景，结合实际研发需求联合优化，探索更加开放的多云适配架构。杨冰在稿中称具身智能对数据基础设施的实时性、稳定性、扩展性与成本效率提出更高要求，期待形成面向行业的联合解决方案。与 C1 的差别是：C1 记观点与架构判断，本条只跟踪合作落地，不再重复引语与性能数字。合作稿没有产品版本、交付时间表、定价、接口规格或客户名单，属已宣布但结果尚未发生。<br><b>需要等待什么信号确认：</b> 等联合解决方案的版本、可用范围与计费口径；等质检、打标、去重等行业算子的交付形式，以及多云适配架构的技术规格；等首批客户名单与第三方或客户自有负载的验证结果。在此之前「共建数据底座」只作为方向性信号，不进入选型依据。</div>
+</div>
+<div class="item">
+    <h3>【跟踪】IndraMind 拟收购 Graphext 四款分析产品资产，价格与产品存续未公布</h3>
+    
+    <div class="body"><b>来源：</b> <a href="https://news.europawire.eu/indramind-to-integrate-graphext-technology-and-talent-in-expansion-of-sovereign-ai-and-data-analytics/2026/12/28/17/16/04/197699/">EuropaWire：Indra Group 新闻稿（12 月 28 日）</a><br><b>为什么值得继续看：</b> 12 月 28 日 Indra Group 宣布通过 IndraMind 就收购马德里 Graphext 技术资产达成协议，交易涵盖 Graphext、Datoflow、Datocat、Achent 四款软件及其开发成果、功能、平台、文档与知识产权和工业产权，并纳入专业团队。Graphext 把复杂信息转成可视化呈现、识别关系、社区与模式，技术侧融合数据与图分析、自然语言处理、生成式 AI 与智能体架构，目标是补强 IndraMind 的主权 AI 与情报平台。公告明确这是资产交易、不是收购整家公司，未披露交易金额、交割条件与现有客户的服务安排。<br><b>需要等待什么信号确认：</b> 等交割完成、交易金额与监管条件；等四款产品是否继续对现有客户开放、许可与托管方式是否变化，以及路线图与团队整合安排；等可核对的分析性能数据或客户迁移案例。在主权 AI 与情报平台的定位之外，需要单独确认这些工具有没有可采购、可对接的数据分析能力清单。</div>
+</div>
+  </div>
+
+  <div class="footer">
+    <p>Powered by Data+AI Daily Brief</p>
+    <p>信息截至北京时间 2026-12-29 08:00</p>
+  </div>
+
+</div>
+</body>
+</html>
