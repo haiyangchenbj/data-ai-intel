@@ -14584,6 +14584,106 @@
       "source": "Azure Updates：Public Preview: One click upgrade to Hyperscale（Azure ID 583246）",
       "url": "https://azure.microsoft.com/updates?id=583246",
       "conf": ""
+    },
+    {
+      "date": "2026-12-31",
+      "vendor": "AWS",
+      "module": "专题",
+      "title": "腾讯云 AI Gateway 新版把模型、MCP 与智能体调用收进同一入口和一份注册表",
+      "summary": "来源： Tencent Cloud：AI Gateway Unveils New Version（12 月 30 日）摘要： 12 月 30 日官方新闻稿发布新版，用一个网关承担 Model Gateway、MCP Gateway 与 Agent Gateway 三种角色，AI Registry 记录接入的模型、工具与智能体。Model Service 层接混元、TI-ONE、OpenAI、Anthropic、Gemini、DeepSeek、TokenHub 与 AWS Bedrock 及自动发现的自定义端点（含 vLLM/SGLang 自建推理），Model API 层定义调用路由；密钥由网关经 KMS 托管加密，支持多密钥轮换与默认模型自动回退，提示注入防护、内容审核与 PII 脱敏在网关统一施加。请求可端到端追踪并记录 TTFT/TPOT 与词元用量，用量与成本按消费方归到团队或应用。MCP 侧导入现有 OpenAPI 文档转成工具、按操作区分权限并可聚合成虚拟 MCP server；Agent 侧按 A2A 协议自动发布 AgentCard，Dify 应用以地址加密钥接入。官方称可全托管或私有部署，产品页列按量与包年包月。为什么对数据平台重要： 把「谁在调用、花了多少、出事找谁」从散落在应用里的密钥和一张合并账单，收进一份可查询的清单，成本归因与审计才有了共同口径；按操作分权、虚拟 MCP server 也让工具接入具备可验收的授权粒度。但三类组件并非本次新发：MCP 网关与 OpenAPI 导入在 2026 年 5 月、A2A 与 AgentCard 在 7 月已有，本次是管理面合流；官方新闻稿未给吞吐、延迟、SLA 与价格，路由层额外开销和把治理押在单一云厂商上的迁移代价需要按自有链路测。",
+      "source": "Tencent Cloud：AI Gateway Unveils New Version（12 月 30 日）",
+      "url": "https://www.tencentcloud.com/en/dynamic/news-details/101669",
+      "conf": ""
+    },
+    {
+      "date": "2026-12-31",
+      "vendor": "火山引擎",
+      "module": "专题",
+      "title": "火山引擎 12 月 30 日连发三款 PostgreSQL 插件版本，语义调用被做成可批处理的算子",
+      "summary": "来源： 火山引擎：插件发布记录（2026.12.30 条目）摘要： 官方插件发布记录显示 rds_ai 1.6、pgvector 0.8.2_20261115 与 pg_textsearch 1.5.1_20261115 同日发布。rds_ai 新增 ai_parse_document 文档解析、ai_chunk_document 切分与 ai_filter 语义过滤，ai_query 支持算子化；语义加速把多行输入合并请求、单步骤内并发调用模型，默认最多同时发 4 个请求且受实例总并发限制，EXPLAIN ANALYZE 可看批次、请求、重试、词元用量与耗时，ai_rank 预置 Ark SystemOne 重排模型，ai_classify 与 ai_extract 结果格式不合时最多补一次纠正请求。pgvector 新增 vector.default_quantizer 与 refine、召回率验算返回 Recall 与 ANN/参考查询耗时，旧索引首次重建沿用兼容的历史参数名；pg_textsearch 支持 tsquery 组合过滤与 keyword 分词、按索引选段合并方式，启用行级安全时查询只返回当前用户可见行，但 BM25 用整索引统计，不可见行也可能影响分数，受影响的已有索引升级后需 REINDEX。为什么对数据平台重要： 逐行调模型改成查询算子里的批量请求后，指令复用、并发上限与重试次数直接决定账单和尾延迟，且首次能用 EXPLAIN ANALYZE 把词元与耗时对进执行计划，这是成本口径从账单事后归因移到语句级的一步。升级验收同时多了三条硬边界：量化参数写进 reloptions 后旧索引重建行为、RLS 与 BM25 评分口径不一致、以及需 REINDEX 补齐漏建索引项。官方未给单价、区域清单、并发额度或吞吐基准，默认 4 个并发请求与实例总并发的具体关系也未量化。",
+      "source": "火山引擎：插件发布记录（2026.12.30 条目）",
+      "url": "https://www.volcengine.cn/docs/aidap/PostgreSQL-Extension_release_note?lang=zh",
+      "conf": ""
+    },
+    {
+      "date": "2026-12-31",
+      "vendor": "其他",
+      "module": "专题",
+      "title": "MatrixOne Intelligence 12 月 30 日版本把权限、每轮词元明细与计费周期一起改写",
+      "summary": "来源： MatrixOne Intelligence 2026 发布报告（12 月 30 日）摘要： 官方 12 月 30 日发布说明统一 Catalog、数据连接、数据处理、知识库、智能体、技能、工具、计算资源、数据分享、日志与用户管理等模块的角色权限名称、编号、分组与指定对象授权，并新增角色标签管理；暂未开放的权限禁止新增授权、保留存量授权，「修复资源所有权」与「清理目录孤立资源」改为仅工作区管理员可操作。智能体 Web 应用新增需登录的成员访问链接、可用模型范围与用量额度控制、语言切换与最多 4 条引导问题，系统提示词上限由 5000 提到 10000 字符。每轮回复底部给出模型、输入/缓存/输出词元、耗时与 Credit 明细，计费中心用量明细支持汇总、账期、日、小时四种周期；工具库新增自定义 MCP 子工具聚合管理、Notion 连接器与按对话用户身份调用算子，可用 current_principal() 读取企业 SSO 标识。修复项包含多轮长对话压缩串题、卷权限鉴权异常、超 1000 文件导出截断、执行详情日志中数据库连接串未脱敏等。为什么对数据平台重要： 身份透传把「算子按当前用户实时校验上游业务数据权限」从承诺变成可实现的接口，与目录权限加行级过滤的分工同构；每轮词元与 Credit 拆分、用量周期可切换，是能对账的最小口径。代价是权限名称与授权弹窗统一后，存量脚本、角色绑定与卷内文件权限都要复验；「禁止新增授权但保留存量授权」会在升级后留下不易察觉的隐性状态。发布说明未给计费单价、区域与配额，也未说明托管版与自托管版的生效差异，修复清单仅为官方自述。",
+      "source": "MatrixOne Intelligence 2026 发布报告（12 月 30 日）",
+      "url": "https://docs.matrixorigin.cn/moi/zh/5.0/release-notes/2026.html",
+      "conf": ""
+    },
+    {
+      "date": "2026-12-31",
+      "vendor": "ClickHouse",
+      "module": "技术",
+      "title": "ClickHouse 把智能体移植实验里四项窗口与去重优化合入 27.1",
+      "summary": "来源： ClickHouse 工程博客：A database written in blood（12 月 30 日）摘要： 12 月 30 日官方工程博客记录作者用编排模型加低成本 worker 模型，一周生成 557,529 行 Blood 代码、331 个文件、626 次提交的 BloodHouse，100M ClickBench 的 43 条查询全部通过，并与 ClickHouse 27.1 做逐字节结果校验、用随机 SQL 模糊与变异查询防止硬编码基准答案。创建者 Alexey Milovidov 开了 4 个 PR 把其中思路移植回 ClickHouse C++ 且已合入 27.1：plain count 直接由窗口 frame 边界相减（最高 11.5 倍，275 ms→24 ms）、整型窗口 sum/avg 随行进出增减（最高 2.1 倍，140.5 ms→67 ms）、数值 first_value/last_value 直读边界（100.5 ms→61.5 ms）、radix uniqExact 跳过重复空串（202 ms→178.5 ms）。作者明确声明 BloodHouse 非生产数据库、自己未读一行代码，且 192 vCPU 金属实例上 ClickHouse 仍快约 10 倍。对数据平台的影响： 四项合入是可按 PR 编号核对的查询引擎改动，窗口函数与高基数去重是报表和特征管道的高频路径，升级 27.1 前可用自有样本比对这几类算子的耗时变化。更该带走的是方法论边界：官方数字来自自家基准与一台 MacBook 上的 Linux 虚拟机，作者写明跨硬件泛化未证、基准仅覆盖 43 条查询；把智能体产出的优化回灌主干仍需人工重写与回归，不能直接当生产性能承诺。",
+      "source": "ClickHouse 工程博客：A database written in blood（12 月 30 日）",
+      "url": "https://clickhouse.com/blog/a-database-written-in-blood",
+      "conf": ""
+    },
+    {
+      "date": "2026-12-31",
+      "vendor": "ClickHouse",
+      "module": "技术",
+      "title": "ClickHouse 12 月 30 日披露 Langfuse Worker 远程代码执行漏洞，自托管需按两条版本线升级",
+      "summary": "来源： ClickHouse Trust Center：CVE-2026-160460 公告（12 月 30 日）摘要： 12 月 30 日官方信任中心公告 CVE-2026-160460：已通过认证的用户可在共享的 Langfuse worker 内执行代码，CVSS v4.0 基础分 9.4，评级 Critical。Langfuse Cloud 的全部托管部署已修复，官方称没有证据显示该漏洞在云环境中被利用，客户无需操作；自托管且使用受影响版本的用户需升级到 v3.227.3 或 v4.106.0 这两个最低修复版本。公告未列出受影响版本的下界、漏洞成因、修复 commit 或临时缓解措施，也未给出检测在野利用的日志特征。对数据平台的影响： 可观测与追踪组件常与数据库、凭据和内网通道部署在同一套 worker 里，共享执行环境下的认证用户提权会直接扩大数据面风险，属于自托管栈必须单独排期的补丁，而非云托管账号的常规升级。两条版本线意味着运行旧大版本的实例要先确认升级路径，公告没给版本下界与缓解措施，升级前只能按现有镜像版本逐一比对，并在变更后复验 worker 的隔离与网络出口配置。",
+      "source": "ClickHouse Trust Center：CVE-2026-160460 公告（12 月 30 日）",
+      "url": "https://trust.clickhouse.com/?itemName=infrastructure&itemUid=38b62117-19f2-4e4e-b679-9421b66c114e&source=click&tcuUid=60453faa-7dae-4176-b93c-c308cc788fe6&type=external&wms_capabilities=",
+      "conf": ""
+    },
+    {
+      "date": "2026-12-31",
+      "vendor": "其他",
+      "module": "技术",
+      "title": "Tabularis v0.39.0 给智能体写操作补上撤销、后台长查询与全局熔断开关",
+      "summary": "来源： GitHub：TabularisDB/tabularis v0.39.0 Release（12 月 30 日）摘要： 12 月 30 日 09:30 发布的正式版含约 15 项功能：编辑器侧 SQL Console 标签显示库与 schema、展开 SELECT * 并补分号、标记 SQL smells 提供 quick-fix、用 F2 重命名别名与限定对象名；MCP 侧可在桌面编辑器打开查询、长读查询后台运行并取消、从 AI Activity 撤销已提交的 UPDATE 或 DELETE、以及一键暂停全部 MCP 访问；结果地图可绘制 geometry 列，Web 版完成租户工作区存储分区，插件新增列与网格表头装饰插槽。修复项集中在导入导出（保留反斜杠、多行文本、二进制与 decimal 完整值）、生成 SQL 的跨 schema 限定名与外键规则、方言格式化及 MySQL/SQLite 驱动行为。同日另有 nightly 预发布版，与正式版同一 commit。对数据平台的影响： 把智能体写操作的审批、撤销与全局熔断做进客户端，比只靠提示词约束更容易写进使用规范；长查询后台化与 MCP 访问总开关也给共享连接环境提供了止损手段。但撤销已提交 UPDATE/DELETE 的事务边界、可撤销时间窗、审计留痕与并发写入冲突处理都未在发布说明给出，不能替代数据库侧的权限与备份策略；大量方言修复意味着升级后要先复跑导入导出与生成 SQL 的回归样本。",
+      "source": "GitHub：TabularisDB/tabularis v0.39.0 Release（12 月 30 日）",
+      "url": "https://github.com/TabularisDB/tabularis/releases/tag/v0.39.0",
+      "conf": ""
+    },
+    {
+      "date": "2026-12-31",
+      "vendor": "其他",
+      "module": "投融资",
+      "title": "【投融资】Pebblous 完成 32 亿韩元过桥轮，训练数据质量与合成数据继续单独定价",
+      "summary": "来源： Seoul Economic Daily：Pebblous Raises 3.2 Billion Won in Bridge Round（12 月 30 日）核心数据： 本轮 32 亿韩元，累计约 63 亿韩元；去年营收同比增长 2.2 倍、净亏损收窄 81%（未给绝对金额）；估值未披露；另牵头一个约 60 亿韩元、为期三年的政府研发项目。摘要： 12 月 30 日首尔经济日报英文版报道，Bluepoint Partners 领投，现代汽车集团开放创新平台 ZER01NE 追加投资，韩国风险投资开放创新基金、韩国信用保证基金与 Low Partners 参投。公司从 Data Clinic 的 AI 训练数据质量诊断起步，扩到 Data Greenhouse 由智能体自主管理数据质量，以及面向工业的数字孪生合成数据生成，做法是先识别现有数据缺口再用人工生成数据填补；2026 年 9 月获 KOLAS 数据质量领域认证检测机构资质，客户含 Samsung E&A、LG Electronics、LG Uplus 与 KEPCO，此前做过现代蔚山工厂涂装与起亚光明工厂装配工艺优化，资金用于物理 AI 合成数据与海外扩张。仅见媒体报道，页面未附公司正式公告或交易文件；营收与亏损只给相对变化。对数据平台的影响： 数据质量诊断与缺口填补被资本单独定价，说明训练数据整编正在从项目服务变成数据工程链条上的独立预算项，与数据库厂商把同一个环节做进算子形成两条供给路径。但过桥轮不是定价轮，无估值、无营收绝对额，也没有客户合同额或留存口径，不能据此推算赛道规模；政府研发项目的经费与商业化收入应分开看。",
+      "source": "Seoul Economic Daily：Pebblous Raises 3.2 Billion Won in Bridge Round（12 月 30 日）",
+      "url": "https://en.sedaily.com/business/2026/12/30/pebblous-raises-32-billion-won-in-bridge-round-for-physical",
+      "conf": ""
+    },
+    {
+      "date": "2026-12-31",
+      "vendor": "Iceberg",
+      "module": "技术",
+      "title": "【降级】Moloco 改走 Iceberg 湖仓后称管道平均运行时间缩短 65%，提速来自三方面",
+      "summary": "来源： IT Brief New Zealand：Moloco cuts pipeline runtimes 65% with Iceberg lakehouse（12 月 30 日）为什么值得继续看： 12 月 30 日刊出的客户案例属厂商口径经媒体转述、不是产品发布，按降级区收录，但工程细节可核对：公司日处理超 1 万亿次竞价请求与 60 亿事件，原先计算与存储都靠 BigQuery、超大数据集需先抽样，现由托管 Spark 直接写 Cloud Storage 上的 Iceberg 表，BigQuery、Spark 与 Colab 读同一份全量数据。Iceberg 分区与每小时摄取批次对齐，作业重跑只替换该小时分区快照而不留重复记录；行级转换改成编译好的 Java UDF，PySpark 只做编排；Spark 中间态落盘替代为流量峰值预留 worker 内存，部分负载快 80%，一名工程师四个月上线首个生产湖仓作业；bucketed Iceberg 配合 Spark Storage Partitioned Join 可免去大表 join 的网络 shuffle。需要等待什么信号确认： 等第三方或客户侧复现 65% 与 80%，并拆清换引擎、改代码与换表格式各自的贡献；等 Iceberg 快照过期、小文件合并等表维护成本与 BigQuery 原生存储的计费对照；等 Spark Structured Streaming 加托管 Kafka 直写 Iceberg 的实时摄取从早期测试转生产的稳定性与延迟数据。官方未给并发、SLA 与成本绝对额，宣称查询性能与 BigQuery 原生存储相当仅限部分内部用户。",
+      "source": "IT Brief New Zealand：Moloco cuts pipeline runtimes 65% with Iceberg lakehouse（12 月 30 日）",
+      "url": "https://itbrief.co.nz/story/moloco-cuts-pipeline-runtimes-65-with-iceberg-lakehouse",
+      "conf": ""
+    },
+    {
+      "date": "2026-12-31",
+      "vendor": "Databricks",
+      "module": "技术",
+      "title": "【跟踪】Databricks Genie Migrate 评估与规划 GA 的落地条件仍停在官方样本",
+      "summary": "来源： Databricks Blog：Genie Migrate Assessment, now generally available（12 月 29 日）为什么值得继续看： 12 月 29 日官方博客宣布评估与规划 GA，上期窗口未收，按 T-1 回看补录。支持 SQL Server、Azure Synapse、Teradata、Oracle、Snowflake、Redshift、BigQuery 七种来源，Informatica PowerCenter 为 Beta，分组分阶段仅对 SQL 来源可用；把旧数仓代码盘点成分析报告与交互式血缘图，用一句业务优先级生成可编辑的、按依赖排序的分阶段计划，每个阶段可一键启动多个 agent 并行转换。官方 250 文件 SQL Server 样本分析 1130 条语句、791 个对象、8317 行代码，找出 5 张缺失表，划成 7 个阶段；第一阶段 76 个文件转 ANSI SQL 时首轮 95% 干净通过，其余 4 个存储过程写入待人工确认的行为选项，例如 DATEPART 周编号是否从周日开始，确认结果可存为自定义 skill 复用到后续阶段。需要等待什么信号确认： 等七种来源各自的转换准确率与数据迁移、校验口径，以及 agent 并行任务限额、计费与区域清单；等非 SQL 来源的分阶段支持与分阶段计划的编辑/回滚语义；等客户侧（非官方演示样本）无需人工修改比例的第三方复现与迁移失败回退路径。官方博客给的是演示样本与自家基准，未给客户项目结果。[补录 12-29]",
+      "source": "Databricks Blog：Genie Migrate Assessment, now generally available（12 月 29 日）",
+      "url": "https://www.databricks.com/blog/confidently-plan-your-migration-databricks-lakehouse-genie-migrate-assessment-now-generally",
+      "conf": ""
+    },
+    {
+      "date": "2026-12-31",
+      "vendor": "火山引擎",
+      "module": "技术",
+      "title": "【跟踪】火山引擎 pgvector 召回率验算列出准入条件，参考路径本身仍有精度边界",
+      "summary": "来源： 火山引擎文档：向量检索召回率验算（pgvector）为什么值得继续看： 本条只跟 A2 同日新增的召回率验算功能，不重复插件版本清单。独立文档给出的准入条件是：单条受支持的 ANN Top-K SQL，LIMIT K 在 1 至 10000 之间，且实际执行计划必须命中目标向量索引；会话开关 off 时新调用直接报错。参考结果有两条路：exact 全表扫描按精确距离取 Top-K，结果精确但表越大越慢，适合小表验收、上线前校准与定位低召回，并受「exact 允许的整表估算行数上限」约束，提高它会显著增加扫描时间；estimated 用更高精度参数在同一索引再跑一次 ANN，通常更快但参考结果仍可能漏掉真正近邻，官方建议百万行以上大表优先用，也适合日常巡检与参数比较。返回的字段包含 Recall、ANN 执行耗时、参考路执行器耗时与进入验算核心到完成规划、两路执行、计分及参考参数记录的总耗时，另有 estimated 自动参考预算倍率、语句超时（示例先设 5 秒）与执行节点内存设置（示例 4MB，明确不是进程 RSS 或整次验算总内存上限）。需要等待什么信号确认： 等「受支持的 ANN Top-K SQL」完整形态与可命中索引类型清单、exact 模式下估算行数上限的默认值与超限行为；等 estimated 倍率与召回率偏差的实测样本，以及验算过程对在线负载的资源占用和计费口径；等 HNSW、IVFFlat 与 SPANN 三类索引各自的准入判据和第三方复现。文档把 4MB 明确为执行节点内存设置而非整次上限，意味着大表验算的资源边界仍需自行压测。",
+      "source": "火山引擎文档：向量检索召回率验算（pgvector）",
+      "url": "https://docs.volcengine.com/docs/87275/2881822",
+      "conf": ""
     }
   ],
   "archive": [
@@ -14788,7 +14888,8 @@
     "2026-12-25",
     "2026-12-28",
     "2026-12-29",
-    "2026-12-30"
+    "2026-12-30",
+    "2026-12-31"
   ],
   "monthly": [
     {
