@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Data+AI 全球日报 | 2027-01-01</title>
+<style>
+  :root {
+    --primary: #1a73e8;
+    --primary-light: #e8f0fe;
+    --accent: #ea4335;
+    --bg: #f8f9fa;
+    --card-bg: #ffffff;
+    --text: #202124;
+    --text-secondary: #5f6368;
+    --border: #dadce0;
+    --green: #34a853;
+    --orange: #fbbc04;
+    --purple: #9334e6;
+    --teal: #00897b;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.7;
+    padding: 20px;
+  }
+  .container { max-width: 900px; margin: 0 auto; }
+
+  /* Header */
+  .header {
+    background: linear-gradient(135deg, #1a73e8 0%, #0d47a1 100%);
+    color: white;
+    padding: 32px 40px;
+    border-radius: 16px;
+    margin-bottom: 24px;
+    box-shadow: 0 4px 20px rgba(26, 115, 232, 0.3);
+  }
+  .header h1 { font-size: 26px; font-weight: 700; margin-bottom: 4px; }
+  .header .date { font-size: 14px; opacity: 0.85; }
+
+  /* Summary Box */
+  .summary-box {
+    background: var(--card-bg);
+    border-left: 4px solid var(--accent);
+    border-radius: 12px;
+    padding: 28px;
+    margin-bottom: 24px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+  }
+  .summary-box h2 { font-size: 18px; color: var(--accent); margin-bottom: 16px; }
+  .summary-box ol { padding-left: 20px; }
+  .summary-box li { margin-bottom: 8px; font-size: 15px; }
+  .summary-box .verdict {
+    background: var(--primary-light);
+    padding: 12px 16px;
+    border-radius: 8px;
+    margin-top: 16px;
+    font-size: 14px;
+    color: var(--primary);
+    font-weight: 500;
+  }
+
+  /* Section */
+  .section {
+    background: var(--card-bg);
+    border-radius: 12px;
+    padding: 28px;
+    margin-bottom: 20px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+  }
+  .section-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 20px;
+    padding-bottom: 12px;
+    border-bottom: 2px solid var(--border);
+  }
+  .section-header .badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    border-radius: 8px;
+    font-weight: 700;
+    font-size: 14px;
+    color: white;
+  }
+  .badge-a { background: var(--accent); }
+  .badge-b { background: var(--primary); }
+  .badge-c { background: var(--green); }
+  .badge-d { background: var(--teal); }
+  .badge-e { background: var(--orange); }
+  .section-header h2 { font-size: 18px; font-weight: 600; }
+
+  /* Item */
+  .item {
+    padding: 16px 0;
+    border-bottom: 1px solid #f0f0f0;
+  }
+  .item:last-child { border-bottom: none; }
+  .item h3 {
+    font-size: 16px;
+    font-weight: 600;
+    margin-bottom: 8px;
+    color: var(--text);
+  }
+  .item .source {
+    font-size: 13px;
+    color: var(--text-secondary);
+    margin-bottom: 8px;
+  }
+  .item .source a { color: var(--primary); text-decoration: none; }
+  .item .source a:hover { text-decoration: underline; }
+  .item .body { font-size: 14px; line-height: 1.7; color: #3c4043; }
+  .item .impact {
+    background: #f0f7ff;
+    padding: 10px 14px;
+    border-radius: 8px;
+    margin-top: 10px;
+    font-size: 13px;
+    color: #1a56db;
+  }
+
+  /* 投融资特殊样式 */
+  .funding-tag {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 4px;
+    font-size: 12px;
+    font-weight: 600;
+    margin-right: 6px;
+  }
+  .tag-funding { background: #fce4ec; color: #c62828; }
+  .tag-earnings { background: #e3f2fd; color: #1565c0; }
+  .tag-ipo { background: #f3e5f5; color: #7b1fa2; }
+  .tag-ma { background: #e8f5e9; color: #2e7d32; }
+
+  /* Footer */
+  .footer {
+    text-align: center;
+    padding: 20px;
+    font-size: 12px;
+    color: var(--text-secondary);
+  }
+
+  /* Responsive */
+  @media (max-width: 640px) {
+    body { padding: 12px; }
+    .header { padding: 24px; }
+    .header h1 { font-size: 22px; }
+    .section, .summary-box { padding: 20px; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <div class="header">
+    <h1>📊 Data+AI 全球日报</h1>
+    <div class="date">2027-01-01 · 严格只包含过去24小时信息</div>
+  </div>
+
+  <!-- 根据实际日报内容填充以下模板 -->
+
+  <div class="summary-box">
+    <h2>🔥 今日最重要的3个变化</h2>
+    <ol>
+      <li>变更审批与回滚留痕正在变成工具默认配置</li>
+      <li>查询引擎把常用解析逻辑收进内置函数</li>
+      <li>跨库同步的可审计性开始压过新增连接数</li>
+    </ol>
+    <div class="verdict">
+      <strong>总判断：</strong>跨年前最后一批版本把审批、回滚和快照写进流程，查询侧则把解析逻辑收进引擎；这些改动并不新增能力，却让一次数据变更由谁批准、按哪份快照撤销有了能落到日志里的答案，年度统计里智能体贡献的提交数只是同一方向的注脚。
+    </div>
+  </div>
+
+  <!-- Section A: Top Signals -->
+  <div class="section">
+    <div class="section-header">
+      <span class="badge badge-a">A</span>
+      <h2>Top Signals</h2>
+    </div>
+    <div class="item">
+    <h3>BladePipe 1.14.0 把 OceanBase 增量直连、两条新管道与逐条操作历史一起交付</h3>
+    
+    <div class="body"><b>来源：</b> <a href="https://www.bladepipe.com/docs/releaseNote/rn-bladepipe-1-14-0">BladePipe 官方发布说明：1.14.0（12 月 31 日）</a><br><b>摘要：</b> 12 月 31 日官方发布说明显示，OceanBase for Oracle 4.x 的增量同步改为直连、不再需要部署 LogProxy；操作历史覆盖 MySQL、PostgreSQL、Oracle 源到 StarRocks、Doris、Kafka 以及 MySQL 到 GreptimeDB 的作业，每笔插入、更新、删除写成含全行、源位点与操作类型的 INSERT，重试幂等。新增 SQL Server 到 Snowflake、PostgreSQL 到 TiDB 两条管道，均含结构迁移、全量、增量、校验、修正与 DDL 同步，但前者只列增删改列，后者另含重命名与 TRUNCATE。另有 Redis 集群双向同步、达梦宽表增量性能提升 50% 与资源占用下降 80%、Snowflake 目标可选 reservedSize 预留长度精度且默认关闭。安全修复集中在一批控制台远程代码执行、越权访问、Aviator 表达式注入、MySQL 连接测试注入任意文件读取，并在错误日志中脱敏认证头与 URL 凭据。<br><b>为什么对数据平台重要：</b> 变更数据从「同步过去」变成「可逐条倒查」，源位点加操作类型让审计与风险监控不必再自建一份影子表；两条新管道和 DDL 覆盖差异也直接决定异构迁移能不能少写一层适配。但密集的安全修复清单说明数据管道控制台本身就是攻击面，升级优先级应按是否暴露在共享网络里排；达梦宽表的 50% 与 80% 是厂商自述、未给配置与负载，Snowflake 合并去重主键错位与时区双偏移等修复也需要按自有表复跑校验。</div>
+</div>
+<div class="item">
+    <h3>Cloudflare Basin SQL 新增七类 IP 与哈希函数，网络日志过滤分组不再依赖外部解析</h3>
+    
+    <div class="body"><b>来源：</b> <a href="https://developers.cloudflare.com/changelog/post/2026-12-31-ip-address-and-hash-functions/">Cloudflare Changelog：Basin SQL adds IP address and hash functions（12 月 31 日）</a><br><b>摘要：</b> 12 月 31 日官方更新日志给 Basin SQL 加上七个函数：ip_in_cidr 判断地址是否在网段内、ip_is_private 判私有地址、ip_normalize 转规范文本、ip_version 返回 4 或 6、is_ipv4 与 is_ipv6 校验字符串、xxh3 返回字符串的 64 位非加密哈希。IP 类函数接受以字符串存储的 IPv4 与 IPv6 地址，官方示例先用 ip_in_cidr 以 2001:db8::/32 过滤访问日志，再按 ip_normalize 的结果分组计数并取请求数前十；更多细节指向文档中的 Network functions 与 Hash functions 小节。<br><b>为什么对数据平台重要：</b> 地址规范化、网段判断这类逻辑从 ETL 或自定义 UDF 挪进查询层，意味着日志分析少一份解析代码和一次数据搬运，IPv6 不同写法导致的分组裂开也能在语句内解决。但更新日志没给适用计划、区域、函数能否参与谓词下推或分区裁剪，也没给 xxh3 的碰撞与稳定性语义；ip_normalize 统一的是文本形式而非访问主体，COUNT 结果仍取决于一行代表一次请求还是一段汇总，把它直接当去重口径会读错报表。</div>
+</div>
+<div class="item">
+    <h3>CloudDM 4.10.0 给 SQL 工单补上导入导出与回滚备份，并单独开放 MCP 网关</h3>
+    
+    <div class="body"><b>来源：</b> <a href="https://www.cdmgr.com/docs/releaseinfo/v_4_10_0">CloudDM 版本说明：4.10.0（12 月 31 日）</a><br><b>摘要：</b> 12 月 31 日版本说明列出 SQL 工单数据导入（CSV、JSON、XLSX 字段映射或上传 SQL 脚本）、只读查询结果导出为 CSV、JSON、XLSX 或 SQL 文件，以及提交后生成回滚 SQL 备份、再从备份创建回滚工单。OpenAPI 插件的 MCP 网关可独立启用 OpenAPI 与 MCP、为子账号管理 MCP 令牌，SQL 审计日志按请求来源筛选，查询页可把实例 ID、描述与地址复制为 JSON 供 MCP 工具使用；SQL 审计报表按小时和日期看使用人数、执行次数、变更语句数、结果行数与执行最多的 10 个实例，OpenAPI V1 增加角色管理接口。修复项含子账号越权终止、重试或跳过工单任务，UPDATE 与 DELETE 的 WHERE 子句在函数引用列时被安全规则误判缺少条件，以及 PolarDB MySQL 无法切换自动提交模式。<br><b>为什么对数据平台重要：</b> 把「能不能撤、谁调用了、调用来自 OpenAPI 还是 MCP」合成一套可审计流程，比只在数据库侧留 binlog 更贴近变更前后的责任链；越权修复属于安全补丁，升级前应按现有角色复验。但回滚 SQL 在事务提交后生成，大事务、DDL 与备份生成失败时的边界未说明，工单导入导出的字段映射也未给类型与编码约束，不能替代数据库侧备份策略。</div>
+</div>
+  </div>
+
+  <!-- Section B: Product & Tech -->
+  <div class="section">
+    <div class="section-header">
+      <span class="badge badge-b">B</span>
+      <h2>Product & Tech</h2>
+    </div>
+    <div class="item">
+    <h3>Bytebase 3.26.1 把自定义审批、即时访问与动态脱敏带进 Cloud 版并调整席位</h3>
+    
+    <div class="body"><b>来源：</b> <a href="https://docs.bytebase.com/changelog/bytebase-3-26-1">Bytebase Changelog：3.26.1（12 月 31 日）</a><br><b>摘要：</b> 12 月 31 日更新日志显示，Bytebase Cloud 新增自定义审批、自定义角色、即时访问与动态数据脱敏，无需信用卡即可开始；存量付费订阅保持原计划，但 Cloud 包含席位数变化，超出新上限时现有成员仍可访问、需释放或购买席位后才能加人。Cloud 还含 AI SQL 审查、数据分类、用户组、数据库组与批量查询，不含私网数据库连接、自定义 SSO、目录同步与外部密钥管理。MCP 页用 Antigravity 标签替换 Gemini CLI；从 Neon 用 API 密钥导入改为按项目列一行且只导默认分支，预览与开发分支不再纳入。修复项含 TiDB 与 OceanBase 多表 schema 同步慢、即时访问用户的编辑器按钮被禁用、SQL Worksheet 晚到的保存覆盖新编辑、等待任务忽略跳过事前备份；升级前须备份元数据、不支持原地降级，Terraform 用户先升服务端。<br><b>对数据平台的影响：</b> 数据库变更治理开始按托管与自托管分层定价：审批、即时授权与脱敏进了云版，而私网连接和自定义 SSO 仍是自托管的分界，生产库接入方式不会因为买云版而改变。席位上限属于采购侧口径改动；Neon 只导默认分支能避免把预览分支误登记为生产实例，但 DiscoverNeonBranches 只返回默认分支，多分支环境仍需手工录入连接信息。</div>
+</div>
+<div class="item">
+    <h3>qData 主数据平台 v1.1.1 把模型、主数据、多源融合与质量整改全部接入审批流</h3>
+    
+    <div class="body"><b>来源：</b> <a href="https://gitee.com/qiantongtech/qData-mdm/releases/latest">Gitee：qData 主数据平台 v1.1.1 发布说明（12 月 31 日）</a><br><b>摘要：</b> 12 月 31 日 11:54 发布的版本把模型管理、权威主数据、多源融合、数据质量整改四类业务接入工作流审批，支持提交、撤回、驳回与结果回写，审批详情与记录页统一支持业务快照查阅筛选；达梦 DM8 初始化与升级脚本新增审批记录表结构、状态字典项及 10 类预置审批流程。模型在途审批会锁定变更与重复送审，审批通过但执行未成功标为未生效；主数据执行阶段新增行级锁与提交前快照一致性复核，批量修改与导入按逐行差异、导入数量与处理方式留痕；编码方案引用统计只对自动编码模式字段生效，避免误拦截版本删除或模型发布。<br><b>对数据平台的影响：</b> 主数据治理从「谁能改」进到「按哪份快照改、执行时点是否仍一致」，行级锁加提交前快照复核是并发写入下可验收的最小口径，整改前后值对照也给质量闭环留了凭据。代价是达梦脚本升级新增表与字典项，存量审批流程和角色绑定需要迁移复验；发布说明未给并发压测、执行失败重试与审批意见审计字段的完整语义。</div>
+</div>
+<div class="item">
+    <h3>qData 开源版 v2.0.2 统一动态参数解析口径并修正 Oracle 元数据采集结果判定</h3>
+    
+    <div class="body"><b>来源：</b> <a href="https://docs.qdata.tech/qData/others/release-notes.html">qData 文档：开源版更新日志（v2.0.2，12 月 31 日）</a><br><b>摘要：</b> 12 月 31 日更新日志显示，单表离线同步字段解析前先按当前参数替换动态参数占位符，同时保留原始 SQL 供任务调度，预计执行 SQL 与字段解析采用同一参数处理方式，可查看替换后的 SQL 并解析来源字段，未识别参数会提示具体名称；另修复自定义 SQL 解析请求的加密处理与结果字段解析、离线与实时脚本保存后执行策略被强制改为并行的问题。Oracle 数据连接的 SID 配置调整为服务名配置，新增批量查询字段，修复元数据采集取不到表字段以及所有表均采集失败仍显示成功；元数据新增确认定版与撤销定版操作图标，并修复项目成员、项目角色创建时间筛选和数据标准改日期后无法保存。<br><b>对数据平台的影响：</b> 「看到的 SQL」与「实际调度的 SQL」参数口径一致，是任务排障和审计的最小前提；采集任务不再被个别表失败掩盖成整体成功，能减少目录里的假元数据。但 SID 改服务名属连接配置破坏性变更，存量 Oracle 数据源需逐条复验；元数据定版本次只新增操作图标，完整版本对比与撤销语义在前一版说明中，升级时别把图标当成新能力。</div>
+</div>
+  </div>
+
+  <!-- Section C: Views & Research (People & Views + Analyst Insights 合并) -->
+  <div class="section">
+    <div class="section-header">
+      <span class="badge badge-c">C</span>
+      <h2>Views & Research</h2>
+    </div>
+    <div class="item">
+    <h3>卢策吾、杨传辉：数据斜率决定迭代速度，本体语义与算子会下沉到数据底座</h3>
+    
+    <div class="body"><b>来源：</b> <a href="https://www.163.com/tech/article/LFG0UBOC00098IEO.html">网易智能：穹彻智能与 OceanBase 共建多模态数据底座（12 月 31 日采访）</a><br><b>核心观点：</b> 12 月 31 日刊出的采访中，媒体转述的原始引语已标注：穹彻智能联合创始人兼 CEO 卢策吾称「所有的 AI 公司，本质上拼的都是数据斜率」，胜负手在模型吸收效率与单位数据信息密度，并把按需取样说成「模型每跑一轮都会告诉我们缺钙补钙、缺铁补铁，比如当下只需抽 5 个拧瓶盖的样本」；蚂蚁集团副总裁、OceanBase CTO 杨传辉称「科学机理问题已经被解决了，剩下的就是工程问题和对数据的管理」，并认为「应用、中间件与底层数据的边界正在交融，行业本体语义和算子会下沉到底层数据底座中」。报道给出真实世界数据从 10 万小时推向接近百万小时、起步即 PB 级；杨传辉披露 OceanLake 在蚂蚁灵波把对象存储读取量减少 97%、千亿级标量与百亿级标签混合检索 P95 响应 15.7 毫秒、算子效率提升 50% 至 80%。本条只跟采访观点，不重复 12 月 28 日战略合作清单。<br><b>映射到数据平台的判断：</b> 把「数据斜率」翻译成平台要求，是按缺什么取少量样本的高选择性检索与提纯，而不是继续堆存储；本体语义与算子下沉则意味着语义层和执行层的分工要重画，声明式多模表会挤压过程式数据管线。97%、15.7 毫秒与 50% 至 80% 均为厂商自述、未给负载配置与第三方复现，不能当选型基准；采访也未披露检索口径和数据授权边界。</div>
+</div>
+  </div>
+
+  <!-- Section D: Capital & Corporate -->
+  <div class="section">
+    <div class="section-header">
+      <span class="badge badge-d">D</span>
+      <h2>Capital & Corporate</h2>
+    </div>
+    <!-- 使用 funding-tag 类标注类型 -->
+    <!-- <span class="funding-tag tag-funding">投融资</span> -->
+    <!-- <span class="funding-tag tag-earnings">财报发布</span> -->
+    <!-- <span class="funding-tag tag-ipo">IPO</span> -->
+    <!-- <span class="funding-tag tag-ma">收购兼并</span> -->
+    <div class="item">
+    <h3></h3>
+    
+    <div class="body">今日无合格信息。</div>
+</div>
+  </div>
+
+  <!-- Section E: Watchlist -->
+  <div class="section">
+    <div class="section-header">
+      <span class="badge badge-e">E</span>
+      <h2>Watchlist</h2>
+    </div>
+    <div class="item">
+    <h3>【预告】Apache Doris 4.2.1-rc01 发布投票开启，双密码与多模嵌入进候选版本</h3>
+    
+    <div class="body"><b>来源：</b> <a href="https://mail-archive.com/dev@doris.apache.org/msg11669.html">Apache Doris dev 邮件列表：4.2.1-rc01 发布投票（12 月 31 日）</a><br><b>为什么值得继续看：</b> 12 月 31 日 02:16 UTC 由 GuoLei Yi 发起投票，明确至少开放 72 小时，回帖已见三个 binding +1，检查项含下载链接合法性、PGP 签名、源码与版本一致、LICENSE 与 NOTICE、协议头及可编译；候选版已打 4.2.1-rc01 标签。12 月 30 日开的 release notes 列出 MySQL 兼容双密码凭据轮换（RETAIN CURRENT PASSWORD 保留旧密码、SHOW GRANTS 显示 Yes (dual)、降级到旧版会丢弃）、Qwen 多模 EMBED 接受文本图像视频的 ARRAY<JSON>、IVF 与 IVF_ON_DISK 用 ivf_cluster_rows 默认 384 且与固定 nlist 互斥、Azure 存储支持 SAS 与 OAuth 2.0、SELECT INTO OUTFILE 用 s3.resource 免在 SQL 里嵌凭据，以及修复 CDC 键变更后残留旧行、动态 Iceberg 分区写入丢行、Ranger 用户组策略不生效。按预告台收录，正式版尚未发布。<br><b>需要等待什么信号确认：</b> 等投票结束与正式 release 公告，确认双密码在所有 FE 升级完成前的行为与降级路径、异步 Group Commit 的 WAL 同步开关默认关闭与每 BE 八个线程的口径是否变化、ivf_cluster_rows 对存量索引重建的要求，以及 4.2.0 升到 4.2.1 的升级回归样本；release notes 中的修复项也需要客户侧复现。</div>
+</div>
+<div class="item">
+    <h3>【降级】阿里云 ClickHouse 旧管控架构将于明年七月进入停止全面支持阶段</h3>
+    
+    <div class="body"><b>来源：</b> <a href="https://www.cls.cn/detail/2578518">财联社：阿里云 ClickHouse 旧管控架构实例停止续费及迭代更新支持（12 月 31 日）</a><br><b>为什么值得继续看：</b> 12 月 31 日 16:09 快讯转述阿里云公告：2022 年前创建的云数据库 ClickHouse 社区兼容版旧管控架构集群，因性能较差、监控能力不足、备份能力缺失，计划自 2027 年 7 月 1 日起停止续费及迭代更新支持，进入 EOFS 阶段；此后不再提供功能更新、安全修复与技术支持，建议尽快迁移实例至更高版本。仅见媒体转述公告、未查到官网公告原件，也不是当天的产品发布，按降级区收录；对存量集群而言这是明确的采购与迁移窗口信号。<br><b>需要等待什么信号确认：</b> 等官网公告原文明确受影响实例的识别方式、迁移路径与工具、数据搬迁期间是否停机、备份与监控能力补齐清单，以及 EOFS 之后存量实例能否继续运行与计费口径；迁移成本与兼容性回归要按自有的 ClickHouse 版本、表引擎和副本拓扑逐项核对，不能只按公告日期排期。</div>
+</div>
+<div class="item">
+    <h3>【降级】ClickHouse 年度工程统计显示提交量与版本提速同步上升，口径仍由厂商定义</h3>
+    
+    <div class="body"><b>来源：</b> <a href="https://clickhouse.com/blog/clickhouse-releases-in-numbers-2026">ClickHouse 工程博客：ClickHouse releases in numbers: 2026（12 月 31 日）</a><br><b>为什么值得继续看：</b> 12 月 31 日官方工程博客按十二个版本统计：新特性 PR 474 项（2025 全年 247）、bug 修复 PR 5333 项（2025 全年 1022）、性能优化 1808 项，其中 12 月 440 项高于 2025 全年的 281 项，第四季度约占 61%；VersionsBench 在同硬件上对 1 亿行数据跑 43 条分析查询，12 月版本比 25.12 热跑快 2.19 倍、冷跑快 1.85 倍。全年 531 个贡献账号、337 位首次贡献者，AI 智能体 GroeneAI 记 3044 个 PR、CTO Alexey Milovidov 记 1788 个，GroeneAI 覆盖其中 2161 个 bug 修复。属年度统计回顾而非产品发布，按降级区收录，数字来自厂商自己的 PR 分类与自家基准。<br><b>需要等待什么信号确认：</b> 等新特性、修复与优化三类 PR 的分类和去重口径说明，等 43 条查询在自有负载上的复现，以及智能体贡献代码的回归率、评审成本与长期维护负担的独立数据；PR 数与版本提速都不能直接当生产稳定性承诺，升级前仍需按自身查询集做回归。</div>
+</div>
+  </div>
+
+  <div class="footer">
+    <p>Powered by Data+AI Daily Brief</p>
+    <p>信息截至北京时间 2027-01-01 08:00</p>
+  </div>
+
+</div>
+</body>
+</html>
